@@ -175,7 +175,7 @@ demoBack.onclick=()=>{if(window.CWDemoToggle)window.CWDemoToggle(demoBtn)};
 document.querySelector('header').style.display='none';
 let tab='SD',item=null,seen=false,guess=0,done={};try{done=JSON.parse(localStorage.catDone||'{}')}catch(e){}
 const mark=k=>{done[k]=1;try{localStorage.catDone=JSON.stringify(done)}catch(e){}};
-const open=h=>{sheet.innerHTML=`<div class="card"><div class="awan">${h}</div></div>`;sheet.style.display='grid';paused=true};
+const open=h=>{sheet.innerHTML=`<div class="card"><div class="awan"><div class="awan-in">${h}</div></div></div>`;sheet.style.display='grid';paused=true};
 let catTimers=[],editCats=false,justDragged=0;
 const close=()=>{sheet.style.display='none';paused=false;catTimers.forEach(clearInterval);catTimers=[]};
 const on=(q,f)=>sheet.querySelectorAll(q).forEach((b,i)=>b.onclick=()=>f(i,b));
@@ -571,7 +571,8 @@ ${S} .awan .row .skipdemo{font-size:14px!important;color:#7a6a58!important;margi
 new MutationObserver(()=>{const card=sheet.querySelector('.card'),aw=card&&card.querySelector('.awan');if(!aw||aw.dataset.ok)return;aw.dataset.ok=1;clearInterval(timer);
  const row=aw.querySelector('.row');
  const h=aw.querySelector('h2');if(h){const t=h.textContent.trim();if(t.startsWith('Tebak dulu:')){aw.dataset.judul='Tebak dulu';h.textContent=t.slice(11).trim()}else{aw.dataset.judul=t;h.remove()}}
- const lines=aw.querySelector('.grid')?[]:[...aw.children].filter(e=>e.matches('h2,p,.f')).flatMap(e=>{const t=e.matches('p')&&e.textContent.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g);if(!t||e.textContent.length<90)return[e];const out=t.map(x=>{const n=document.createElement('p');n.textContent=x.trim();e.before(n);return n});e.remove();return out});let i=0,full='';
+ const box=aw.querySelector('.awan-in')||aw;
+ const lines=aw.querySelector('.grid')?[]:[...box.children].filter(e=>e.matches('h2,p,.f')).flatMap(e=>{const t=e.matches('p')&&e.textContent.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g);if(!t||e.textContent.length<90)return[e];const out=t.map(x=>{const n=document.createElement('p');n.textContent=x.trim();e.before(n);return n});e.remove();return out});let i=0,full='';
 	 const place=()=>{const c=window.CATPOS||{x:innerWidth/2,top:innerHeight*.5},w=aw.offsetWidth,h=aw.offsetHeight,l=Math.max(6,Math.min(innerWidth-w-6,c.x-w/2));
 	  aw.style.left='50%';aw.style.top='50%';aw.style.transform='translate(-50%,-50%)';aw.style.setProperty('--t',Math.max(30,Math.min(w-46,c.x-l-9))+'px')};
  const show=()=>{lines.forEach((e,k)=>e.style.display=k==i?'':'none');const e=lines[i];full=e.textContent.trim();let n=0;e.textContent='';if(row)row.style.display='none';

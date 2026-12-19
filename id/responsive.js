@@ -7,6 +7,20 @@
     var v = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     return v > 0 ? v : window.innerHeight;
   }
+  /* The popup frame keeps the cat art ratio in CSS. Here we only expose its
+     real width as --pw so text, icons and padding scale with the frame on
+     both phones and desktop. */
+  function fitPopup(popup) {
+    if (!popup) return;
+    popup.style.maxHeight = '';
+    var r = popup.getBoundingClientRect();
+    if (r.width > 0) popup.style.setProperty('--pw', r.width.toFixed(1) + 'px');
+    var body = popup.querySelector('.isiteks');
+    if (body) {
+      body.style.maxHeight = '';
+      body.style.overflowY = 'auto';
+    }
+  }
   function fit() {
     raf = 0;
     root.style.setProperty('--app-vh', vh() + 'px');
@@ -15,17 +29,9 @@
     var cs = getComputedStyle(sheet);
     if (cs.display === 'none' || cs.visibility === 'hidden') return;
     var card = sheet.querySelector('.card');
-    var popup = card && card.querySelector('.ehasil');
-    if (!popup) return;
-    var style = getComputedStyle(sheet);
-    var pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
-    var max = Math.max(180, vh() - pad - 16);
-    if (popup.style.maxHeight !== max + 'px') popup.style.maxHeight = max + 'px';
-    var body = popup.querySelector('.isiteks');
-    if (body) {
-      body.style.maxHeight = 'none';
-      body.style.overflowY = 'auto';
-    }
+    if (!card) return;
+    fitPopup(card.querySelector('.ehasil'));
+    fitPopup(card.querySelector('.awan'));
   }
   function schedule() {
     if (raf) return;

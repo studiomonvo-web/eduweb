@@ -89,4 +89,4 @@ document.body.classList.add('siap');
 html body #sheet#sheet#sheet .ehasil{animation:lenting .5s ease-out both}
 @keyframes lenting{from{transform:translateY(12px);opacity:0}}`;document.head.append(st)}
 /* Kartu kucing dikecilkan. */
-{const st=document.createElement('style');st.textContent=`html body #sheet#sheet#sheet#sheet .ehasil{zoom:.82}html body #sheet#sheet#sheet#sheet .ehasil .isiteks p,html body #sheet#sheet#sheet#sheet .ehasil .nilai{font-size:15.5px}`;document.head.append(st)}
+{const st=document.createElement('style');st.textContent=`html body #sheet#sheet#sheet#sheet .ehasil{zoom:1}html body #sheet#sheet#sheet#sheet .ehasil .isiteks p,html body #sheet#sheet#sheet#sheet .ehasil .nilai{font-size:clamp(11px,2.8cqw,16px)}`;document.head.append(st)}
