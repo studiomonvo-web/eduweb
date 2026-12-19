@@ -33,7 +33,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #geoSay{background:#fffdf4;border:3px solid #4a3b36;border-radius:14px;padding:5px 10px;font-weight:900;font-size:12px;position:relative;box-shadow:0 4px 0 #4a3b36}
 #geoSay:after{content:"";position:absolute;left:-11px;bottom:12px;border:6px solid transparent;border-right-color:#4a3b36}
 .geoGrid{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:6px}
-.geoGrid svg{width:160px;height:130px;flex:none}
+.geoGrid svg{width:min(240px,46vw);height:auto;flex:none}
 </style>`);
 
 // Tombol pembuka di nav lab (di samping tombol Kuis).

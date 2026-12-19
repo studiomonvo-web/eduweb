@@ -306,7 +306,7 @@ function catCard(d,gi,slot,center){
   const doneCls=(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]])?' done':'';
   const lockCls=lockedGi(gi)?' locked':'';
   return `<button class="cat-slot anim-${CAT_ANIMS[slot%5]}${lockCls}" data-i="${gi}" data-slot="${slot}" aria-label="${d[2]}" style="left:${ccx-46}px;top:${ccy-46}px"><img class="cat-spr" data-pose="${pose}" data-frames="${fr}" style="animation-delay:${(-(slot%5)*.37).toFixed(2)}s" src="assets/spr/${pose}/0.png" alt=""><span class="cat-label">${num}</span>${doneCls?'<span class="cat-done">✓</span>':''}</button>`};
-const mobileMenu=()=>innerWidth<=720||(innerWidth<=900&&(innerHeight>innerWidth||innerHeight<=500));
+const mobileMenu=()=>innerWidth<=720||innerHeight<=480||(innerWidth<=900&&(innerHeight>innerWidth||innerHeight<=500));
 const menuPageSize=()=>mobileMenu()&&innerHeight<=500?4:mobileMenu()?8:16;
 const isDone=d=>!!(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]]);
 /* Urutan level: eksperimen ke-N terkunci sampai eksperimen sebelumnya beres */

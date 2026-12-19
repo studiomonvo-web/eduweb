@@ -169,6 +169,7 @@ function aksi(t,x,y,max){t=CWT(t);X.save();X.font='800 40px "Baloo 2",system-ui'
 function cloud(t,cx,cy,max,sz,up){t=CWT(t);X.save();X.font=`800 ${sz}px "Baloo 2",system-ui`;const L=[''];
  String(t).split(' ').forEach(w=>{const n=(L[L.length-1]+' '+w).trim();if(X.measureText(n).width>max-30&&L[L.length-1])L.push(w);else L[L.length-1]=n});
  if(document.getElementById('sheet')?.style.display=='grid'){X.restore();return}
+ cy=Math.max(sz*1.2,Math.min(cy,H-(L.length/2)*sz*1.3-8));
  X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';
  L.forEach((l,i)=>{const ty=cy+(i-(L.length-1)/2)*sz*1.3;X.lineWidth=sz/3.5;X.strokeStyle='#fff4d6';X.strokeText(l,cx,ty);X.fillStyle='#3a2b45';X.fillText(l,cx,ty)});X.restore()}
 const drawTree=(im,x,gy,h)=>{if(im.complete&&im.naturalWidth)X.drawImage(im,x-h/2,gy-h*.922,h,h);else{line([[x,gy],[x,gy-h*.45]],'#a8603c',9);el(x,gy-h*.62,h*.2,h*.2,'#3f8f64','#3a2b45',3)}};
@@ -207,7 +208,7 @@ const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;play('bonk');play('yay'
    kata kerja (KETUK/GESER/TAHAN) + arah, supaya jelas menyentuh ke arah mana. */
 const GEST={ketuk:['KETUK','titik ▲ di area permainan'],geser:['GESER','◀ ▶ geser kiri / kanan'],tahan:['TAHAN','tahan lalu lepas']};
 const gestur=m=>!m?'ketuk':m.drag?'geser':(m.press&&m.release?'tahan':'ketuk');
-function guide(){if(demoOn)return;if(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches)return;if(!s||s.fresh||s.p=='done')return;const gg=s.verb?(s.verb=='drag'?'geser':(s.verb=='hold'||s.verb=='holdrelease')?'tahan':'ketuk'):gestur(s.m);let[nm,wh]=GEST[gg];nm=CWT(nm);wh=CWT(wh);
+function guide(){if(demoOn)return;if(typeof matchMedia==='function'&&(matchMedia('(max-width:720px)').matches||matchMedia('(max-height:480px)').matches))return;if(!s||s.fresh||s.p=='done')return;const gg=s.verb?(s.verb=='drag'?'geser':(s.verb=='hold'||s.verb=='holdrelease')?'tahan':'ketuk'):gestur(s.m);let[nm,wh]=GEST[gg];nm=CWT(nm);wh=CWT(wh);
  X.save();X.font='800 19px "Baloo 2",system-ui';const w1=X.measureText(nm).width;
  X.font='600 12.5px "Baloo 2",system-ui';const w2=X.measureText(wh).width;
  const bw=Math.max(w1,w2)+68,bh=50,bx=W-bw-12,by=54,cx=bx+25,cy=by+bh/2; /* di bawah pill ID/EN kanan atas */
@@ -424,7 +425,7 @@ const BAL={help:{blow:'TAHAN untuk tiup — lepas di zona hijau! 3 ronde',pop:'B
      const fw=balSt8=='kecil'?.238:balSt8=='sedang'?.375:.547,dW=2*R/fw;
      X.drawImage(bim,bx+w-dW/2,my-dW*.526,dW,dW);
    }else{el(bx+w,my,R,R*1.08,grad(bx,my,R,'#ffc1d0','#d9345c'),INK,3);el(bx-R*.4,my-R*.45,R*.14,R*.24,'#fffa',null,0,.6)}
-	   const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87],zx=x+16,zw=180,zy=G-272;
+	   const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87],zw=Math.min(180,W*.34),zx=x+16,zy=Math.max(46,G-238);
 	   ruler(zx+zw/2,zy,zw,s.v,'#ef476f',z[0],z[1]);
 	   txt('Ronde '+(s.round+1)+'/3 — lepas di hijau!',x+60,zy-22,18);s.at=[bx+w,my,R*1.7,s.p=='blow'&&s.held?'TIUP…':''];
    }}};
@@ -845,7 +846,7 @@ function step(dt){clock+=dt;
  if(s.focus&&T-(s.focusFailT||-9)<.5){const fq=(T-s.focusFailT)/.5;X.beginPath();X.arc(s.focus[0],s.focus[1],s.focus[2]*(0.75+fq*.25),0,7);X.strokeStyle=`rgba(239,71,111,${Math.max(0,1-fq)})`;X.lineWidth=4;X.stroke()}
  s.fx.forEach(drawfx);X.restore();
  if(document.getElementById('sheet')?.style.display!='grid'){const a=s.at;if(a&&s.wt>0)aksi(s.word,a[0],a[1],a[2]);else if(a&&a[3])aksi(a[3],a[0],a[1],a[2]);else if(s.wt>0)aksi(s.word,W/2,G-110,190)}s.at=null;juice();if(0)wave(s.word,W/2,H*.32,Math.min(48,W/(s.word.length*.62+2))*(1+Math.max(0,s.wt-1)*1.6),'#e5484d',6);
- const csz=Math.max(19,Math.round(17*W/Math.max(1,r.width)));
+ const csz=Math.max(16,Math.min(26,Math.round(17*W/Math.max(1,r.width))));
 	 const portraitSmall=typeof matchMedia==='function'&&matchMedia('(orientation:portrait) and (max-width:720px)').matches;
 	 /* Di HP instruksi utama dikelola oleh #game-instruction. Judul canvas dan
 	    cloud lama sengaja disembunyikan agar tidak menimpa Menu/ID-EN. */

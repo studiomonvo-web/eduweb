@@ -255,8 +255,212 @@ html body #mn#mn .pgbtn{min-width:44px!important;min-height:44px!important}
 html body #home{min-width:44px!important;min-height:44px!important}
 
 /* Game overlay */
-html body #game{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+html body #game{height:100%!important;max-height:100%!important;overflow:hidden!important}
 html body #joy{min-width:44px!important;min-height:44px!important}
 html body #nav,#nav button{min-height:44px!important}
 
 button,.tabs button,.mobile-exp,.pgbtn,#home{touch-action:manipulation!important}
+
+/* Integrasi glossy-btn.css: tombol Menu (#home) & pill bahasa (#langSw).
+   Spesifisitas ID berulang sengaja dipakai untuk mengalahkan rule lama
+   (!important di index.html & style runtime i18n.js). */
+html body #home#home#home.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  height:auto!important;
+  min-height:44px;
+  width:auto!important;
+  padding:.5em 1.4em!important;
+}
+html body #home#home#home .in{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body #langSw#langSw.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.22em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18)!important;
+  padding:.35em!important;
+  gap:.3em!important;
+  min-width:0;
+}
+html body #langSw#langSw button{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  border-radius:999px!important;
+}
+html body #langSw#langSw button.on{
+  background:#fff!important;
+  color:#d6336c!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 0 0 2px rgba(140,43,18,.5)!important;
+}
+
+/* Tombol demo "?" putih glossy di bawah Menu: klik = demo menjalankan misi */
+html body #demoBtn#demoBtn{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+}
+html body #demoBtn#demoBtn.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  box-shadow:0 2px 0 #b97e00,inset 0 2px 0 #fff!important;
+}
+body:has(#mn[style*="flex"]) #demoBtn,
+body:has(#ed[style*="flex"]) #demoBtn{display:none!important}
+
+/* Saat demo: semua menu HUD sembunyi, tombol "?" diganti Back putih glossy */
+html body #demoBack#demoBack{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+  display:none;
+}
+body.demo-on #demoBack{display:inline-flex!important}
+body.demo-on #demoBtn{display:none!important}
+body.demo-on #home,
+body.demo-on #langSw,
+body.demo-on #snd,
+body.demo-on #playBtn,
+body.demo-on #geoBtn,
+body.demo-on #fsBtn,
+body.demo-on #back,
+body.demo-on #game-instruction,
+body.demo-on .exp-count{display:none!important}
+
+/* Teks instruksi HTML dihapus (dobel dengan cloud canvas) */
+html body #game-instruction{display:none!important}
+
+/* Level terkunci (urutan beruntun): daftar mobile ikut digrey-out */
+html body #mn#mn .mobile-exp.locked{filter:grayscale(.95) brightness(.8);opacity:.75}
+
+/* Mobile fit: tab jenjang membungkus rapi di layar kecil, popup pas layar */
+@media (max-width:640px){
+  html body #mn#mn#mn .tabs{flex-wrap:wrap!important;justify-content:center;left:4px!important;right:4px!important}
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:13px!important;padding:6px 13px!important}
+  html body #demoBtn#demoBtn,html body #demoBack#demoBack{width:40px;height:40px;min-width:40px;font-size:19px!important}
+}
+@media (max-width:400px){
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:12px!important;padding:5px 10px!important}
+}
+
+/* Tab jenjang bawah: pill seperti referensi (aktif kuning, sisanya biru gelap) */
+html body #mn#mn#mn .tabs{gap:10px!important}
+html body #mn#mn#mn .tabs button:nth-child(n){
+  background:linear-gradient(180deg,#1a7a9c,#0d5a78)!important;
+  border:3px solid #083d54!important;
+  border-radius:999px!important;
+  box-shadow:0 4px 0 #083d54,inset 0 2px 0 rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font:700 clamp(13px,1.8vw,17px)/1.1 Fredoka,"Baloo 2",system-ui!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 2px 0 rgba(0,40,60,.35)!important;
+  padding:7px 16px!important;
+  min-height:44px;
+}
+html body #mn#mn#mn .tabs button br{display:none!important}
+html body #mn#mn#mn .tabs button.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  color:#6b4a00!important;
+  box-shadow:0 4px 0 #b97e00,inset 0 2px 0 rgba(255,255,255,.6)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)!important;
+  text-decoration:none!important;
+}
+
+/* Pager peta: pink glossy sama seperti tombol Menu */
+html body #mn#mn#mn .pgbtn{
+  background:linear-gradient(180deg,#ff8fb3,#ff5d8f)!important;
+  border:3px solid #b03a5e!important;
+  color:#fff!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15)!important;
+  text-shadow:0 2px 0 rgba(140,30,70,.45)!important;
+}
+html body #mn#mn#mn .pgbtn::before{
+  content:"";position:absolute;top:8%;left:14%;right:14%;height:38%;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15));pointer-events:none;
+}
+html body #mn#mn#mn .pgbtn .in{position:relative;z-index:1}
+
+/* Mode geser kucing: bar alat + status slot bisa di-drag */
+html body #catEditBar#catEditBar .glossy-btn{
+  display:inline-flex!important;
+  flex:none;
+  width:auto!important;
+  max-width:none!important;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  -webkit-text-stroke:0!important;
+}
+html body #catEditBar#catEditBar .glossy-btn[hidden]{display:none!important}
+#catEditBar{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:14px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}
+#mn.cat-edit .cat-slot{outline:2px dashed #fff;outline-offset:2px;cursor:grab;touch-action:none}
+#mn.cat-edit .cat-slot:hover{transform:none}
+#mn.cat-edit .cat-slot.dragging{cursor:grabbing;z-index:60!important;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+
+/* Fullscreen cover peta: pager ikut digeser masuk sebesar crop cover */
+html body.cwfull #mn#mn .pgbtn.pgprev{left:calc(var(--cropX,0)*1px + 10px)!important}
+html body.cwfull #mn#mn .pgbtn.pgnext{right:calc(var(--cropX,0)*1px + 10px)!important}
+
+/* Tanpa kotak dalam di teks penjelasan popup hasil: teks langsung di art popup */
+html body #sheet#sheet#sheet#sheet#sheet .ehasil .isiteks{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+/* ===== Tidy-fit final layer: teks & tombol tidak aneh/overflow di web & HP ===== */
+/* HUD game: pill tidak wrap/overflow di layar sempit */
+html body #hud{flex-wrap:wrap;gap:4px 8px}
+html body #hud span{white-space:nowrap;max-width:32vw;overflow:hidden;text-overflow:ellipsis;padding:2px 8px}
+/* Pill adegan tidak ketutup tombol bahasa ID/EN kanan-atas */
+html body #meta{max-width:calc(100vw - 120px);flex-wrap:wrap;justify-content:flex-end}
+html body #meta .pill{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+/* Label joystick masuk area pad (tidak kepotong di bawah layar) */
+html body #joy small{bottom:6px;left:6px;right:6px;font-size:clamp(9px,2.4vw,11px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Kuis: kartu selalu muat vertikal, tombol boleh wrap teks panjang (EN) */
+html body #quiz{max-height:calc(100dvh - 150px);overflow:auto}
+html body #quiz button{white-space:normal;text-align:center;min-height:44px}
+@media (orientation:landscape) and (max-height:500px){
+ html body #quiz{width:min(72vw,460px)!important;left:calc(50% + 26px)!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 140px)}
+}
+/* Papan & pager peta: teks panjang (EN) dipotong rapi, tidak keluar kotak */
+html body #mn#mn .papan{max-width:100%;overflow:hidden}
+html body #mn#mn .papan .pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #mn#mn .pglabel .in{max-width:min(60vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Kartu eksperimen mobile: meta & badge selesai tidak overflow awan */
+html body #mn#mn .mobile-exp-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #mn#mn .mobile-exp small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #mn#mn .mobile-exp-done{flex:none}
