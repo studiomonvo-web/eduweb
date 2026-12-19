@@ -12,11 +12,11 @@ const svg=(v,i)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http
 const telinga=svg('0 0 92 76',"<path d='M6 72Q4 14 20 5Q34 0 84 52Z' fill='#f3b183' stroke='#a85a45' stroke-width='4' stroke-linejoin='round'/><path d='M19 56Q17 25 26 21Q36 21 60 46Z' fill='#ff8fa3'/>");
 const pita=svg('0 0 290 66',"<path d='M2 20h46v42H2l15-21zM288 20h-46v42h46l-15-21z' fill='#2591c4' stroke='#155a80' stroke-width='3' stroke-linejoin='round'/><path d='M30 6Q145-3 260 6v46Q145 43 30 52z' fill='#45c1f0' stroke='#155a80' stroke-width='3' stroke-linejoin='round'/><path d='M38 13Q145 5 252 13' fill='none' stroke='#a5e8ff' stroke-width='4' stroke-linecap='round'/>");
 const S='html body #sheet#sheet#sheet',H=S+' .ehasil';
-let css=Object.entries(set).map(([id,u])=>`html body #${id}#${id}{width:54px!important;height:54px!important;background:${u} center/100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;transition:transform .12s cubic-bezier(.34,1.9,.64,1)}html body #${id}#${id}>*{display:none!important}html body #${id}#${id}:active{transform:scale(.82,.76);transition-duration:.05s}`).join('');
+let css=Object.entries(set).map(([id,u])=>`html body #${id}#${id}{width:54px!important;height:54px!important;background:${u} center/100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;transition:transform .3s ease-out}html body #${id}#${id}>*{display:none!important}html body #${id}#${id}:active{transform:scale(.93);transition-duration:.18s}`).join('');
 css+=`html body #snd#snd.mati{filter:grayscale(1) brightness(.8)}
 ${S}:has(.ehasil){background:#2a1a30a8!important;place-items:center!important}
 @font-face{font-family:Lilita;src:url(assets/lilita.woff2) format('woff2')}
-${H}{position:relative;box-sizing:border-box;width:min(430px,86vw);margin:46px auto 6px;padding:30px 24px 14px;background:#ffe9bd!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:muncul .26s cubic-bezier(.34,1.56,.64,1)}
+${H}{position:relative;box-sizing:border-box;width:min(430px,86vw);margin:46px auto 6px;padding:30px 24px 14px;background:#ffe9bd!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:muncul .5s ease-out both}
 ${H}::before,${H}::after{content:'';position:absolute;z-index:-1;top:-44px;width:92px;height:76px;background:${telinga} center/100% no-repeat}
 ${H}::before{left:6px}${H}::after{right:6px;scale:-1 1}
 ${H} *{font-family:Lilita,'Baloo 2',sans-serif!important;font-weight:400!important;-webkit-text-stroke:0!important;color:#8a4a35!important;letter-spacing:.3px}
@@ -27,18 +27,20 @@ ${H} .isiteks{max-height:25vh;overflow:auto;background:#fff5d9!important;border-
 ${H} .rumus{font-size:19px;color:#1b6f9c!important}
 ${H} [hidden]{display:none}
 ${H} .aksi{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px}
-${H} .aksi button,${H} .x{cursor:pointer;color:#fff!important;border:3px solid #fff6da!important;border-radius:30px!important;text-shadow:0 2px 0 #0005!important}
+${H} .aksi button,${H} .x{cursor:pointer;transition:translate .25s ease-out,box-shadow .25s ease-out;color:#fff!important;border:3px solid #fff6da!important;border-radius:30px!important;text-shadow:0 2px 0 #0005!important}
 ${H} .aksi button{font-size:18px;padding:5px 16px}
 ${H} .biru,${H} .tanya{background:linear-gradient(#7fdcff 0 45%,#35b6ee 45%)!important;box-shadow:0 5px 0 #1b6f9c!important}
 ${H} .aksi .merah{font-size:25px;padding:5px 30px;background:linear-gradient(#ff8a5c 0 45%,#f4502a 45%)!important;box-shadow:0 5px 0 #a82a14!important}
 ${H} .x{position:absolute;right:-20px;top:4px;width:40px;height:40px;background:#ffc22e!important;box-shadow:0 4px 0 #b87400!important;font-size:22px}
 ${H} .x::before{content:'×'}
-${H} button:active{translate:0 4px;box-shadow:none!important}
+${H} button:active{translate:0 2px;box-shadow:none!important}
 ${H} .bintang{position:static;margin:4px 0 0;display:flex;justify-content:center;gap:6px}
 ${H} .bintang i{width:40px;height:40px;background:${bintang('#c9b99a')} center/contain no-repeat!important}
 ${H} .bintang i:nth-child(2){translate:0 -10px;scale:1.18}
-${H} .bintang i.isi{background-image:${bintang('#ffd23f')}!important;animation:pop .4s var(--d) cubic-bezier(.34,2,.64,1) both}
-@keyframes muncul{from{opacity:0;transform:translateY(40px) scale(.7)}}@keyframes pop{from{transform:scale(0) rotate(-90deg)}}`;
+${H} .bintang i.isi{background-image:${bintang('#ffd23f')}!important;animation:pop .55s var(--d) ease-out both}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}}@keyframes pop{from{opacity:0;transform:scale(.5)}}`;
+/* MINDFUL: popup hasil & tombol samping diam total untuk pengguna reduced-motion. */
+css+='@media (prefers-reduced-motion:reduce){html body #sheet .ehasil,html body #sheet .ehasil *{animation:none!important}html body #snd,html body #playBtn,html body #geoBtn,html body #fsBtn{transition:none!important}}';
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
 document.addEventListener('click',e=>{const b=e.target.closest('#snd,#playBtn,#geoBtn,#fsBtn');if(!b)return;if(b.id=='snd')b.classList.toggle('mati');else window.ACT&&ACT.play('tap')},true);
 })();
@@ -65,16 +67,16 @@ st.textContent=`${H} *{color:#111!important;text-shadow:none!important}
 ${H} .bintang{margin:10px 0 8px;gap:12px;align-items:center;min-height:66px}
 ${H} .bintang i{width:52px;height:52px}
 ${H} .bintang i:nth-child(2){scale:1.3}
-${H} .bintang i.isi{animation:pop .5s var(--d) cubic-bezier(.34,2,.64,1) both,goyang 1.6s calc(var(--d) + .6s) ease-in-out infinite}
-@keyframes goyang{50%{transform:translateY(-6px) rotate(8deg)}}
+${H} .bintang i.isi{animation:pop .55s var(--d) ease-out both,goyang 3.6s calc(var(--d) + .8s) ease-in-out infinite}
+@keyframes goyang{50%{transform:translateY(-3px) rotate(3deg)}}
 ${H} .aksi{gap:30px;padding-right:12px}
 ${H} .aksi button{position:relative;border:3px solid #8a4632!important;box-shadow:0 4px 0 #8a4632!important}
 ${H} .aksi .biru,${H} .aksi .tanya{background:#ffd9a8!important}
 ${H} .aksi .merah{background:#ff9d76!important}
-${H} .aksi button::after{content:'';position:absolute;z-index:-1;left:calc(100% - 9px);bottom:-3px;width:30px;height:37px;background:${ekor('#ffb477')} center/100% no-repeat;transform-origin:10% 85%;animation:kibas 1.3s ease-in-out infinite alternate}
+${H} .aksi button::after{content:'';position:absolute;z-index:-1;left:calc(100% - 9px);bottom:-3px;width:30px;height:37px;background:${ekor('#ffb477')} center/100% no-repeat;transform-origin:10% 85%;animation:kibas 2.8s ease-in-out infinite alternate}
 ${H} .aksi .merah::after{background-image:${ekor('#ff9d76')}}
 ${H} .aksi button{isolation:auto}
-@keyframes kibas{from{transform:rotate(-10deg)}to{transform:rotate(16deg)}}
+@keyframes kibas{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
 ${H} .x{background:#ffd9a8!important;border-color:#8a4632!important;box-shadow:0 3px 0 #8a4632!important}`;
 document.head.append(st)})();
 (()=>{const H='html body #sheet#sheet#sheet#sheet .ehasil',st=document.createElement('style');
@@ -84,7 +86,7 @@ st.textContent=`${H} *{color:#111!important;text-shadow:none!important}${H} .aks
 document.body.classList.add('siap');
 /* Label hijau jadi krem bertulisan hitam; kartu memantul seperti tween Godot. */
 {const st=document.createElement('style');st.textContent=`html body #sheet#sheet#sheet .card>.awan::after{background:#fff1cf!important;color:#111!important;-webkit-text-stroke:0!important;text-shadow:none!important}
-html body #sheet#sheet#sheet .ehasil{animation:lenting .3s cubic-bezier(.34,1.56,.64,1)}
-@keyframes lenting{0%{transform:translateY(70px) scale(.5,.6);opacity:0}45%{transform:translateY(-10px) scale(.95,1.08);opacity:1}65%{transform:scale(1.06,.93)}82%{transform:scale(.98,1.02)}}`;document.head.append(st)}
+html body #sheet#sheet#sheet .ehasil{animation:lenting .5s ease-out both}
+@keyframes lenting{from{transform:translateY(12px);opacity:0}}`;document.head.append(st)}
 /* Kartu kucing dikecilkan. */
 {const st=document.createElement('style');st.textContent=`html body #sheet#sheet#sheet#sheet .ehasil{zoom:.82}html body #sheet#sheet#sheet#sheet .ehasil .isiteks p,html body #sheet#sheet#sheet#sheet .ehasil .nilai{font-size:15.5px}`;document.head.append(st)}

@@ -56,14 +56,14 @@ const css=`#mn,#sheet{position:fixed;inset:0;z-index:30;display:none;font-family
 .map{position:relative;max-width:420px;margin:14px auto}.map svg{position:absolute;inset:0;width:100%;height:100%}
 .tile{position:absolute;width:118px;height:104px;border:4px solid #3f7d3a;border-radius:26px;background:#fff6dc;box-shadow:0 0 0 4px #b7e58f,0 8px 0 4px #3f7d3a;font:800 14px/1.15 "Baloo 2",system-ui;color:#3f3128;padding:6px}
 .tile b{display:block;font-size:34px;line-height:1.3}.tile::before{content:"";position:absolute;left:-14px;top:-14px;font-size:22px}.tile::after{content:attr(data-s);position:absolute;right:-10px;top:-14px;font-size:22px}
-#mcat{position:absolute;width:74px;transition:left .2s cubic-bezier(.34,1.4,.64,1),top .2s cubic-bezier(.34,1.4,.64,1);pointer-events:none;z-index:2;animation:hop .6s ease-in-out infinite}
+#mcat{position:absolute;width:74px;transition:left .45s ease-out,top .45s ease-out;pointer-events:none;z-index:2;animation:hop 2.6s ease-in-out infinite alternate}
 #sheet{background:#2b211d88;place-items:end center;padding:10px}
 .card{background:#fff6dc;border:4px solid #3f7d3a;box-shadow:0 0 0 4px #b7e58f;border-radius:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:14px 16px;font:500 15px/1.45 system-ui}
 .card h2{font:800 21px/1.2 "Baloo 2",system-ui;margin:0 0 6px}.card p{margin:6px 0}.f{background:#3f3128;color:#ffe08a;border-radius:10px;padding:8px;text-align:center;font:700 17px ui-monospace,monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .btn{flex:1}
 #meta,#prev,#next,#pp,#quizBtn{display:none!important}#home{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:20}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:300px;margin:6px auto;position:relative}
-.grid i{aspect-ratio:1;border:2px solid #3f7d3a;border-radius:10px;background:#c9ee9f;display:grid;place-items:center;font-style:normal;font-size:28px}.grid img{position:absolute;width:18%;height:24%;object-fit:contain;transition:left .15s cubic-bezier(.34,1.4,.64,1),top .15s cubic-bezier(.34,1.4,.64,1)}
+.grid i{aspect-ratio:1;border:2px solid #3f7d3a;border-radius:10px;background:#c9ee9f;display:grid;place-items:center;font-style:normal;font-size:28px}.grid img{position:absolute;width:18%;height:24%;object-fit:contain;transition:left .45s ease-out,top .45s ease-out}
 pre{background:#263238;color:#c5f7c0;border-radius:10px;padding:8px;font-size:13px;min-height:54px;margin:6px 0;white-space:pre-wrap}`;
 document.head.insertAdjacentHTML('beforeend',`<style>.town{margin-top:5vh!important}#mn::after{content:"";position:fixed;left:0;right:0;bottom:0;height:160px;z-index:-1;background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22160%22%3E%3Cpath%20d%3D%22M41%2060h8v30h-8z%22%20fill%3D%22%23a8603c%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2250%22%20r%3D%2222%22%20fill%3D%22%233f8f64%22%20stroke%3D%22%233a2b45%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M346%2060h8v30h-8z%22%20fill%3D%22%23a8603c%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2250%22%20r%3D%2222%22%20fill%3D%22%233f8f64%22%20stroke%3D%22%233a2b45%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%20112h400M0%20132h400M10%20104v36M36%20104v36M62%20104v36M88%20104v36M114%20104v36M140%20104v36M166%20104v36M192%20104v36M218%20104v36M244%20104v36M270%20104v36M296%20104v36M322%20104v36M348%20104v36M374%20104v36%22%20stroke%3D%22%235b4654%22%20stroke-width%3D%226%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E') center bottom repeat-x}@media(orientation:landscape){.town{margin-top:0!important}#mn::after{bottom:-30px}}</style><style>${css}</style><style>`+"\n#mn{flex-direction:column;align-items:center;overflow:hidden!important;background:#72b4cf!important;padding:10px 8px 96px!important}\n#mn h1{margin:0 56px 8px!important;flex:none;z-index:2}#mn>svg{flex:1;min-height:0;width:100%;position:relative;z-index:1}#mn>svg.land{display:none}#mn::after{display:none}.lot{cursor:pointer}\n@media(orientation:landscape){#mn{padding:6px 8px 78px!important}#mn>svg.port{display:none}#mn>svg.land{display:block}}\n.tabs{z-index:3}\n.card{background:#fff!important;border:0!important;box-shadow:0 8px 0 #0003!important;border-radius:24px!important;color:#3a2b35;font-family:Nunito,system-ui!important;text-align:center}\n.card .ic{width:84px;height:84px}.card .ic svg{width:100%;height:100%;display:block}.tabs button:nth-child(4){font-size:9.5px!important;background:#8a6cc4!important}.card h2{font:400 21px/1.3 \"Young Serif\",serif!important}.card .btn{background:#ffc933!important;color:#3a2b35!important;border:0!important;border-radius:30px!important;box-shadow:0 5px 0 #b98a14!important;font:900 15px Nunito,system-ui!important;padding:12px!important}\n.f{background:#4d3a47!important}"+`
 #mn{position:fixed;inset:0;overflow-y:auto;background:linear-gradient(#72b4cf 0 150px,#8fac7c 0)!important;padding:14px 12px 110px!important;text-align:center;z-index:10}
@@ -78,7 +78,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.town{margin-top:5vh!import
 .tabs button{width:64px;height:64px;border-radius:50%!important;border:0!important;background:#f04452!important;color:#fff!important;font:900 11px/1 Nunito!important;padding:0!important;box-shadow:0 7px 0 #0004!important}
 .tabs button:nth-child(2){background:#45b36b!important}.tabs button:nth-child(3){background:#3b8fe8!important}.tabs button.on{outline:5px solid #ffc933}
 body:has(#mn[style*="display: none"]) #back{display:none}
-@media(orientation:landscape){#mn{padding:8px 12px 84px!important;background:linear-gradient(#72b4cf 0 90px,#8fac7c 0)!important}#mn h1{margin-bottom:12px!important;font-size:19px!important}.town{grid-template-columns:repeat(4,1fr);max-width:860px;border-width:14px;padding:10px}.roof{height:24px}.wall{padding:4px 0}.ic{width:44px;height:44px}.lot b{margin-top:8px}.tabs{bottom:12px}.tabs button{width:54px;height:54px}}.lot .zone{transition:opacity .15s}.lot:hover .zone{opacity:.15!important}.lot:focus-visible .zone{opacity:.25!important}
+@media(orientation:landscape){#mn{padding:8px 12px 84px!important;background:linear-gradient(#72b4cf 0 90px,#8fac7c 0)!important}#mn h1{margin-bottom:12px!important;font-size:19px!important}.town{grid-template-columns:repeat(4,1fr);max-width:860px;border-width:14px;padding:10px}.roof{height:24px}.wall{padding:4px 0}.ic{width:44px;height:44px}.lot b{margin-top:8px}.tabs{bottom:12px}.tabs button{width:54px;height:54px}}.lot .zone{transition:opacity .35s ease}.lot:hover .zone{opacity:.15!important}.lot:focus-visible .zone{opacity:.25!important}
 #mn h1{position:relative;z-index:5}
 #mn .stagewrap{position:absolute;left:0;right:0;top:var(--fitTop,84px);bottom:var(--fitBot,96px);overflow:hidden}
 #mn .stage{position:absolute;left:50%;top:50%;width:1366px;height:624px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
@@ -101,29 +101,34 @@ body:has(#mn[style*="display: none"]) #back{display:none}
 #mn .pgbtn:disabled{opacity:.35;cursor:default}
 #mn .stagewrap{touch-action:none}
 #mn .cells{position:absolute;inset:0;will-change:transform}
-@keyframes mnSlideR{from{transform:translateX(70px);opacity:.4}to{transform:none;opacity:1}}
-@keyframes mnSlideL{from{transform:translateX(-70px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes mnSlideR{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes mnSlideL{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}
 #mn .pglabel{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:transparent;clip-path:none;pointer-events:none}
 #mn .pglabel .in{display:block;background:#fffdf4;border:3px solid #4a3b36;border-radius:999px;margin:0;padding:5px 18px 6px;font-size:17px;font-weight:900;color:#3a2b35;white-space:nowrap;box-shadow:0 4px 0 #4a3b36}
-#mn .cat-slot{position:absolute;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .15s}
+#mn .cat-slot{position:absolute;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .35s ease-out}
 #mn#mn .cat-label{margin-top:-16px}
-#mn .cat-slot:hover{transform:scale(1.08);z-index:10}
+#mn .cat-slot:hover{transform:scale(1.045);z-index:10}
 #mn .cat-slot.locked{filter:grayscale(.92) brightness(.78);cursor:not-allowed}
 #mn .cat-slot.locked:hover{transform:none}
 #mn#mn .cat-slot.locked .cat-label{background:linear-gradient(180deg,#c3ccd4,#8a97a3)!important;border-color:#5d6b76!important;box-shadow:0 3px 0 #5d6b76,inset 0 2px 0 rgba(255,255,255,.6)!important;color:#2b3844!important;text-shadow:none!important}
 #mn .cat-slot:focus-visible{outline:3px dashed #fff;outline-offset:4px;border-radius:12px}
 #mn .cat-spr{width:88px;height:88px;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0005);transform-origin:50% 85%}
-#mn .cat-slot.anim-bob .cat-spr{animation:catBob 1.7s ease-in-out infinite alternate}
-@keyframes catBob{from{transform:scaleY(1)}to{transform:scaleY(1.045)}}
-#mn .cat-slot.anim-hop .cat-spr{animation:catHop 1.15s ease-in-out infinite}
-@keyframes catHop{0%,100%{transform:scaleY(1)}30%{transform:scaleY(1.06)}52%{transform:scaleY(.94)}70%{transform:scaleY(1.02)}}
-#mn .cat-slot.anim-sway .cat-spr{animation:catSway 2.3s ease-in-out infinite alternate}
-@keyframes catSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-#mn .cat-slot.anim-wiggle .cat-spr{animation:catWiggle .9s ease-in-out infinite}
-@keyframes catWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.03)}}
-#mn .cat-slot.anim-float .cat-spr{animation:catFloat 2.7s ease-in-out infinite alternate}
-@keyframes catFloat{from{transform:rotate(-1.5deg)}to{transform:rotate(2deg)}}
-@media (prefers-reduced-motion:reduce){#mn .cat-spr{animation:none!important}}
+/* MINDFUL: semua animasi loop di menu pelan (>=2.4s), amplitudo kecil, ease-in-out bolak-balik —
+   tidak ada lompatan, squash, atau kedipan cepat. Nama class tetap agar HTML tidak berubah. */
+#mn .cat-slot.anim-bob .cat-spr{animation:catBob 2.6s ease-in-out infinite alternate}
+@keyframes catBob{from{transform:scaleY(1)}to{transform:scaleY(1.03)}}
+#mn .cat-slot.anim-hop .cat-spr{animation:catHop 2.8s ease-in-out infinite alternate}
+@keyframes catHop{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.02)}}
+#mn .cat-slot.anim-sway .cat-spr{animation:catSway 3.2s ease-in-out infinite alternate}
+@keyframes catSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#mn .cat-slot.anim-wiggle .cat-spr{animation:catWiggle 3s ease-in-out infinite alternate}
+@keyframes catWiggle{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.015)}}
+#mn .cat-slot.anim-float .cat-spr{animation:catFloat 3.6s ease-in-out infinite alternate}
+@keyframes catFloat{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+#mn .tabs button{transition:transform .3s ease-out,filter .3s ease-out}
+#mn .tabs button:active{transform:scale(.96)}
+#mn .pgbtn{transition:transform .3s ease-out,filter .3s ease-out,opacity .3s ease-out}
+@media (prefers-reduced-motion:reduce){#mn .cat-spr,#mcat{animation:none!important}#mn *{transition-duration:.01ms!important}#catInfoPop .wood{animation:none!important}}
 /* Label jadi tombol angka pink glossy (nomor eksperimen) */
 #mn#mn .cat-label{
   position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
@@ -137,9 +142,9 @@ body:has(#mn[style*="display: none"]) #back{display:none}
 }
 #mn#mn .cat-label::before{content:"";position:absolute;top:5%;left:12%;right:12%;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1));pointer-events:none}
 /* Kamera zoom-in ke kucing saat angka diklik (seluruh peta ikut membesar) */
-#mn .cat-slot .cat-spr{transition:transform .3s cubic-bezier(.2,1.5,.4,1)}
+#mn .cat-slot .cat-spr{transition:transform .5s ease-out}
 #mn .cat-slot.zoom-in{z-index:80}
-#mn .cat-slot.zoom-in .cat-spr{animation:none!important;transform:scale(1.65);transform-origin:50% 100%}
+#mn .cat-slot.zoom-in .cat-spr{animation:none!important;transform:scale(1.45);transform-origin:50% 100%}
 /* PopUp kayu model lama: papan kayu + rivet putih, muncul dekat kucing */
 #catInfoPop{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;pointer-events:none;background:rgba(18,28,44,.55);backdrop-filter:blur(3px) saturate(.85);-webkit-backdrop-filter:blur(3px) saturate(.85)}
 #catInfoPop[hidden]{display:none}
@@ -148,12 +153,12 @@ body:has(#mn[style*="display: none"]) #back{display:none}
   background:none;border:0;box-shadow:none;padding:0;
   font-family:"Baloo 2",system-ui,sans-serif;color:#111;
   pointer-events:auto;
-  animation:woodPop .26s cubic-bezier(.2,1.5,.4,1) both;
+  animation:woodPop .5s ease-out both;
 }
 #catInfoPop .wood .dlg-img{display:block;width:100%;height:auto;pointer-events:none}
 #catInfoPop .wood .dlg-txt{position:absolute;left:10%;right:10%;top:60%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
 #catInfoPop .wood .dlg-btns{margin-top:2px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@keyframes woodPop{from{transform:scale(.55) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes woodPop{from{transform:scale(.96) translateY(10px);opacity:0}to{transform:none;opacity:1}}
 #catInfoPop .wood .n{display:inline-flex;font:700 12px Fredoka,"Baloo 2",system-ui;color:#fff;background:linear-gradient(180deg,#ff8fb3,#ff5d8f);border:2px solid #b03a5e;border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 2px 0 #b03a5e}
 #catInfoPop .wood h3{margin:0;font:800 15px/1.2 "Baloo 2",system-ui;color:#111;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #catInfoPop .wood .glossy-btn{margin:5px 3px 0;font-size:14px}
@@ -252,6 +257,10 @@ const shortTitle=t=>{const low=t.toLowerCase(),hit=SHORTMAP.find(([k])=>low.incl
 const CAT_POSES=['amati_kanan','amati_kiri','angguk','angkat_atas','bawa_nampan_kanan','bawa_nampan_kiri','belakang_angkat_kanan','belakang_angkat_kiri','belakang_dorong_kanan','belakang_dorong_kiri','belakang_idle_kanan','belakang_idle_kiri','belakang_jalan_kanan','belakang_jalan_kiri','belakang_joget_kanan','belakang_joget_kiri','belakang_lambai_kanan','belakang_lambai_kiri','belakang_lari_kanan','belakang_lari_kiri','belakang_lompat_kanan','belakang_lompat_kiri','belakang_manjat_kanan','belakang_manjat_kiri','belakang_tunjuk_kanan','belakang_tunjuk_kiri','berhasil','bidik_kanan','bidik_kiri','cilukba','cuci','dengar_kanan','dengar_kiri','dorong_kanan','dorong_kiri','gagal','geleng','gelinding_roda_kanan','gelinding_roda_kiri','gowes_kanan','gowes_kiri','hore','idle','jalan_kanan','jalan_kiri','jempol','jemur_tunggu','jilat_es_krim','joget','jungkit','kaget','lari_kanan','lari_kiri','lompat','makan','manjat_kanan','manjat_kiri','marah','mendarat','menguap','mikir','minum','panas','pegang_depan','peluk_benda','samping_angkat_kanan','samping_angkat_kiri','samping_bawa_kanan','samping_bawa_kiri','samping_dorong_kanan','samping_dorong_kiri','samping_duduk_kanan','samping_duduk_kiri','samping_idle_kanan','samping_idle_kiri','samping_jalan_kanan','samping_jalan_kiri','samping_lari_kanan','samping_lari_kiri','samping_lompat_kanan','samping_lompat_kiri','samping_ngintip_kanan','samping_ngintip_kiri','samping_sapu_kanan','samping_sapu_kiri','samping_tarik_kanan','samping_tarik_kiri','samping_tunjuk_kanan','samping_tunjuk_kiri','sapa_tap','sapu_kanan','sapu_kiri','sedih','senang_love','serong_angkat_kanan','serong_angkat_kiri','serong_dorong_kanan','serong_dorong_kiri','serong_idle_kanan','serong_idle_kiri','serong_jalan_kanan','serong_jalan_kiri','serong_joget_kanan','serong_joget_kiri','serong_lambai_kanan','serong_lambai_kiri','serong_lari_kanan','serong_lari_kiri','serong_lompat_kanan','serong_lompat_kiri','serong_manjat_kanan','serong_manjat_kiri','serong_tunjuk_kanan','serong_tunjuk_kiri','sikat_gigi','silang_tangan','sorot_senter_kanan','sorot_senter_kiri','takut_petir','tap_cepat_kanan','tap_cepat_kiri','tarik_kanan','tarik_kiri','tarik_tali_kanan','tarik_tali_kiri','tepuk_tangan','terpental_kanan','terpental_kiri','tertawa','tidur','tiup_cium','tuang_kanan','tuang_kiri'];
 const FR6=new Set(['angguk','cilukba','geleng','hore','jempol','jilat_es_krim','makan','marah','menguap','mikir','minum','peluk_benda','sedih','silang_tangan','tepuk_tangan','tiup_cium']);
 const framesOf=p=>(FR6.has(p)||/^(belakang|samping|serong)_/.test(p))?6:4;
+/* Bulu per kucing di peta: palet SPRCOATS dari action.js (window.CWCOATS), dipilih dari indeks adegan
+   d[0] dengan rumus yang sama seperti di game ((idx*7)%16) — kucing yang diketuk di peta tampil
+   dengan bulu yang sama saat dimainkan. Tanpa CWCOATS (muat tunggal), filter kosong = bulu asli. */
+const catCoatF=idx=>{const C=window.CWCOATS;if(!C||!C.length)return'';const n=C.length;return C[(((+idx||0)*7)%n+n)%n].f||''};
 const CAT_POS=[
   [180,120],[420,80],[680,150],[940,100],[1180,140],
   [200,280],[460,240],[720,300],[980,260],[1220,290],
@@ -301,11 +310,11 @@ function catCard(d,gi,slot,center){
   const [ccx,ccy]=clampOnIsland(center[0],center[1],ISLANDS[slot%4]);
   const num=gi+1;
   const pose=CAT_POSES[(gi*29)%CAT_POSES.length];
-  const fr=framesOf(pose);
+  const fr=framesOf(pose),coatF=catCoatF(d[0]);
   const title=shortTitle(d[2]);
   const doneCls=(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]])?' done':'';
   const lockCls=lockedGi(gi)?' locked':'';
-  return `<button class="cat-slot anim-${CAT_ANIMS[slot%5]}${lockCls}" data-i="${gi}" data-slot="${slot}" aria-label="${d[2]}" style="left:${ccx-46}px;top:${ccy-46}px"><img class="cat-spr" data-pose="${pose}" data-frames="${fr}" style="animation-delay:${(-(slot%5)*.37).toFixed(2)}s" src="assets/spr/${pose}/0.png" alt=""><span class="cat-label">${num}</span>${doneCls?'<span class="cat-done">✓</span>':''}</button>`};
+  return `<button class="cat-slot anim-${CAT_ANIMS[slot%5]}${lockCls}" data-i="${gi}" data-slot="${slot}" aria-label="${d[2]}" style="left:${ccx-46}px;top:${ccy-46}px"><img class="cat-spr" data-pose="${pose}" data-frames="${fr}" style="${coatF?'filter:'+coatF+' drop-shadow(0 5px 3px #0005);':''}animation-delay:${(-(slot%5)*.37).toFixed(2)}s" src="assets/spr/${pose}/0.png" alt=""><span class="cat-label">${num}</span>${doneCls?'<span class="cat-done">✓</span>':''}</button>`};
 const mobileMenu=()=>innerWidth<=720||innerHeight<=480||(innerWidth<=900&&(innerHeight>innerWidth||innerHeight<=500));
 const menuPageSize=()=>mobileMenu()&&innerHeight<=500?4:mobileMenu()?8:16;
 const isDone=d=>!!(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]]);
@@ -315,7 +324,7 @@ function scene(){
   const all=list_(),size=menuPageSize(),pages=Math.max(1,Math.ceil(all.length/size));if(pg>=pages)pg=pages-1;
   if(mobileMenu()){
     const tr=window.CWT||((x)=>x),compact=size===4;
-    const items=all.slice(pg*size,pg*size+size).map((d,j)=>{const idx=pg*size+j,title=tr(shortTitle(d[2])),completed=isDone(d);return `<button class="mobile-exp${completed?' is-done':''}${lockedGi(idx)?' locked':''}" data-i="${idx}" aria-label="${d[2]}${completed?', '+tr('Selesai'):''}" title="${d[2]}"><span class="mobile-exp-cat" aria-hidden="true"><img src="assets/spr/menu-cat-cloud-menu.png" alt=""></span><span class="mobile-exp-cloud"><svg class="mobile-exp-cloud-shape" viewBox="0 0 220 110" aria-hidden="true" focusable="false"><path d="M43 43C31 28 41 13 57 14 67 0 91 2 99 16c13-12 36-11 44 2 20-8 37 5 31 20 24-3 35 13 24 28 15 14 2 29-17 26-17 13-37 7-48-1-18 11-41 10-54-2-17 12-37 5-36-11L20 94l8-29C11 58 20 37 43 43Z"/></svg><span class="mobile-exp-title">${title}</span><span class="mobile-exp-meta"><small>${tr('Eksperimen')} ${idx+1}</small>${completed?`<b class="mobile-exp-done">✓ ${tr('Selesai')}</b>`:''}</span></span></button>`}).join('');
+    const items=all.slice(pg*size,pg*size+size).map((d,j)=>{const idx=pg*size+j,title=tr(shortTitle(d[2])),completed=isDone(d);return `<button class="mobile-exp${completed?' is-done':''}${lockedGi(idx)?' locked':''}" data-i="${idx}" aria-label="${d[2]}${completed?', '+tr('Selesai'):''}" title="${d[2]}"><span class="mobile-exp-cat" aria-hidden="true"><img src="assets/spr/menu-cat-cloud-menu.png" alt="" style="filter:${catCoatF(d[0])} drop-shadow(0 2px 2px rgba(54,43,38,.22))"></span><span class="mobile-exp-cloud"><svg class="mobile-exp-cloud-shape" viewBox="0 0 220 110" aria-hidden="true" focusable="false"><path d="M43 43C31 28 41 13 57 14 67 0 91 2 99 16c13-12 36-11 44 2 20-8 37 5 31 20 24-3 35 13 24 28 15 14 2 29-17 26-17 13-37 7-48-1-18 11-41 10-54-2-17 12-37 5-36-11L20 94l8-29C11 58 20 37 43 43Z"/></svg><span class="mobile-exp-title">${title}</span><span class="mobile-exp-meta"><small>${tr('Eksperimen')} ${idx+1}</small>${completed?`<b class="mobile-exp-done">✓ ${tr('Selesai')}</b>`:''}</span></span></button>`}).join('');
     const pager=all.length>size?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
     return `<div class="stagewrap mobile-stagewrap"><div class="stage mobile-stage${compact?' mobile-stage--compact':''}" style="background-image:url('${innerHeight>innerWidth?bgPortrait:bgLandscape}');background-size:cover;background-position:center"><div class="mobile-list">${items}</div>${pager}</div></div>`;
   }
@@ -333,7 +342,11 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  mn.querySelector('h1').insertAdjacentHTML('afterend',`<div class="exp-count" aria-label="${tr('Progres eksperimen')}">${completed} / ${DB[tab].length} ${tr('Selesai')} · ${tr('Pilih → Main → Belajar')}</div>`);
  fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();
  catTimers.forEach(clearInterval);catTimers=[];
- mn.querySelectorAll('.cat-spr').forEach((im,k)=>{const pose=im.dataset.pose,fr=+im.dataset.frames||4;let f=0;catTimers.push(setInterval(()=>{f=(f+1)%fr;im.src=`assets/spr/${pose}/${f}.png`},190+(k%4)*40))});
+ mn.querySelectorAll('.cat-spr').forEach((im,k)=>{const pose=im.dataset.pose,fr=+im.dataset.frames||4;let f=0,dir=1;
+  /* MINDFUL: frame kucing di peta maju-mundur perlahan (bukan melompat balik ke frame 0 tiap ~0,2 dtk);
+     pengguna reduced-motion mendapat frame diam. */
+  if(fr<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  catTimers.push(setInterval(()=>{f+=dir;if(f>=fr-1){f=fr-1;dir=-1}else if(f<=0){f=0;dir=1}im.src=`assets/spr/${pose}/${f}.png`},460+(k%4)*110))});
  /* Bar geser kucing (drag langsung di peta + Simpan, tanpa utak-atik code) */
  const bar=document.createElement('div');bar.id='catEditBar';
  bar.innerHTML=`<button type="button" class="glossy-btn gb-sm" data-theme="purple"><span>${editCats?'Selesai':'Geser'}</span></button><button type="button" class="glossy-btn gb-sm" data-theme="green"${editCats?'':' hidden'}><span>Simpan</span></button><button type="button" class="glossy-btn gb-sm" data-theme="red"${editCats?'':' hidden'}><span>Atur Ulang</span></button>`;
@@ -521,7 +534,7 @@ const u=`data:image/svg+xml,`+encodeURIComponent(`<svg xmlns='http://www.w3.org/
 const st=document.createElement('style'),S='html body #sheet#sheet';
 st.textContent=`${S}{background:transparent!important;backdrop-filter:none!important}
 ${S} .card{position:fixed;inset:0;width:auto;max-width:none!important;animation:none!important;transform:none!important;cursor:pointer}
-${S} .card>.awan{position:absolute;width:min(440px,94vw);padding:16px 20px!important;background:#fffaf0!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box;animation:pop .14s cubic-bezier(.34,1.56,.64,1)}
+${S} .card>.awan{position:absolute;width:min(440px,94vw);padding:16px 20px!important;background:#fffaf0!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box;animation:awanPop .5s ease-out both}
 ${S} .awan *{-webkit-text-stroke:0;animation:none!important}
 ${S} .awan .row{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 ${S} .awan .row .btn{width:100%;font-size:19px!important;line-height:1.25;white-space:normal;padding:6px!important;margin:0!important}
@@ -541,7 +554,7 @@ ${S} .awan h2,${S} .awan p{font-size:15.5px!important;min-height:50px;margin:0!i
 ${S} .awan .f{font-size:19px!important}
 ${S} .awan .row .btn{font-size:15.5px!important;padding:5px 12px!important;margin-top:5px!important}
 ${S} .awan .row .skipdemo{font-size:14px!important;color:#7a6a58!important;margin-top:16px!important;padding:6px 10px!important}
-@keyframes pop{from{scale:.6;opacity:0}}`;
+@keyframes awanPop{from{opacity:0;translate:0 12px}}`;
 	document.head.append(st)}
 
 	/* Lesson card: modal center, compact, tanpa scroll untuk isi singkat. */
@@ -585,20 +598,20 @@ new MutationObserver(()=>{const card=sheet.querySelector('.card'),aw=card&&card.
  #gameReveal.is-opening .reveal-bg{opacity:.04}
  #gameReveal .reveal-bg:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#c9f3ff 0,#3ab4e4 13%,#0b83c1 26%,transparent 52%);opacity:.9}
  #gameReveal .reveal-cats{position:absolute;inset:0}
- #gameReveal .reveal-cat{position:absolute;width:clamp(150px,38vh,340px);height:clamp(150px,38vh,340px);object-fit:contain;clip-path:none;filter:drop-shadow(0 10px 0 #03446c88);scale:.03;opacity:0}
+ #gameReveal .reveal-cat{position:absolute;width:clamp(150px,38vh,340px);height:clamp(150px,38vh,340px);object-fit:contain;clip-path:none;filter:drop-shadow(0 10px 0 #03446c88);scale:.55;opacity:0}
  #gameReveal.is-on .reveal-cat{animation:peekaboo 2s cubic-bezier(.22,.8,.25,1) both}
  #gameReveal .rc-tl{left:-1%;top:-6%;rotate:155deg}
  #gameReveal .rc-tr{right:-1%;top:-6%;rotate:205deg}
  #gameReveal .rc-bl{left:-1%;bottom:-6%;rotate:20deg}
  #gameReveal .rc-br{right:-1%;bottom:-6%;rotate:-20deg}
- @keyframes peekaboo{0%,7%{scale:.03;opacity:0}19%{scale:1;opacity:1}71%{scale:1;opacity:1}84%{scale:.66;opacity:.88}100%{scale:.03;opacity:0}}
- #gameReveal .reveal-center{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(86px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#bdefffcc;box-shadow:0 0 0 9px #d9f7ff66,0 0 58px #d5f8ff;transform:scale(.2);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+ @keyframes peekaboo{0%,10%{scale:.55;opacity:0}26%{scale:1;opacity:1}74%{scale:1;opacity:1}88%{scale:.92;opacity:.7}100%{scale:.8;opacity:0}}
+ #gameReveal .reveal-center{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(86px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#bdefffcc;box-shadow:0 0 0 9px #d9f7ff66,0 0 58px #d5f8ff;transform:scale(.6);transition:transform .7s ease-out,opacity .7s ease-out}
  #gameReveal .paw{position:relative;display:block;width:60%;height:60%}
  #gameReveal .paw svg{position:absolute;width:60%;height:60%;filter:drop-shadow(0 2px 0 #fff)}
  #gameReveal .paw svg:first-child{left:0;top:2%;rotate:-14deg}
  #gameReveal .paw svg:last-child{right:0;bottom:0;rotate:12deg}
  #gameReveal.is-on .reveal-center{transform:scale(1)}
- #gameReveal.is-opening .reveal-center{transform:scale(1.35);opacity:0;transition-duration:.55s}
+ #gameReveal.is-opening .reveal-center{transform:scale(1.12);opacity:0;transition-duration:.7s}
  @media(prefers-reduced-motion:reduce){#gameReveal .reveal-bg,#gameReveal .reveal-cat,#gameReveal .reveal-center{transition-duration:.15s!important}}`;
  document.head.append(st);
  /* Semua variasi karakter kucing dipakai di transisi: tiap reveal ganti 4 pose, bergilir sampai semua tampil. */

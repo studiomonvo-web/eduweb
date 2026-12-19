@@ -59,7 +59,7 @@
     inset 0 -.2em .32em rgba(0,0,0,.18),
     inset 0 .09em .16em rgba(255,255,255,.35);
 
-  transition:transform .13s ease,box-shadow .13s ease,filter .13s ease;
+  transition:transform .28s ease-out,box-shadow .28s ease-out,filter .28s ease-out; /* MINDFUL: respons tekan lembut, tanpa snap-bounce */
 }
 
 /* highlight glossy di atas tombol */

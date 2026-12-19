@@ -464,3 +464,9 @@ html body #mn#mn .pglabel .in{max-width:min(60vw,300px);overflow:hidden;text-ove
 html body #mn#mn .mobile-exp-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body #mn#mn .mobile-exp small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body #mn#mn .mobile-exp-done{flex:none}
+
+/* MINDFUL MOTION (global): pengguna yang meminta gerak minim mendapat semua menu yang diam —
+   animasi/transisi CSS dipendekkan ke nyaris nol di seluruh aplikasi (gameplay canvas tidak terpengaruh). */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
