@@ -656,11 +656,17 @@ function hand(M){if(!CP)return;const s=ST(),[hx,g,o]=CP;CP=null;const w=W(),h=H(
 /* Karakter mini-game pakai sprite kucing bervariasi (assets/spr). Kalau belum termuat,
    otomatis jatuh ke gambar prosedural lama supaya tidak pernah kosong. */
 const SP=A.drawSpr,SPh=238,sprN=(nm,y,rot2,fr)=>SP?SP(nm,fr==null?Math.floor(t0*6):fr,c.x,y,SPh,rot2||0):false;
+ /* Rotasi pose per adegan untuk jalur sprN langsung (di luar catAct): menang/lari/angkat berganti folder
+    tiap eksperimen, bukan selalu folder yang sama. Bulu mengikuti SPRCOATS berdasar cur (action.js). */
+ const sd=(typeof cur=='number'&&cur>=0)?cur:0;
+ const WINV=['berhasil','hore','tepuk_tangan','joget','senang_love','cilukba'],LIFTV=['angkat_atas','samping_angkat_kanan','serong_angkat_kanan','belakang_angkat_kanan'];
+ const RUNR=['lari_kanan','serong_lari_kanan','belakang_lari_kanan'],RUNL=['lari_kiri','serong_lari_kiri','belakang_lari_kiri'];
+ const winSpr=WINV[((sd%6)+6)%6],liftSpr=LIFTV[((sd%4)+4)%4],runSpr=(dirL=>dirL?RUNL[((sd%3)+3)%3]:RUNR[((sd%3)+3)%3]);
  let fly=0;if(M===KITE&&s.v>.2)fly=s.v*110;if(done&&/balon|parasut|roket|pesawat|layang/i.test(n))fly=Math.min(150,(s.fl=(s.fl||0)+dt*90));
- if(fly){if(!sprN('angkat_atas',g-fly,Math.sin(t0*2.2)*.16,Math.floor(t0*7)%4))A.pose(c.x+Math.sin(t0*2.2)*16,g-fly-Math.sin(t0*4)*8,done?'jump':'up',{rot:Math.sin(t0*2.2)*.16});return}
- if(done){const j=Math.abs(Math.sin(t0*6));if(!sprN('berhasil',g-j*48,0,Math.floor(t0*7)%4))A.pose(c.x,g-j*70,'jump',{sx:1-j*.06+(j<.2?.12:0),sy:1+j*.08-(j<.2?.14:0)});return}
- if(M===JUMP){if(s.jumpT>0){if(!sprN('lompat',c.y,0,Math.floor(t0*9)%4))A.pose(c.x,c.y,'jump',{sy:1.08,sx:.94,rot:(s.jumpT-.45)*.35})}else{const ny=g-Math.abs(Math.sin(t0*10))*14;if(!sprN(x<c.x?'lari_kiri':'lari_kanan',ny,0,Math.floor(t0*14)%4))A.pose(c.x,ny,'run',{rot:Math.sin(t0*10)*.06})}return}
- if(far>26||(M===STEER&&far>5)){if(!sprN(x<c.x?'lari_kiri':'lari_kanan',oy,0,Math.floor(t0*13)%4))A.pose(c.x,oy,'run',{flip:x<c.x,rot:Math.sin(t0*16)*.09});return}
+ if(fly){if(!sprN(liftSpr,g-fly,Math.sin(t0*2.2)*.16,Math.floor(t0*7)%6))A.pose(c.x+Math.sin(t0*2.2)*16,g-fly-Math.sin(t0*4)*8,done?'jump':'up',{rot:Math.sin(t0*2.2)*.16});return}
+ if(done){const j=Math.abs(Math.sin(t0*6));if(!sprN(winSpr,g-j*48,0,Math.floor(t0*7)%6))A.pose(c.x,g-j*70,'jump',{sx:1-j*.06+(j<.2?.12:0),sy:1+j*.08-(j<.2?.14:0)});return}
+ if(M===JUMP){if(s.jumpT>0){if(!sprN('lompat',c.y,0,Math.floor(t0*9)%4))A.pose(c.x,c.y,'jump',{sy:1.08,sx:.94,rot:(s.jumpT-.45)*.35})}else{const ny=g-Math.abs(Math.sin(t0*10))*14;if(!sprN(runSpr(x<c.x),ny,0,Math.floor(t0*14)%6))A.pose(c.x,ny,'run',{rot:Math.sin(t0*10)*.06})}return}
+ if(far>26||(M===STEER&&far>5)){if(!sprN(runSpr(x<c.x),oy,0,Math.floor(t0*13)%6))A.pose(c.x,oy,'run',{flip:x<c.x,rot:Math.sin(t0*16)*.09});return}
  if(c.y-y>22){if(!sprN('lompat',c.y,0,Math.floor(t0*7)%4))A.pose(c.x,c.y,'jump',{sy:1.14,sx:.9,flip:dir<0});return}
  let ex={},arm=a;
  if(blow){const q=tap?age/.6:(t0*.55)%1,hirup=q<.35,v=Math.sin((hirup?q/.35:(q-.35)/.65)*Math.PI);

@@ -160,7 +160,7 @@ function body(m,a){let j=0,rot=0,sx=1,sy=1;const pop=a<.18?Math.sin(a/.18*Math.P
  else if(m=='chew')j=Math.abs(Math.sin(T*16))*3;
  else rot=Math.sin(T*1.1)*.012;
  return{j,rot,sx,sy}}
-function cat(x,y,o={}){const key=o.key||'w',mood=o.mood||'idle',sc=o.sy||1,r=react(x,y,key,mood,sc),fl=T-flinchT<.45&&(mood=='idle'||mood=='focus'||mood=='happy'),m=r.hit?'happy':fl?'shock':mood,b=body(m,r.hit?r.t:fl?T-flinchT:r.age),J=r.jump+b.j*sc,M=MOODS[key];
+function cat(x,y,o={}){try{const m=X.getTransform(),hy=y-175*(o.sy||o.sx||1);window.__catHead={x:m.a*x+m.c*hy+m.e,y:m.b*x+m.d*hy+m.f,t:T}}catch(e){}const key=o.key||'w',mood=o.mood||'idle',sc=o.sy||1,r=react(x,y,key,mood,sc),fl=T-flinchT<.45&&(mood=='idle'||mood=='focus'||mood=='happy'),m=r.hit?'happy':fl?'shock':mood,b=body(m,r.hit?r.t:fl?T-flinchT:r.age),J=r.jump+b.j*sc,M=MOODS[key];
  if(M){if(M.pj>8&&J<=2){const q=X.getTransform(),k=X.canvas.width/W;dust((q.e+q.a*x)/k,(q.f+q.d*y)/k,5)}M.pj=J}
  cat0(x,y-J,{...o,head:(o.head||0)+lookAt(x,y),mood:m,sx:(o.sx||1)*(1+r.sq)*b.sx,sy:sc*(1-r.sq)*b.sy,rot:(o.rot||0)+r.lean+b.rot});emote(x,y-J,m,sc,r.hit?r.t:r.age)}
 function pose(x,y,n,o={}){const s=(o.sc||.82),r=react(x,y,'p',n,s);pose0(x,y-r.jump,n,o);emote(x,y-r.jump,n=='jump'||r.hit?'happy':'focus',s,r.age)}
@@ -199,7 +199,17 @@ const ruler=(x,y,w,q,c='#ff8fa8',lo=-1,hi=-1)=>{const v=Math.max(0,Math.min(1,q)
  else if(v>0){X.fillStyle=c;X.fillRect(x0,y+2,w*v,h-4)}
  X.strokeStyle='rgba(74,59,54,.38)';X.lineWidth=2;for(let i=0;i<=4;i++){const tx=x0+i*w/4;X.beginPath();X.moveTo(tx,y-2);X.lineTo(tx,y+h+2);X.stroke()}
  X.fillStyle='#e5485d';X.beginPath();X.moveTo(x0+w*v,y-7);X.lineTo(x0+w*v-6,y-1);X.lineTo(x0+w*v+6,y-1);X.closePath();X.fill();X.strokeStyle=INK;X.lineWidth=2;X.stroke();X.restore()};
-const bar=(v,label,c,x,y)=>{const q=Math.max(0,Math.min(1,v)),w=Math.max(88,Math.min(150,W*.28));ruler(x,y-2,w,q,c);rawTxt(CWT(label),x,y-10,Math.max(12,Math.min(15,W*.027)),q>.65?'#111111':INK)};
+const bar=(v,label,c,x,y)=>{
+ /* Label+meter SELALU tepat di atas kepala karakter: posisinya dibaca dari __catHead yang direkam
+    drawSpr/cat setiap kali karakter digambar (koordinat device dikonversi balik lewat transform
+    base saat ini, jadi tetap pas juga di adegan yang meng-translate ctx seperti UBI), lalu dijepit
+    tetap di dalam layar. Koordinat x,y pemanggil hanya dipakai bila karakter tidak sedang digambar
+    berdekatan (anchor basi >1 dtk dari jam game T). */
+ const hd=window.__catHead;
+ if(hd&&hd.t<=T&&T-hd.t<1){try{const m=X.getTransform();x=(hd.x-m.e)/m.a;y=(hd.y-m.f)/m.d-24}catch(e){}}
+ const q=Math.max(0,Math.min(1,v)),w=Math.max(88,Math.min(150,W*.28));
+ x=Math.max(w/2+6,Math.min(W-w/2-6,x));y=Math.max(28,y);
+ ruler(x,y-2,w,q,c);rawTxt(CWT(label),x,y-10,Math.max(12,Math.min(15,W*.027)),q>.65?'#111111':INK)};
 const go=(p)=>{s.p=p;s.t=0};
 const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;play('bonk');play('yay');burst(W/2,H*.4,14,['#ffd23f','#ff5d8f','#fff','#4dd0e1'],170);waterSplash(W/2,H*.4,12)};
 
@@ -569,33 +579,134 @@ const SPRC={};
 const SPR6=new Set(['jilat_es_krim','peluk_benda','makan','minum','tiup_cium','tepuk_tangan','cilukba','mikir','angguk','geleng','marah','sedih','menguap','silang_tangan','jempol','hore']);
 function sprList(name){if(!SPRC[name]){const a=[],nf=/^(belakang|samping|serong)_/.test(name)||SPR6.has(name)?6:4;for(let i=0;i<nf;i++){const im=new Image();im.src='assets/spr/'+name+'/'+i+'.png';a.push(im)}SPRC[name]=a}return SPRC[name]}
 function sprFrames(name){return sprList(name).filter(im=>im.complete&&im.naturalWidth>0)}
-function drawSpr(name,frame,x,yGround,h,rot){const a=sprFrames(name);if(!a.length)return false;const im=a[((frame%a.length)+a.length)%a.length];
- X.save();X.translate(x,yGround);if(rot)X.rotate(rot);X.drawImage(im,240,360,560,560,-h/2,-h*0.98,h,h);X.restore();return true} /* kaki sprite di frac .98 crop: nempel tanah */
-function drawSprDir(bases,frame,x,y,h,rot){for(const b of [].concat(bases)){if(sprFrames(b).length)return drawSpr(b,frame,x,y,h,rot)}return false}
+/* Varian bulu prosedural: 16 palet filter CSS diterapkan sekali ke canvas cache per (folder,frame,palet),
+   jadi 133 pose x 16 bulu = ribuan kombinasi tanpa satu file PNG baru pun. Palet dipilih deterministik
+   dari indeks adegan (cur) — sama untuk semua panggilan dalam satu adegan (tidak berkedip antar-state),
+   beda antar-eksperimen. o.coat pada catAct/drawSpr bisa memaksa palet tertentu (indeks 0..15). */
+const SPRCOATS=[
+ {n:'asli',f:''},
+ {n:'oren',f:'hue-rotate(-16deg) saturate(1.9) brightness(1.07)'},
+ {n:'abu',f:'hue-rotate(178deg) saturate(1.7) brightness(0.95) contrast(1.04)'},
+ {n:'coklat',f:'hue-rotate(-24deg) saturate(1.45) brightness(0.74) contrast(1.07)'},
+ {n:'cream',f:'hue-rotate(-9deg) saturate(1.55) brightness(1.17)'},
+ {n:'pink',f:'hue-rotate(298deg) saturate(1.75) brightness(1.09)'},
+ {n:'biru',f:'hue-rotate(162deg) saturate(1.85) brightness(1.03)'},
+ {n:'mint',f:'hue-rotate(88deg) saturate(1.45) brightness(1.08)'},
+ {n:'ungu',f:'hue-rotate(232deg) saturate(1.75) brightness(1.04)'},
+ {n:'hitam',f:'saturate(1.15) brightness(0.52) contrast(1.12)'},
+ {n:'salmon',f:'hue-rotate(-50deg) saturate(1.95) brightness(1.07)'},
+ {n:'emas',f:'hue-rotate(-38deg) saturate(2) brightness(1.13)'},
+ {n:'jahe',f:'hue-rotate(-30deg) saturate(1.7) brightness(1.12)'},
+ {n:'karamel',f:'hue-rotate(-18deg) saturate(1.65) brightness(0.88)'},
+ {n:'abuMuda',f:'hue-rotate(182deg) saturate(1.35) brightness(1.13)'},
+ {n:'pelangi',f:'hue-rotate(118deg) saturate(1.5) brightness(1.07)'}];
+if(typeof window!='undefined')window.CWCOATS=SPRCOATS;
+const sprHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
+const sprSeed=()=>{try{return(typeof cur=='number'&&cur>=0)?cur:0}catch(e){return 0}};
+const sprCoatIdx=coat=>{const n=SPRCOATS.length;return coat!=null?((coat%n)+n)%n:((sprSeed()*7)%n+n)%n};
+/* Normalisasi ukuran per pose: tiap folder diukur bbox gabungan (union) semua framenya dari PNG asli
+   (SPRBBOX) lalu digambar berdasar bbox itu — bukan crop tetap 240,360,560 yang memotong badan pose
+   miring (terpental/dorong/gowes keluar crop) dan membuat kucing beda-beda besar antar-animasi.
+   Tinggi badan semua pose dinormalisasi ke median 480px sumber (faktor dijepit 1.0..1.08: pose kecil
+   di frame diperbesar ke median, pose melar (happy/lompat) tidak pernah dikecilkan supaya badan/ukuran
+   utuhnya tetap sebanding pose tegak) supaya pose
+   melar saat terbang tidak dipaksa), tengah bbox tepat di titik x, alas bbox di tanah. Union per
+   folder (bukan per frame) supaya ukuran tidak berdenyut antar-frame dalam satu animasi. */
+const SPRBBOX={
+ amati_kanan:[360,444,674,909],amati_kiri:[350,444,664,909],angguk:[362,453,662,909],angkat_atas:[362,444,662,909],
+ bawa_nampan_kanan:[332,448,691,915],bawa_nampan_kiri:[333,448,692,915],belakang_angkat_kanan:[389,449,643,932],belakang_angkat_kiri:[381,449,635,932],
+ belakang_dorong_kanan:[411,446,734,936],belakang_dorong_kiri:[290,446,613,936],belakang_idle_kanan:[389,451,643,930],belakang_idle_kiri:[381,451,635,930],
+ belakang_jalan_kanan:[389,448,643,928],belakang_jalan_kiri:[381,448,635,928],belakang_joget_kanan:[323,447,701,934],belakang_joget_kiri:[323,447,701,934],
+ belakang_lambai_kanan:[384,449,708,928],belakang_lambai_kiri:[316,449,640,928],belakang_lari_kanan:[382,437,643,928],belakang_lari_kiri:[381,437,642,928],
+ belakang_lompat_kanan:[363,370,660,928],belakang_lompat_kiri:[364,370,661,928],belakang_manjat_kanan:[389,412,643,865],belakang_manjat_kiri:[381,412,635,865],
+ belakang_tunjuk_kanan:[385,450,744,928],belakang_tunjuk_kiri:[280,450,639,928],berhasil:[355,384,669,928],bidik_kanan:[360,452,776,913],
+ bidik_kiri:[248,452,664,913],cilukba:[332,451,692,909],cuci:[362,453,662,915],dengar_kanan:[370,439,676,909],
+ dengar_kiri:[348,439,654,909],dorong_kanan:[384,446,862,932],dorong_kiri:[162,446,640,932],gagal:[368,444,684,921],
+ geleng:[344,443,679,909],gelinding_roda_kanan:[405,446,820,938],gelinding_roda_kiri:[204,446,619,938],gowes_kanan:[404,423,822,928],
+ gowes_kiri:[202,423,620,928],hore:[298,397,727,909],idle:[362,453,663,914],jalan_kanan:[362,444,662,926],
+ jalan_kiri:[362,444,662,926],jempol:[362,451,685,909],jemur_tunggu:[358,446,667,913],jilat_es_krim:[364,448,671,909],
+ joget:[277,453,747,945],jungkit:[362,379,662,946],kaget:[355,424,669,909],lari_kanan:[373,432,732,937],
+ lari_kiri:[292,432,651,937],lompat:[355,352,669,928],makan:[356,453,668,909],manjat_kanan:[404,368,761,902],
+ manjat_kiri:[263,368,620,902],marah:[356,451,668,909],mendarat:[340,398,684,942],menguap:[335,440,689,909],
+ mikir:[368,445,668,909],minum:[356,453,667,909],panas:[360,447,664,909],pegang_depan:[362,448,663,909],
+ peluk_benda:[321,451,704,909],samping_angkat_kanan:[357,426,666,932],samping_angkat_kiri:[358,426,667,932],samping_bawa_kanan:[357,425,666,928],
+ samping_bawa_kiri:[358,425,667,928],samping_dorong_kanan:[384,430,735,935],samping_dorong_kiri:[289,430,640,935],samping_duduk_kanan:[323,438,652,922],
+ samping_duduk_kiri:[372,438,701,922],samping_idle_kanan:[344,427,666,930],samping_idle_kiri:[358,427,680,930],samping_jalan_kanan:[349,424,666,928],
+ samping_jalan_kiri:[358,424,675,928],samping_lari_kanan:[369,412,727,948],samping_lari_kiri:[297,412,655,948],samping_lompat_kanan:[338,341,628,933],
+ samping_lompat_kiri:[396,341,686,933],samping_ngintip_kanan:[377,427,742,933],samping_ngintip_kiri:[282,427,647,933],samping_sapu_kanan:[368,429,708,933],
+ samping_sapu_kiri:[316,429,656,933],samping_tarik_kanan:[320,433,647,930],samping_tarik_kiri:[377,433,704,930],samping_tunjuk_kanan:[357,428,731,928],
+ samping_tunjuk_kiri:[293,428,667,928],sapa_tap:[360,447,714,909],sapu_kanan:[347,446,715,918],sapu_kiri:[309,446,677,918],
+ sedih:[359,456,664,909],senang_love:[330,442,698,915],serong_angkat_kanan:[374,449,638,932],serong_angkat_kiri:[386,449,650,932],
+ serong_dorong_kanan:[401,449,734,936],serong_dorong_kiri:[290,449,623,936],serong_idle_kanan:[360,451,638,930],serong_idle_kiri:[386,451,664,930],
+ serong_jalan_kanan:[360,448,638,928],serong_jalan_kiri:[386,448,664,928],serong_joget_kanan:[322,449,701,934],serong_joget_kiri:[323,449,702,934],
+ serong_lambai_kanan:[374,450,708,928],serong_lambai_kiri:[316,450,650,928],serong_lari_kanan:[344,437,642,928],serong_lari_kiri:[382,437,680,928],
+ serong_lompat_kanan:[363,370,660,928],serong_lompat_kiri:[364,370,661,928],serong_manjat_kanan:[355,412,638,865],serong_manjat_kiri:[386,412,669,865],
+ serong_tunjuk_kanan:[374,451,744,928],serong_tunjuk_kiri:[280,451,650,928],sikat_gigi:[362,448,663,909],silang_tangan:[351,447,673,909],
+ sorot_senter_kanan:[361,447,725,909],sorot_senter_kiri:[299,447,663,909],takut_petir:[350,450,673,912],tap_cepat_kanan:[362,453,752,909],
+ tap_cepat_kiri:[272,453,662,909],tarik_kanan:[266,456,708,935],tarik_kiri:[316,456,758,935],tarik_tali_kanan:[337,453,672,914],
+ tarik_tali_kiri:[352,453,687,914],tepuk_tangan:[313,450,711,909],terpental_kanan:[435,432,996,998],terpental_kiri:[28,432,589,998],
+ tertawa:[315,440,723,918],tidur:[308,457,613,924],tiup_cium:[357,447,723,909],tuang_kanan:[362,446,713,919],
+ tuang_kiri:[311,446,662,919],
+};
+if(typeof window!='undefined')window.CWSPRBBOX=SPRBBOX;
+const SPRFIT={};
+function sprFit(name){
+ let f=SPRFIT[name];if(f)return f;
+ const b=SPRBBOX[name];
+ if(!b)f={sx:240,sy:360,sw:560,sh:560,bodyH:560,cxOff:280,botOff:549,nf:1}; /* fallback = perilaku crop lama */
+ else{const P=14,x0=Math.max(0,b[0]-P),y0=Math.max(0,b[1]-P),x1=Math.min(1024,b[2]+P),y1=Math.min(1024,b[3]+P),bh=b[3]-b[1];
+  let nf=480/bh;nf=Math.max(1,Math.min(1.08,nf)); /* lantai 1.0: pose ber-bbox tinggi (happy/lompat, tangan-kaki melar) tidak dikecilkan — ukuran sprite utuhnya tetap sebanding pose tegak */
+  f={sx:x0,sy:y0,sw:x1-x0,sh:y1-y0,bodyH:bh,cxOff:(b[0]+b[2])/2-x0,botOff:b[3]-y0,nf}}
+ SPRFIT[name]=f;return f}
+const sprTintCache=new Map();
+function sprTinted(im,name,fi,ci,fit){const k=name+'#'+fi+'#'+ci;let c=sprTintCache.get(k);if(c)return c;
+ c=document.createElement('canvas');c.width=fit.sw;c.height=fit.sh;const cx=c.getContext('2d');const f=SPRCOATS[ci].f;if(f)try{cx.filter=f}catch(e){}
+ cx.drawImage(im,fit.sx,fit.sy,fit.sw,fit.sh,0,0,fit.sw,fit.sh);
+ if(sprTintCache.size>96)sprTintCache.delete(sprTintCache.keys().next().value);
+ sprTintCache.set(k,c);return c}
+function drawSpr(name,frame,x,yGround,h,rot,coat){const a=sprFrames(name);if(!a.length)return false;const fi=((frame%a.length)+a.length)%a.length,im=a[fi];
+ const ci=sprCoatIdx(coat),fit=sprFit(name),tint=SPRCOATS[ci].f;
+ const s=h*fit.nf/fit.bodyH,src=tint?sprTinted(im,name,fi,ci,fit):im;
+ try{const m=X.getTransform(),hy=yGround-(fit.botOff-14)*s+h*.02;window.__catHead={x:m.a*x+m.c*hy+m.e,y:m.b*x+m.d*hy+m.f,t:T}}catch(e){}
+ X.save();X.translate(x,yGround);if(rot)X.rotate(rot);
+ X.drawImage(src,tint?0:fit.sx,tint?0:fit.sy,fit.sw,fit.sh,-fit.cxOff*s,-fit.botOff*s+h*.02,fit.sw*s,fit.sh*s);
+ X.restore();return true} /* alas bbox di tanah (+2% h seperti anchoring lama) */
+function drawSprDir(bases,frame,x,y,h,rot,coat){for(const b of [].concat(bases)){if(sprFrames(b).length)return drawSpr(b,frame,x,y,h,rot,coat)}return false}
 /* Peta keadaan -> folder sprite (assets/spr). Arah kiri dibalik urutannya: varian _kiri dicoba dulu. */
 const SPRSTATE={
- idle:['idle'],walk:['jalan_kanan','jalan_kiri'],run:['lari_kanan','lari_kiri'],
- push:['serong_dorong_kanan','samping_dorong_kanan','dorong_kanan','serong_dorong_kiri','samping_dorong_kiri','dorong_kiri'],
+ idle:['samping_idle_kanan','serong_idle_kanan','belakang_idle_kanan','idle','samping_idle_kiri','serong_idle_kiri','belakang_idle_kiri'],
+ walk:['jalan_kanan','serong_jalan_kanan','belakang_jalan_kanan','jalan_kiri','serong_jalan_kiri','belakang_jalan_kiri'],
+ run:['lari_kanan','serong_lari_kanan','belakang_lari_kanan','lari_kiri','serong_lari_kiri','belakang_lari_kiri'],
+ push:['serong_dorong_kanan','samping_dorong_kanan','belakang_dorong_kanan','dorong_kanan','serong_dorong_kiri','samping_dorong_kiri','belakang_dorong_kiri','dorong_kiri'],
  pull:['tarik_tali_kanan','samping_tarik_kanan','tarik_kanan','tarik_tali_kiri','samping_tarik_kiri','tarik_kiri'],
- pullHard:['tarik_kanan','samping_tarik_kanan','tarik_tali_kanan','tarik_kiri'],
- blow:['panas','samping_dorong_kanan'],hold:['pegang_depan'],point:['bidik_kanan','serong_tunjuk_kanan','belakang_tunjuk_kanan','bidik_kiri'],
- observe:['amati_kanan','samping_ngintip_kanan','amati_kiri'],pour:['tuang_kanan','tuang_kiri'],
- lift:['samping_angkat_kanan','angkat_atas','belakang_angkat_kanan','samping_angkat_kiri'],
- carry:['bawa_nampan_kanan','samping_bawa_kanan','bawa_nampan_kiri'],
- sweep:['samping_sapu_kanan','sapu_kanan','samping_sapu_kiri'],wash:['cuci'],brush:['sikat_gigi'],
- climb:['manjat_kanan','manjat_kiri'],bike:['gowes_kanan'],jump:['lompat','samping_lompat_kanan','samping_lompat_kiri'],
- land:['mendarat'],win:['berhasil'],happy:['senang_love','berhasil'],dance:['joget','serong_joget_kanan','belakang_joget_kanan'],
- hurt:['gagal'],shock:['kaget'],dizzy:['terpental_kanan','terpental_kiri'],stumble:['terpental_kiri','gagal'],
- roll:['gelinding_roda_kanan','gelinding_roda_kiri'],listen:['dengar_kanan','samping_idle_kanan','dengar_kiri'],
- wait:['jemur_tunggu','idle'],tap:['tap_cepat_kanan','tap_cepat_kiri'],sit:['samping_duduk_kanan','samping_duduk_kiri'],
-flash:['sorot_senter_kanan','sorot_senter_kiri'],wave:['belakang_lambai_kanan','serong_lambai_kanan','sapa_tap'],
-  cheer:['hore'],angry:['marah'],sad:['sedih'],think:['mikir'],yawn:['menguap'],clap:['tepuk_tangan'],crossed:['silang_tangan'],thumbs:['jempol'],nod:['angguk'],headshake:['geleng'],kiss:['tiup_cium'],lick:['jilat_es_krim'],hug:['peluk_benda'],eat:['makan'],drink:['minum'],
-  sleep:['tidur'],peek:['samping_ngintip_kanan','samping_ngintip_kiri']};
+ pullHard:['tarik_kanan','samping_tarik_kanan','tarik_tali_kanan','tarik_kiri','samping_tarik_kiri'],
+ blow:['tiup_cium','panas','samping_dorong_kanan'],hold:['pegang_depan'],point:['bidik_kanan','serong_tunjuk_kanan','samping_tunjuk_kanan','belakang_tunjuk_kanan','bidik_kiri','serong_tunjuk_kiri','samping_tunjuk_kiri','belakang_tunjuk_kiri'],
+ observe:['amati_kanan','samping_ngintip_kanan','dengar_kanan','amati_kiri','samping_ngintip_kiri','dengar_kiri'],pour:['tuang_kanan','tuang_kiri'],
+ lift:['samping_angkat_kanan','serong_angkat_kanan','belakang_angkat_kanan','angkat_atas','samping_angkat_kiri','serong_angkat_kiri','belakang_angkat_kiri'],
+ carry:['bawa_nampan_kanan','samping_bawa_kanan','bawa_nampan_kiri','samping_bawa_kiri'],
+ sweep:['samping_sapu_kanan','sapu_kanan','samping_sapu_kiri','sapu_kiri'],wash:['cuci'],brush:['sikat_gigi'],
+ climb:['manjat_kanan','serong_manjat_kanan','belakang_manjat_kanan','manjat_kiri','serong_manjat_kiri','belakang_manjat_kiri'],bike:['gowes_kanan'],jump:['lompat','samping_lompat_kanan','serong_lompat_kanan','belakang_lompat_kanan','samping_lompat_kiri','serong_lompat_kiri','belakang_lompat_kiri'],
+ land:['mendarat','lompat'],win:['berhasil','hore','senang_love','tepuk_tangan','joget','cilukba','jempol'],happy:['senang_love','berhasil','hore','jempol','tepuk_tangan'],dance:['joget','serong_joget_kanan','belakang_joget_kanan','serong_joget_kiri','belakang_joget_kiri'],
+ hurt:['gagal','sedih','marah','terpental_kiri'],shock:['kaget','takut_petir','marah'],dizzy:['terpental_kanan','gagal','geleng','terpental_kiri'],stumble:['terpental_kiri','gagal','gelinding_roda_kiri'],
+ roll:['gelinding_roda_kanan','gelinding_roda_kiri'],listen:['dengar_kanan','samping_idle_kanan','serong_idle_kanan','dengar_kiri','samping_idle_kiri'],
+ wait:['jemur_tunggu','menguap','tidur','idle','samping_idle_kanan'],tap:['tap_cepat_kanan','tap_cepat_kiri'],sit:['samping_duduk_kanan','samping_duduk_kiri','idle'],
+flash:['sorot_senter_kanan','sorot_senter_kiri'],wave:['belakang_lambai_kanan','serong_lambai_kanan','sapa_tap','belakang_lambai_kiri','serong_lambai_kiri'],
+   cheer:['hore','berhasil','tepuk_tangan','jempol'],angry:['marah','silang_tangan'],sad:['sedih','gagal'],think:['mikir','silang_tangan'],yawn:['menguap','tidur'],clap:['tepuk_tangan','hore'],crossed:['silang_tangan'],thumbs:['jempol'],nod:['angguk'],headshake:['geleng'],kiss:['tiup_cium'],lick:['jilat_es_krim'],hug:['peluk_benda'],eat:['makan'],drink:['minum'],
+   sleep:['tidur','menguap'],peek:['samping_ngintip_kanan','cilukba','samping_ngintip_kiri']};
+/* Rotasi folder per adegan: dulu drawSprDir selalu berhenti di folder pertama yang ada, jadi semua
+   varian fallback tidak pernah terlihat. Sekarang urutan grup searah (…,kanan / …,kiri / tanpa arah)
+   diputar deterministik berdasar indeks adegan + nama state — tiap eksperimen bisa memakai pose
+   berbeda untuk aksi yang sama, arah hadap tetap dihormati (dir<0 membalik daftar dulu).
+   o.noRot:true mematikan rotasi; o.coat:N memaksa palet bulu SPRCOATS[N]. */
 function catAct(state,x,y,o={}){let list=(SPRSTATE[state]||SPRSTATE.idle).slice();
  if(o.dir<0)list.reverse();
+ if(list.length>1&&o.noRot!==true){const suf=n=>/_kiri$/.test(n)?0:/_kanan$/.test(n)?1:2;const k=suf(list[0]);
+  const g=list.filter(n=>suf(n)===k||suf(n)===2),r=list.filter(n=>suf(n)!==k&&suf(n)!==2);
+  const off=((sprHash(state+'#'+sprSeed()))%g.length+g.length)%g.length;
+  list=g.slice(off).concat(g.slice(0,off),r)}
  let fr=o.frame!=null?o.frame:Math.floor(T*(o.hz||6));
  if(o.frame==null&&SPR6.has(state)&&list.length>1){const p=2*(list.length-1);fr%=p;if(fr>list.length-1)fr=p-fr}
- return drawSprDir(list,fr,x,y+(o.lift||0),o.h||230,o.rot||0)}
+ return drawSprDir(list,fr,x,y+(o.lift||0),o.h||230,o.rot||0,o.coat)}
 const SPRMAP={eskrim:'wait',termo:'observe',ember:'pour',kincir:'push',weker:'tap',senter:'flash',layang:'lift',jamur:'observe',kapal:'pull',prisma:'point',spons:'push',pasir:'observe',kipas:'push',baterai:'observe',sabun:'blow',karet:'pull',kunci:'pull',tali:'jump',cermin:'point',sepatu:'sit',gelas:'pour',penggaris:'listen',magnet:'pull',lup:'point',teropong:'observe',gasing:'push',yoyo:'lift',parasut:'lift',roketk:'push',banrenang:'blow',botol:'tap',sapu:'sweep',peluit:'blow'};
 
 /* ---------- mekanik unik per prop: verb + gerak khas tiap benda ---------- */
