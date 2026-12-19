@@ -68,9 +68,9 @@ html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil{
   rotate:none!important;
   width:min(560px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)),calc((100dvh - 16px - var(--safe-t) - var(--safe-b)) * 1.2308))!important;
   max-width:none!important;
+  max-height:calc(100dvh - 24px - var(--safe-t) - var(--safe-b))!important;
   height:auto!important;
   min-height:0!important;
-  max-height:none!important;
   aspect-ratio:799/649!important;
   margin:0!important;
   --pw:520px;
@@ -469,9 +469,9 @@ html body #sheet#sheet#sheet#sheet#sheet .card>.awan{
   top:50%!important;
   transform:translate(-50%,-50%)!important;
   width:min(620px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)),calc((100dvh - 16px - var(--safe-t) - var(--safe-b)) * 1.2308))!important;
+  max-height:calc(100dvh - 24px - var(--safe-t) - var(--safe-b))!important;
   height:auto!important;
   min-height:0!important;
-  max-height:none!important;
   aspect-ratio:799/649!important;
   margin:0!important;
   --pw:520px;
@@ -479,8 +479,8 @@ html body #sheet#sheet#sheet#sheet#sheet .card>.awan{
   box-sizing:border-box!important;
   display:flex!important;
   flex-direction:column!important;
-  justify-content:center!important;
   align-items:stretch!important;
+  justify-content:center!important;
   overflow:hidden!important;
   background:url(assets/popup_kucing.png) center/100% 100% no-repeat!important;
   background-color:#fff6e9!important;
