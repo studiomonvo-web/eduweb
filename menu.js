@@ -146,21 +146,21 @@ body:has(#mn[style*="display: none"]) #back{display:none}
 #mn .cat-slot.zoom-in{z-index:80}
 #mn .cat-slot.zoom-in .cat-spr{animation:none!important;transform:scale(1.45);transform-origin:50% 100%}
 /* PopUp kayu model lama: papan kayu + rivet putih, muncul dekat kucing */
-#catInfoPop{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;pointer-events:none;background:rgba(18,28,44,.55);backdrop-filter:blur(3px) saturate(.85);-webkit-backdrop-filter:blur(3px) saturate(.85)}
+#catInfoPop{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;pointer-events:none;background:rgba(18,28,44,.45)}
 #catInfoPop[hidden]{display:none}
 #catInfoPop .wood{
-  position:relative;width:min(300px,92vw);box-sizing:border-box;text-align:center;
+  position:relative;width:min(340px,92vw);aspect-ratio:1280/720;box-sizing:border-box;text-align:center;margin-bottom:46px;
   background:none;border:0;box-shadow:none;padding:0;
   font-family:"Baloo 2",system-ui,sans-serif;color:#111;
   pointer-events:auto;
-  animation:woodPop .5s ease-out both;
+  animation:woodPop .18s ease-out both;
 }
-#catInfoPop .wood .dlg-img{display:block;width:100%;height:auto;pointer-events:none}
-#catInfoPop .wood .dlg-txt{position:absolute;left:10%;right:10%;top:60%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
-#catInfoPop .wood .dlg-btns{margin-top:2px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@keyframes woodPop{from{transform:scale(.96) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#catInfoPop .wood .dlg-img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#catInfoPop .wood .dlg-txt{position:absolute;left:11%;right:7%;top:57%;display:flex;flex-direction:column;align-items:center;gap:2px}
+#catInfoPop .wood .dlg-btns{position:absolute;left:0;right:0;top:calc(100% + 8px);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@keyframes woodPop{from{transform:scale(.97) translateY(6px);opacity:0}to{transform:none;opacity:1}}
 #catInfoPop .wood .n{display:inline-flex;font:700 12px Fredoka,"Baloo 2",system-ui;color:#fff;background:linear-gradient(180deg,#ff8fb3,#ff5d8f);border:2px solid #b03a5e;border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 2px 0 #b03a5e}
-#catInfoPop .wood h3{margin:0;font:800 15px/1.2 "Baloo 2",system-ui;color:#111;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#catInfoPop .wood h3{margin:0;font:800 14px/1.15 "Baloo 2",system-ui;color:#111;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #catInfoPop .wood .glossy-btn{margin:5px 3px 0;font-size:14px}
 #mn .cat-done{font-size:18px;color:#45b36b;text-shadow:0 1px 0 #fff}
 #mn .cats{position:absolute;inset:0;will-change:transform}
@@ -342,7 +342,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  mn.querySelector('h1').insertAdjacentHTML('afterend',`<div class="exp-count" aria-label="${tr('Progres eksperimen')}">${completed} / ${DB[tab].length} ${tr('Selesai')} · ${tr('Pilih → Main → Belajar')}</div>`);
  fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();
  catTimers.forEach(clearInterval);catTimers=[];
- mn.querySelectorAll('.cat-spr').forEach((im,k)=>{const pose=im.dataset.pose,fr=+im.dataset.frames||4;let f=0,dir=1;
+ const curPage=(mn.querySelectorAll('.track .page')[1]||mn);curPage.querySelectorAll('.cat-spr').forEach((im,k)=>{const pose=im.dataset.pose,fr=+im.dataset.frames||4;let f=0,dir=1;
   /* MINDFUL: frame kucing di peta maju-mundur perlahan (bukan melompat balik ke frame 0 tiap ~0,2 dtk);
      pengguna reduced-motion mendapat frame diam. */
   if(fr<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
@@ -391,35 +391,32 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  document.getElementById('catInfoPop')?.remove();
  const infoPop=document.createElement('div');infoPop.id='catInfoPop';infoPop.hidden=true;
  document.body.appendChild(infoPop);
+ /* Gambar dialog di-preload sekali saat idle (10 varian, dari cache browser) — popup tidak pernah menunggu unduhan. */
+ if(!window.__dlgPreloaded){window.__dlgPreloaded=true;const pre=()=>{for(let i=1;i<=10;i++){const im=new Image();im.src='assets/dialog_kucing/dialog_kucing_'+String(i).padStart(2,'0')+'.png'}};
+  if('requestIdleCallback' in window)requestIdleCallback(pre,{timeout:1500});else setTimeout(pre,300);}
  const showLockPop=gi=>{ACT.play('creak');infoPop.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Terkunci</div><h3>Selesaikan Eksperimen ${gi} dulu!</h3></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="blue"><span>Mengerti</span></button></div></div>`;infoPop.hidden=false;infoPop.querySelector('.glossy-btn').onclick=()=>{infoPop.hidden=true}};
- let zoomT=null;
  mn.querySelectorAll('.cat-slot').forEach(b=>b.onclick=()=>{
    if(editCats||Date.now()-justDragged<350)return;
    const gi=+b.dataset.i,d=list_()[gi];if(!d)return;
    if(lockedGi(gi)){showLockPop(gi);return}
    ACT.play('meow');
-   clearTimeout(zoomT);
    mn.querySelectorAll('.cat-slot.zoom-in').forEach(x=>x.classList.remove('zoom-in'));
    b.classList.add('zoom-in'); /* kucing membesar di tempat, kaki tetap di pasir pulaunya */
-   clearTimeout(zoomT);
-   zoomT=setTimeout(()=>{
-     infoPop.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Eksperimen ${gi+1}</div><h3>${d[2]}</h3></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="pink"><span>Main</span></button><button type="button" class="glossy-btn" data-theme="blue"><span>Batal</span></button></div></div>`;
-     infoPop.hidden=false;
-     const wood=infoPop.querySelector('.wood');
-     const place=()=>{const wr=wood.getBoundingClientRect(),cr=b.getBoundingClientRect();
-       wood.style.position='fixed';
-       wood.style.left=Math.round(Math.min(innerWidth-wr.width-10,Math.max(10,cr.left+cr.width/2-wr.width/2)))+'px';
-       const topAbove=cr.top-wr.height-64;
-       wood.style.top=Math.round(topAbove>=10?topAbove:Math.min(innerHeight-wr.height-10,cr.bottom+12))+'px';};
-     place();
-     const dlgIm=wood.querySelector('.dlg-img');
-     if(dlgIm&&!dlgIm.complete)dlgIm.onload=place;
-     const [playBtn,cancelBtn]=wood.querySelectorAll('.glossy-btn');
-     playBtn.onclick=e=>{e.stopPropagation();ACT.play('yay');closeInfo();start(gi)};
-     cancelBtn.onclick=e=>{e.stopPropagation();ACT.play('tap');closeInfo()};
-   },380);
    const closeInfo=()=>{infoPop.hidden=true;mn.querySelectorAll('.cat-slot.zoom-in').forEach(x=>x.classList.remove('zoom-in'))};
    infoPop._close=closeInfo;
+   /* Popup tampil SEKETIKA di frame klik — tanpa setTimeout zoom dan tanpa menunggu gambar dialog
+      (sudah di-preload + box .wood dicadangkan aspect-ratio, jadi posisi langsung final & rapi). */
+   infoPop.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Eksperimen ${gi+1}</div><h3>${d[2]}</h3></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="pink"><span>Main</span></button><button type="button" class="glossy-btn" data-theme="blue"><span>Batal</span></button></div></div>`;
+   infoPop.hidden=false;
+   const wood=infoPop.querySelector('.wood');
+   const wr=wood.getBoundingClientRect(),cr=b.getBoundingClientRect(),extra=52; /* ruang tombol di bawah papan */
+   wood.style.position='fixed';
+   wood.style.left=Math.round(Math.min(innerWidth-wr.width-10,Math.max(10,cr.left+cr.width/2-wr.width/2)))+'px';
+   const topAbove=cr.top-wr.height-extra-10;
+   wood.style.top=Math.round(topAbove>=10?topAbove:Math.min(innerHeight-wr.height-extra-10,cr.bottom+12))+'px';
+   const [playBtn,cancelBtn]=wood.querySelectorAll('.glossy-btn');
+   playBtn.onclick=e=>{e.stopPropagation();ACT.play('yay');closeInfo();start(gi)};
+   cancelBtn.onclick=e=>{e.stopPropagation();ACT.play('tap');closeInfo()};
  });
  infoPop.addEventListener('click',e=>{if(e.target===infoPop&&infoPop._close)infoPop._close()});
  const sw=mn.querySelector('.stagewrap'),track=mn.querySelector('.track'),stageEl=mn.querySelector('.stage'),pages=Math.max(1,Math.ceil(DB[tab].length/menuPageSize()));
