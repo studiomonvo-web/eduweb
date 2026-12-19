@@ -1,0 +1,442 @@
+/* ==========================================================================
+   EduCatch — responsive production layer (loaded last)
+   High specificity so it wins the older inline !important rules.
+   ========================================================================== */
+
+:root{
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --popup-max-w:680px;
+}
+
+/* Portrait is supported: remove the rotation lock. */
+#rotLock{display:none!important}
+
+/* Sheet: full dynamic viewport, safe areas, no internal page scroll. */
+html body #sheet#sheet{
+  position:fixed!important;
+  inset:0!important;
+  display:none!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100svh!important;
+  height:100dvh!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l))!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  overscroll-behavior:contain!important;
+  z-index:9990!important;
+}
+html body #sheet#sheet[style*="display: grid"],
+html body #sheet#sheet.on,
+html body #sheet#sheet.show{
+  display:grid!important;
+  place-items:center!important;
+}
+
+/* Result card container: fills the sheet, no fixed inset from old CSS. */
+html body #sheet#sheet#sheet .card{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+
+/* The result popup itself. */
+html body #sheet#sheet#sheet .card>.ehasil{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  translate:none!important;
+  rotate:none!important;
+  width:min(680px,calc(100vw - 32px))!important;
+  max-width:680px!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 24px - var(--safe-t) - var(--safe-b))!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:clamp(56px,9vh,84px) clamp(14px,4.5vw,28px) calc(14px + var(--safe-b))!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  overflow:hidden!important;
+  background:url(assets/popup_kucing.png) center/100% 100% no-repeat!important;
+  background-color:#fff6e9!important;
+  border:0!important;
+  border-radius:24px!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.35)!important;
+  pointer-events:auto!important;
+  zoom:1!important;
+  text-size-adjust:100%!important;
+  -webkit-text-size-adjust:100%!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil::before,
+html body #sheet#sheet#sheet .card>.ehasil::after{display:none!important}
+
+/* Stars */
+html body #sheet#sheet#sheet .card>.ehasil .bintang{
+  flex:0 0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(4px,2vw,12px)!important;
+  margin:2px 0 0!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .bintang i{
+  width:clamp(24px,7.2vw,40px)!important;
+  height:clamp(24px,7.2vw,40px)!important;
+  flex:none!important;
+  background-position:center!important;
+  background-size:contain!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .bintang i:nth-child(2){
+  translate:0 -4px!important;
+  scale:1.12!important;
+}
+
+/* Answer line */
+html body #sheet#sheet#sheet .card>.ehasil .nilai{
+  flex:0 0 auto!important;
+  margin:0!important;
+  font-size:clamp(13px,3.4vw,17px)!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* Scrollable explanation; actions remain outside this box. */
+html body #sheet#sheet#sheet .card>.ehasil .isiteks{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#c9a37a #fff5d9!important;
+  padding:6px 10px!important;
+  border-radius:14px!important;
+  background:rgba(255,245,217,.92)!important;
+  box-shadow:inset 0 3px 0 #efce95!important;
+  font-size:clamp(13px,3.4vw,16px)!important;
+  line-height:1.3!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar{width:8px!important}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar-track{background:#fff5d9!important;border-radius:99px}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar-thumb{background:#c9a37a!important;border-radius:99px}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks p{
+  font-size:clamp(13px,3.4vw,16px)!important;
+  line-height:1.3!important;
+  margin:3px 0!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks .rumus{font-size:clamp(15px,4vw,19px)!important;line-height:1.25!important}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks .lagi{font-size:clamp(13px,3.4vw,16px)!important}
+html body #sheet#sheet#sheet .card>.ehasil .isiteks[hidden]{display:none!important}
+
+/* Bottom actions */
+html body #sheet#sheet#sheet .card>.ehasil .aksi{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:clamp(6px,2vw,14px)!important;
+  margin:6px 0 0!important;
+  padding:0 2px 0!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .aksi button{
+  flex:1 1 92px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  max-width:100%!important;
+  padding:clamp(8px,2vw,12px) clamp(10px,3vw,20px)!important;
+  font-size:clamp(14px,3.6vw,18px)!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .aksi .merah{
+  font-size:clamp(15px,4.2vw,22px)!important;
+  padding-left:clamp(14px,4vw,30px)!important;
+  padding-right:clamp(14px,4vw,30px)!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .x{
+  position:absolute!important;
+  right:clamp(8px,4vw,20px)!important;
+  top:clamp(6px,2vh,16px)!important;
+  left:auto!important;
+  bottom:auto!important;
+  width:clamp(44px,11vw,48px)!important;
+  min-width:44px!important;
+  height:clamp(44px,11vw,48px)!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  transform:none!important;
+  z-index:60!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  border-radius:50%!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet .card>.ehasil .pita{
+  flex:0 0 auto!important;
+  width:min(250px,70%)!important;
+  font-size:clamp(16px,4vw,25px)!important;
+  line-height:1.1!important;
+}
+
+/* Short landscape phones */
+@media (orientation:landscape) and (max-height:520px){
+  html body #sheet#sheet#sheet .card>.ehasil{
+    padding-top:clamp(46px,11vh,72px)!important;
+    padding-bottom:calc(10px + var(--safe-b))!important;
+  }
+  html body #sheet#sheet#sheet .card>.ehasil .bintang i{width:clamp(22px,6vw,32px)!important;height:clamp(22px,6vw,32px)!important}
+  html body #sheet#sheet#sheet .card>.ehasil .nilai{font-size:clamp(12px,3vw,15px)!important}
+  html body #sheet#sheet#sheet .card>.ehasil .isiteks{font-size:clamp(12px,3vw,14px)!important;line-height:1.22!important;padding:4px 8px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .isiteks p{font-size:clamp(12px,3vw,14px)!important;line-height:1.22!important}
+  html body #sheet#sheet#sheet .card>.ehasil .isiteks .rumus{font-size:clamp(14px,3.4vw,17px)!important}
+  html body #sheet#sheet#sheet .card>.ehasil .aksi{gap:6px!important;margin-top:4px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .aksi button{min-height:44px!important;font-size:clamp(13px,3vw,16px)!important;padding:6px 10px!important}
+}
+@media (max-height:420px){
+  html body #sheet#sheet#sheet .card>.ehasil{padding-top:44px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .bintang i{width:22px!important;height:22px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .nilai{font-size:12px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .isiteks{font-size:12px!important}
+}
+
+/* Very narrow portrait */
+@media (max-width:380px){
+  html body #sheet#sheet#sheet .card>.ehasil .aksi{gap:5px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .aksi button{flex:1 1 88px!important;padding:7px 6px!important;font-size:13px!important}
+  html body #sheet#sheet#sheet .card>.ehasil .aksi .merah{font-size:14px!important}
+}
+
+@media (orientation:landscape){
+  html body #sheet#sheet#sheet .card>.ehasil{border-radius:20px!important}
+}
+
+/* Map / menu safe areas */
+html body #mn#mn{height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important}
+html body #mn#mn .tabs{bottom:calc(18px + var(--safe-b))!important}
+html body #mn#mn .pgbtn{min-width:44px!important;min-height:44px!important}
+html body #home{min-width:44px!important;min-height:44px!important}
+
+/* Game overlay */
+html body #game{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+html body #joy{min-width:44px!important;min-height:44px!important}
+html body #nav,#nav button{min-height:44px!important}
+
+button,.tabs button,.mobile-exp,.pgbtn,#home{touch-action:manipulation!important}
+
+/* Integrasi glossy-btn.css: tombol Menu (#home) & pill bahasa (#langSw).
+   Spesifisitas ID berulang sengaja dipakai untuk mengalahkan rule lama
+   (!important di index.html & style runtime i18n.js). */
+html body #home#home#home.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  height:auto!important;
+  min-height:44px;
+  width:auto!important;
+  padding:.5em 1.4em!important;
+}
+html body #home#home#home .in{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body #langSw#langSw.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.22em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18)!important;
+  padding:.35em!important;
+  gap:.3em!important;
+  min-width:0;
+}
+html body #langSw#langSw button{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  border-radius:999px!important;
+}
+html body #langSw#langSw button.on{
+  background:#fff!important;
+  color:#d6336c!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 0 0 2px rgba(140,43,18,.5)!important;
+}
+
+/* Tombol demo "?" putih glossy di bawah Menu: klik = demo menjalankan misi */
+html body #demoBtn#demoBtn{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+}
+html body #demoBtn#demoBtn.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  box-shadow:0 2px 0 #b97e00,inset 0 2px 0 #fff!important;
+}
+body:has(#mn[style*="flex"]) #demoBtn,
+body:has(#ed[style*="flex"]) #demoBtn{display:none!important}
+
+/* Saat demo: semua menu HUD sembunyi, tombol "?" diganti Back putih glossy */
+html body #demoBack#demoBack{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+  display:none;
+}
+body.demo-on #demoBack{display:inline-flex!important}
+body.demo-on #demoBtn{display:none!important}
+body.demo-on #home,
+body.demo-on #langSw,
+body.demo-on #snd,
+body.demo-on #playBtn,
+body.demo-on #geoBtn,
+body.demo-on #fsBtn,
+body.demo-on #back,
+body.demo-on #game-instruction,
+body.demo-on .exp-count{display:none!important}
+
+/* Teks instruksi HTML dihapus (dobel dengan cloud canvas) */
+html body #game-instruction{display:none!important}
+
+/* Level terkunci (urutan beruntun): daftar mobile ikut digrey-out */
+html body #mn#mn .mobile-exp.locked{filter:grayscale(.95) brightness(.8);opacity:.75}
+
+/* Mobile fit: tab jenjang membungkus rapi di layar kecil, popup pas layar */
+@media (max-width:640px){
+  html body #mn#mn#mn .tabs{flex-wrap:wrap!important;justify-content:center;left:4px!important;right:4px!important}
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:13px!important;padding:6px 13px!important}
+  html body #demoBtn#demoBtn,html body #demoBack#demoBack{width:40px;height:40px;min-width:40px;font-size:19px!important}
+}
+@media (max-width:400px){
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:12px!important;padding:5px 10px!important}
+}
+
+/* Tab jenjang bawah: pill seperti referensi (aktif kuning, sisanya biru gelap) */
+html body #mn#mn#mn .tabs{gap:10px!important}
+html body #mn#mn#mn .tabs button:nth-child(n){
+  background:linear-gradient(180deg,#1a7a9c,#0d5a78)!important;
+  border:3px solid #083d54!important;
+  border-radius:999px!important;
+  box-shadow:0 4px 0 #083d54,inset 0 2px 0 rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font:700 clamp(13px,1.8vw,17px)/1.1 Fredoka,"Baloo 2",system-ui!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 2px 0 rgba(0,40,60,.35)!important;
+  padding:7px 16px!important;
+  min-height:44px;
+}
+html body #mn#mn#mn .tabs button br{display:none!important}
+html body #mn#mn#mn .tabs button.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  color:#6b4a00!important;
+  box-shadow:0 4px 0 #b97e00,inset 0 2px 0 rgba(255,255,255,.6)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)!important;
+  text-decoration:none!important;
+}
+
+/* Pager peta: pink glossy sama seperti tombol Menu */
+html body #mn#mn#mn .pgbtn{
+  background:linear-gradient(180deg,#ff8fb3,#ff5d8f)!important;
+  border:3px solid #b03a5e!important;
+  color:#fff!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15)!important;
+  text-shadow:0 2px 0 rgba(140,30,70,.45)!important;
+}
+html body #mn#mn#mn .pgbtn::before{
+  content:"";position:absolute;top:8%;left:14%;right:14%;height:38%;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15));pointer-events:none;
+}
+html body #mn#mn#mn .pgbtn .in{position:relative;z-index:1}
+
+/* Mode geser kucing: bar alat + status slot bisa di-drag */
+html body #catEditBar#catEditBar .glossy-btn{
+  display:inline-flex!important;
+  flex:none;
+  width:auto!important;
+  max-width:none!important;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  -webkit-text-stroke:0!important;
+}
+html body #catEditBar#catEditBar .glossy-btn[hidden]{display:none!important}
+#catEditBar{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:14px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}
+#mn.cat-edit .cat-slot{outline:2px dashed #fff;outline-offset:2px;cursor:grab;touch-action:none}
+#mn.cat-edit .cat-slot:hover{transform:none}
+#mn.cat-edit .cat-slot.dragging{cursor:grabbing;z-index:60!important;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+
+/* Fullscreen cover peta: pager ikut digeser masuk sebesar crop cover */
+html body.cwfull #mn#mn .pgbtn.pgprev{left:calc(var(--cropX,0)*1px + 10px)!important}
+html body.cwfull #mn#mn .pgbtn.pgnext{right:calc(var(--cropX,0)*1px + 10px)!important}
+
+/* Tanpa kotak dalam di teks penjelasan popup hasil: teks langsung di art popup */
+html body #sheet#sheet#sheet#sheet#sheet .ehasil .isiteks{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}

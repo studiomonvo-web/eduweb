@@ -1,0 +1,97 @@
+DAFTAR OBJECT UNTUK EXPERIMENT (sumber: action.js, games.js, games500.js)
+=========================================================================
+
+A. MEKANIK UNIK (action.js, digambar script per mechanic)
+----------------------------------------------------------
+ubi            - ubi panas (gigit -> kepanasan -> tiup -> makan)
+sepeda         - sepeda + helm (BIKE)
+tangga         - tangga (LAD)
+bola           - bola (THROW: target jendela)
+telur          - telur (THROW: target dinding, telur pecah)
+pesawat        - pesawat kertas (THROW: target jauh)
+esbatu         - es batu lempar (THROW, target dinding)
+soda           - kaleng soda (kocok -> buka -> spray)
+balon          - balon tiup 3 ronde tahan-lepas (BAL)
+
+B. MATERI KHUSUS (action.js, objek digambar script satu-satu)
+--------------------------------------------------------------
+esbatu         - es batu + air lelehan (tahan: hangatkan, kucing menjilat)
+lilin          - lilin menyala + gelas penutup (tahan: turunkan gelas)
+payung         - payung (tap: angin pelan lalu kencang)
+buku           - tumpukan buku (tap: geser buku atas)
+jungkat        - jungkat-jungkit (tap bergantian kiri/kanan)
+sikat          - sikat gigi (geser bolak-balik)
+lingkaran      - roda lingkaran (tahan: gelindingkan satu putaran)
+segitiga       - roti segitiga (tap: sobek sudut lalu jejerkan)
+persegi        - cokelat persegi (tap: susun baris demi baris)
+siku           - buku bersampul (tap: buka sampai tegak 90 derajat)
+
+C. PROP MECH (action.js mkMech, verb + gerak objek)
+-----------------------------------------------------
+eskrim   hold        melt    - es krim cone (digambar script, meleleh saat ditahan)
+termo    holdrelease float   - termometer
+ember    hold        tilt    - ember air
+kincir   tapburst    spin    - kincir angin
+weker    tapburst    shake   - weker/alarm
+senter   timing      none    - senter
+layang   drag        sway    - layang-layang
+jamur    timing      none    - jamur liar (foto dari jauh)
+kapal    hold        sail    - kapal layar
+prisma   drag        rainbow - prisma kaca
+spons    hold        squeeze - spons
+pasir    timing      flip    - jam pasir
+kipas    tapburst    spin    - kipas angin menyala
+baterai  hold        drip    - baterai bekas bocor
+sabun    tapburst    bubbles - busa sabun
+karet    holdrelease stretch - karet gelang
+kunci    alternate   shake   - kunci
+tali     tapburst    bounce  - tali lompat
+cermin   timing      none    - cermin
+sepatu   alternate   none    - sepatu (ikat tali)
+gelas    holdrelease tilt    - gelas tuang
+penggaris timing     shake   - penggaris besi
+magnet   drag        magnet  - magnet + klip besi
+lup      timing      zoom    - kaca pembesar
+teropong timing      none    - teropong/bulan
+gasing   tapburst    spin    - gasing
+yoyo     tapburst    yoyo    - yoyo
+parasut  drag        drift   - parasut
+roketk   holdrelease launch  - roket air (pompa)
+banrenang hold       inflate - pelampung renang
+botol    tapburst    shake   - botol soda
+sapu     drag        tilt    - sapu lantai
+peluit   hold        shake   - peluit
+
+D. OBJECT DARI games500.js (field "o:" semua level, unik)
+-----------------------------------------------------------
+apel, balok susun, Balon, bandul, barang berserakan, baterai, batu,
+belah ketupat, bola, bola warna, botol, buku, busa sabun, deret pola,
+diagonal persegi, diameter lingkaran, domino, energi gerak, es batu,
+garis jejak, gaya newton, gelas air, hewan lubang, ikan, irama tepuk,
+jajar genjang, jam pasir, jari-jari lingkaran, jarum jam, jembatan,
+jungkat-jungkit, kartu memori, kata, katup tekanan, kertas, kincir angin,
+kode rahasia, kunci, labirin, labirin sirkuit, layang-layang, lilin,
+lingkaran, mesin gigi, payung, persegi, persegi panjang, pesawat kertas,
+pipa katup, pola kertas, Prisma, rangka jembatan, rangkaian listrik,
+rantai domino, rintangan lari, roda gigi, sakelar lampu, segi banyak,
+segitiga, segitiga keliling, segitiga sudut, senter, sepeda, simbol
+memori, simetri lipat, soda, sudut derajat, sudut jam, sudut pelurus,
+sudut penyiku, tali, tanaman, tangga, telur, termometer, teropong,
+timbangan, titik, trapesium, ubi, urutan warna, warna
+
+E. OBJECT DARI games.js (HINTS, pemetaan judul -> benda)
+----------------------------------------------------------
+es krim, es batu, ubi, balon, telur, soda, lilin, tangga, sepeda, helm,
+ember air, kincir angin, weker, jam pasir, jamur liar, telepon kaleng,
+spons, sabun, busa sabun, karet gelang, tali, kunci, sepatu, gelas,
+buku, gajah, teropong, gasing, yoyo, pelampung, peluit, sapu, payung,
+layang-layang, prisma, magnet, kaca pembesar, roket, bola, ayunan,
+confetti / meriam confetti, timbangan, chairlift, skateboard, papan,
+kipas angin, baterai, penggaris, termometer, lup, jamur, pupuk
+
+F. CATATAN
+-----------
+- Es krim & es batu: objek digambar script (bukan gambar tempel).
+  Es krim = cone script yg meleleh; kucing pakai gesture "jilat_es_krim"
+  (folder Kucing_Sprite_Gesture_Baru / assets/spr/jilat_es_krim, 6 frame).
+- Semua gesture kucing (16 pose x 6 frame pingpong) ada di assets/spr/.

@@ -1,0 +1,139 @@
+/* ==========================================================================
+   GLOSSY CANDY BUTTON — komponen tombol reusable (vanilla CSS)
+
+   Cara pakai:
+     <button class="glossy-btn" data-theme="pink"><span>Menu</span></button>
+     <button class="glossy-btn gb-lg" data-theme="blue"><span>Main</span></button>
+     <button class="glossy-btn gb-wrap" data-theme="green"><span>teks panjang…</span></button>
+     <button class="glossy-btn" style="--btn-base:#8a5cf6"><span>custom</span></button>
+
+   Aturan main:
+   - Ukuran SELALU dari konten (padding .5em 1.4em), tidak ada width/height fixed.
+   - Skala tombol cukup lewat font-size: .gb-sm / .gb-md / .gb-lg, atau font-size bebas.
+   - Ganti warna cukup SATU nilai: data-theme="pink|blue|green|orange|purple|red|teal|yellow|navy"
+     atau --btn-base:#hex. Light/dark/shadow diturunkan otomatis via color-mix().
+   - Override global satu game: set --btn-base di :root / body[data-btn-theme] di CSS game.
+   - Teks panjang: tambah class .gb-wrap (atau data-wrap="true") agar membungkus rapi.
+   - Bungkus label & ikon dengan <span> agar berada di atas highlight glossy.
+   ========================================================================== */
+
+.glossy-btn{
+  /* satu warna dasar per tema; sisanya diturunkan otomatis */
+  --btn-base:#ff5d8f;
+  --btn-light:color-mix(in srgb,var(--btn-base) 45%,white);
+  --btn-dark:color-mix(in srgb,var(--btn-base) 70%,black);
+  --btn-shadow:color-mix(in srgb,var(--btn-base) 75%,black);
+
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55em;
+  box-sizing:border-box;
+  width:fit-content;
+  height:auto;
+  max-width:100%;
+  min-width:4em;
+  padding:.5em 1.4em;
+
+  font-family:"Fredoka","Baloo 2",Nunito,"Poppins",system-ui,sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:.02em;
+  text-align:center;
+  white-space:nowrap;
+  color:#fff;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35);
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+
+  border:.16em solid var(--btn-dark);
+  border-radius:999px;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base));
+  box-shadow:
+    0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),
+    inset 0 -.2em .32em rgba(0,0,0,.18),
+    inset 0 .09em .16em rgba(255,255,255,.35);
+
+  transition:transform .13s ease,box-shadow .13s ease,filter .13s ease;
+}
+
+/* highlight glossy di atas tombol */
+.glossy-btn::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:6%;
+  left:8%;
+  right:8%;
+  height:42%;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.18));
+  opacity:.5;
+  pointer-events:none;
+}
+
+/* label & ikon selalu di atas highlight */
+.glossy-btn>*{position:relative;z-index:1}
+.glossy-btn .gb-icon{display:inline-flex;align-items:center;font-size:1.1em;line-height:1}
+
+/* teks panjang: bungkus rapi, tidak overflow */
+.glossy-btn.gb-wrap,
+.glossy-btn[data-wrap="true"]{
+  white-space:normal;
+  max-width:18em;
+}
+.glossy-btn.gb-wrap>*,
+.glossy-btn[data-wrap="true"]>*{overflow-wrap:break-word}
+
+/* ukuran lewat font-size saja */
+.glossy-btn.gb-sm{font-size:.8rem}
+.glossy-btn.gb-md{font-size:1rem}
+.glossy-btn.gb-lg{font-size:1.3rem}
+
+/* preset warna — cukup --btn-base, lainnya otomatis */
+.glossy-btn[data-theme="pink"]{--btn-base:#ff5d8f}
+.glossy-btn[data-theme="blue"]{--btn-base:#4aa8ff}
+.glossy-btn[data-theme="green"]{--btn-base:#57c84b}
+.glossy-btn[data-theme="orange"]{--btn-base:#ff9a3d}
+.glossy-btn[data-theme="purple"]{--btn-base:#a06bff}
+.glossy-btn[data-theme="red"]{--btn-base:#ff4d4d}
+.glossy-btn[data-theme="teal"]{--btn-base:#2fd4c4}
+.glossy-btn[data-theme="yellow"]{--btn-base:#ffc21c;color:#8a5a00;text-shadow:0 .06em .1em rgba(255,255,255,.5)}
+.glossy-btn[data-theme="navy"]{--btn-base:#35508f}
+
+/* state */
+.glossy-btn:not(:disabled):hover{
+  filter:brightness(1.08);
+  transform:translateY(-1px);
+}
+.glossy-btn:not(:disabled):active{
+  filter:brightness(.96);
+  transform:translateY(2px);
+  box-shadow:
+    0 .12em .3em color-mix(in srgb,var(--btn-shadow) 42%,transparent),
+    inset 0 -.12em .24em rgba(0,0,0,.22),
+    inset 0 .06em .12em rgba(255,255,255,.3);
+}
+.glossy-btn:focus-visible{
+  outline:.18em solid var(--btn-dark);
+  outline-offset:.14em;
+}
+.glossy-btn:disabled,
+.glossy-btn.is-disabled{
+  filter:grayscale(1) brightness(.98);
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+  pointer-events:none;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .glossy-btn{transition:none}
+  .glossy-btn:not(:disabled):hover,
+  .glossy-btn:not(:disabled):active{transform:none}
+}
