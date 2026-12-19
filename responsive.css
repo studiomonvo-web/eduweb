@@ -256,7 +256,7 @@ html body #game{height:100%!important;max-height:100%!important;overflow:hidden!
 html body #joy{min-width:44px!important;min-height:44px!important}
 html body #nav,#nav button{min-height:44px!important}
 
-button,.tabs button,.mobile-exp,.pgbtn,#home{touch-action:manipulation!important}
+button,.tabs button,.mobile-num,.pgbtn,#home{touch-action:manipulation!important}
 
 /* Integrasi glossy-btn.css: tombol Menu (#home) & pill bahasa (#langSw).
    Spesifisitas ID berulang sengaja dipakai untuk mengalahkan rule lama
@@ -457,10 +457,17 @@ html body #quiz button{white-space:normal;text-align:center;min-height:44px}
 html body #mn#mn .papan{max-width:100%;overflow:hidden}
 html body #mn#mn .papan .pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body #mn#mn .pglabel .in{max-width:min(60vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Kartu eksperimen mobile: meta & badge selesai tidak overflow awan */
-html body #mn#mn .mobile-exp-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-html body #mn#mn .mobile-exp small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
-html body #mn#mn .mobile-exp-done{flex:none}
+/* Kartu eksperimen mobile: angka + kucing, pas layar semua perangkat (desktop/mobile/web), tidak ada awan */
+html body #mn#mn .mobile-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important;padding:10px calc(8px + var(--safe-l)) calc(8px + var(--safe-r))!important;overflow:visible!important}
+html body #mn#mn .mobile-num{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:8px 6px!important;border-radius:16px!important;background:#fff6dc!important;border:3px solid #3f7d3a!important;box-shadow:0 4px 0 #3f7d3a!important;width:min(42vw,150px)!important;cursor:pointer!important;position:relative!important;overflow:visible!important}
+html body #mn#mn .mobile-num.is-done{background:#e8f5e9!important;border-color:#45b36b!important;box-shadow:0 4px 0 #45b36b!important}
+html body #mn#mn .mobile-num.locked{filter:grayscale(.9) brightness(.8)!important;opacity:.85!important;cursor:not-allowed!important}
+html body #mn#mn .mobile-num-spr{width:52px!important;height:52px!important;object-fit:contain!important;filter:drop-shadow(0 3px 3px #0005)!important}
+html body #mn#mn .mobile-num-label{position:absolute!important;top:-10px!important;left:50%!important;transform:translateX(-50%)!important;font:800 14px Fredoka,"Baloo 2",system-ui!important;color:#111!important;background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;border:2px solid #d6336c!important;border-radius:999px!important;padding:2px 8px!important;box-shadow:0 2px 0 #b03a5e!important;white-space:nowrap!important}
+html body #mn#mn .mobile-num-title{font:700 13px "Baloo 2",system-ui!important;color:#3a2b35!important;text-align:center!important;line-height:1.2!important;max-width:150px!important;overflow-wrap:anywhere!important;display:block!important;margin:0!important}
+html body #mn#mn .mobile-num-done{position:absolute!important;right:-8px!important;top:-8px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#45b36b!important;border:2px solid #fff!important;color:#fff!important;font:800 12px/1 system-ui!important;display:grid!important;place-items:center!important}
+/* Pager mobile tetap di bawah dan muat layar */
+html body #mn#mn .mobile-stagewrap .pgbtn{width:min(44px,10vw)!important;height:min(44px,10vw)!important;font-size:clamp(24px,5vw,34px)!important}
 
 /* ===== Dialog awan (.awan): bingkai kucing, rasio tetap, selalu muat ===== */
 html body #sheet#sheet#sheet#sheet#sheet .card>.awan{

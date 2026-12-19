@@ -324,7 +324,7 @@ function scene(){
   const all=list_(),size=menuPageSize(),pages=Math.max(1,Math.ceil(all.length/size));if(pg>=pages)pg=pages-1;
   if(mobileMenu()){
     const tr=window.CWT||((x)=>x),compact=size===4;
-    const items=all.slice(pg*size,pg*size+size).map((d,j)=>{const idx=pg*size+j,title=tr(shortTitle(d[2])),completed=isDone(d);return `<button class="mobile-exp${completed?' is-done':''}${lockedGi(idx)?' locked':''}" data-i="${idx}" aria-label="${d[2]}${completed?', '+tr('Selesai'):''}" title="${d[2]}"><span class="mobile-exp-cat" aria-hidden="true"><img src="assets/spr/menu-cat-cloud-menu.png" alt="" style="filter:${catCoatF(d[0])} drop-shadow(0 2px 2px rgba(54,43,38,.22))"></span><span class="mobile-exp-cloud"><svg class="mobile-exp-cloud-shape" viewBox="0 0 220 110" aria-hidden="true" focusable="false"><path d="M43 43C31 28 41 13 57 14 67 0 91 2 99 16c13-12 36-11 44 2 20-8 37 5 31 20 24-3 35 13 24 28 15 14 2 29-17 26-17 13-37 7-48-1-18 11-41 10-54-2-17 12-37 5-36-11L20 94l8-29C11 58 20 37 43 43Z"/></svg><span class="mobile-exp-title">${title}</span><span class="mobile-exp-meta"><small>${tr('Eksperimen')} ${idx+1}</small>${completed?`<b class="mobile-exp-done">✓ ${tr('Selesai')}</b>`:''}</span></span></button>`}).join('');
+    const items=all.slice(pg*size,pg*size+size).map((d,j)=>{const idx=pg*size+j,title=tr(shortTitle(d[2])),completed=isDone(d);const pose=CAT_POSES[(idx*29)%CAT_POSES.length],coatF=catCoatF(d[0]),num=idx+1,doneCls=completed?' is-done':'',lockCls=lockedGi(idx)?' locked':'';return `<button class="mobile-num${doneCls}${lockCls}" data-i="${idx}" aria-label="${d[2]}${completed?', '+tr('Selesai'):''}" title="${d[2]}"><img class="mobile-num-spr" src="assets/spr/${pose}/0.png" alt="" style="filter:${coatF?coatF+' ':''}drop-shadow(0 2px 2px rgba(54,43,38,.22))"><span class="mobile-num-label">${num}</span>${completed?'<span class="mobile-num-done">✓</span>':''}<span class="mobile-num-title">${title}</span></button>`}).join('');
     const pager=all.length>size?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
     return `<div class="stagewrap mobile-stagewrap"><div class="stage mobile-stage${compact?' mobile-stage--compact':''}" style="background-image:url('${innerHeight>innerWidth?bgPortrait:bgLandscape}');background-size:cover;background-position:center"><div class="mobile-list">${items}</div>${pager}</div></div>`;
   }
@@ -420,7 +420,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  });
  infoPop.addEventListener('click',e=>{if(e.target===infoPop&&infoPop._close)infoPop._close()});
  const sw=mn.querySelector('.stagewrap'),track=mn.querySelector('.track'),stageEl=mn.querySelector('.stage'),pages=Math.max(1,Math.ceil(DB[tab].length/menuPageSize()));
-  mn.querySelectorAll('.mobile-exp').forEach(b=>b.onclick=()=>{const gi=+b.dataset.i;if(lockedGi(gi)){showLockPop(gi);return}ACT.play('meow');start(gi)});
+  mn.querySelectorAll('.mobile-num').forEach(b=>b.onclick=()=>{const gi=+b.dataset.i;if(lockedGi(gi)){showLockPop(gi);return}ACT.play('meow');start(gi)});
  const pp=mn.querySelector('.pgprev'),pn=mn.querySelector('.pgnext');
  [pp,pn].forEach(b=>b&&b.addEventListener('pointerdown',e=>e.stopPropagation()));
  if(pp)pp.onclick=()=>{if(pg>0){pg--;ACT.play('tap');menu()}};
