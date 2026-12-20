@@ -105,14 +105,14 @@ body:has(#mn[style*="display: none"]) #back{display:none}
 @keyframes mnSlideL{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}
 #mn .pglabel{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:transparent;clip-path:none;pointer-events:none}
 #mn .pglabel .in{display:block;background:#fffdf4;border:3px solid #4a3b36;border-radius:999px;margin:0;padding:5px 18px 6px;font-size:17px;font-weight:900;color:#3a2b35;white-space:nowrap;box-shadow:0 4px 0 #4a3b36}
-#mn .cat-slot{position:absolute;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .35s ease-out}
-#mn#mn .cat-label{margin-top:-16px}
+#mn .cat-slot{position:absolute;z-index:2;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .35s ease-out}
+#mn#mn .cat-label{margin-top:-11px}
 #mn .cat-slot:hover{transform:scale(1.045);z-index:10}
-#mn .cat-slot.locked{filter:grayscale(.92) brightness(.78);cursor:not-allowed}
+#mn .cat-slot.locked{z-index:1;filter:grayscale(.92) brightness(.78);cursor:not-allowed}
 #mn .cat-slot.locked:hover{transform:none}
 #mn#mn .cat-slot.locked .cat-label{background:linear-gradient(180deg,#c3ccd4,#8a97a3)!important;border-color:#5d6b76!important;box-shadow:0 3px 0 #5d6b76,inset 0 2px 0 rgba(255,255,255,.6)!important;color:#2b3844!important;text-shadow:none!important}
 #mn .cat-slot:focus-visible{outline:3px dashed #fff;outline-offset:4px;border-radius:12px}
-#mn .cat-spr{width:88px;height:88px;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0005);transform-origin:50% 85%}
+#mn .cat-spr{width:66px;height:66px;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #0005);transform-origin:50% 85%}
 /* MINDFUL: semua animasi loop di menu pelan (>=2.4s), amplitudo kecil, ease-in-out bolak-balik —
    tidak ada lompatan, squash, atau kedipan cepat. Nama class tetap agar HTML tidak berubah. */
 #mn .cat-slot.anim-bob .cat-spr{animation:catBob 2.6s ease-in-out infinite alternate}
@@ -317,7 +317,7 @@ function layoutPage(p){
   const cropX=full?Math.max(0,(SW*sc-innerWidth)/2/sc):0;
   const cropY=full?Math.max(0,(SH*sc-innerHeight)/2/sc):0;
   const rnd=mulberry(p*131+7);
-  const off=[[-44,-30],[44,-30],[-44,30],[44,30]];
+  const off=[[-56,-42],[56,-42],[-56,42],[56,42]];
   const out=[];
   for(let slot=0;slot<16;slot++){
     const [x0,y0,x1,y1]=ISLANDS[slot%4],o=off[Math.floor(slot/4)%4];
@@ -334,7 +334,7 @@ const CAT_ANIMS=['bob','hop','sway','wiggle','float'];
 function clampOnIsland(x,y,isl){
   if(!isl)return [x,y];
   const [x0,y0,x1,y1]=isl;
-  return [Math.min(Math.max(x,x0+106),x1-106),Math.min(Math.max(y,y0+70),y1-92)];
+  return [Math.min(Math.max(x,x0+46),x1-46),Math.min(Math.max(y,y0+46),y1-46)];
 }
 function catCard(d,gi,slot,center){
   const [ccx,ccy]=innerHeight>innerWidth?center:clampOnIsland(center[0],center[1],ISLANDS[slot%4]); /* portrait: grid CAT_POS asli, jangan dijepit ke pulau landscape (menumpuk) */
