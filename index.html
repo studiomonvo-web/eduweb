@@ -739,8 +739,8 @@ const panels=s=>{const L=s.ls,c=LC[L.lv],all=L.lv=='ALL';return `<g class="lp" i
 const lp=id=>lpl.querySelector('#'+id);
 let cur=-1,paused=false,ev=[],el=0,t0=0,tms=[];
 const sched=()=>{tms.forEach(clearTimeout);tms=ev.filter(e=>e[0]>=el).map(e=>setTimeout(e[1],Math.max(0,e[0]-el)));t0=Date.now()};
-function show(i){const sh0=document.getElementById('sheet');if(sh0)sh0.style.display='none';cur=(i+S.length)%S.length;const s=S[cur];build(cur);sc.querySelectorAll('.sc').forEach((g,k)=>{g.classList.remove('run');g.classList.toggle('on',g.id=='s'+cur)});fxl.innerHTML='';void st.getBoundingClientRect();document.getElementById('s'+cur).classList.add('run');renderDots();lpl.innerHTML=panels(s);sceneLbl.textContent='Adegan '+(cur+1)+'/'+S.length;lenLblFix(s);barFill.style.width='0%';st.classList.remove('paused');paused=false;pp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>';el=0;const il=!!s.end;const tapScene=!!s.tap; ev=tapScene?[]:[...s.hits.map(h=>[h[0],()=>burst(h[1],h[2],h[3])]),[200,()=>lp('lpT').classList.add('on')],[il?400:4300,()=>lp('lpB').classList.add('on')],[il?400:4400,()=>heartFx(400,300)]];if(!il&&!tapScene)ev.push([4200,()=>lp('lpT').classList.add('off')]);sched()}
-pp.onclick=()=>{paused=!paused;st.classList.toggle('paused',paused);pp.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>';if(paused){el+=Date.now()-t0;tms.forEach(clearTimeout)}else sched()};
+function show(i){const sh0=document.getElementById('sheet');if(sh0)sh0.style.display='none';cur=(i+S.length)%S.length;const s=S[cur];build(cur);sc.querySelectorAll('.sc').forEach((g,k)=>{g.classList.remove('run');g.classList.toggle('on',g.id=='s'+cur)});fxl.innerHTML='';void st.getBoundingClientRect();document.getElementById('s'+cur).classList.add('run');renderDots();lpl.innerHTML=panels(s);sceneLbl.textContent='Adegan '+(cur+1)+'/'+S.length;lenLblFix(s);barFill.style.width='0%';st.classList.remove('paused');paused=false;pp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>';pp.setAttribute('aria-label','Jeda');el=0;const il=!!s.end;const tapScene=!!s.tap; ev=tapScene?[]:[...s.hits.map(h=>[h[0],()=>burst(h[1],h[2],h[3])]),[200,()=>lp('lpT').classList.add('on')],[il?400:4300,()=>lp('lpB').classList.add('on')],[il?400:4400,()=>heartFx(400,300)]];if(!il&&!tapScene)ev.push([4200,()=>lp('lpT').classList.add('off')]);sched()}
+pp.onclick=()=>{paused=!paused;pp.setAttribute('aria-label',paused?'Lanjut':'Jeda');st.classList.toggle('paused',paused);pp.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>';if(paused){el+=Date.now()-t0;tms.forEach(clearTimeout)}else sched()};
 document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
 document.getElementById('snd').onclick=e=>{mute=!mute;e.currentTarget.style.opacity=mute?'.45':'1'};
 let tapTimer=null;
@@ -907,7 +907,7 @@ show(Math.min(S.length-1,Math.max(0,parseInt(location.hash.slice(1))||0)));
 <script src="action.js?v=act56one"></script>
 <script src="games.js?v=game22varx"></script>
 <script src="games500.js?v=g500a"></script>
-<script src="menu.js?v=m44unity"></script>
+<script src="menu.js?v=m45logo"></script>
 <script src="geom.js?v=geo8"></script>
 <script src="feel.js?v=16feel"></script>
 <script src="gamepad.js?v=2"></script>
@@ -944,7 +944,7 @@ html body #sheet#sheet .awan .row .btn{white-space:normal!important}
 <link rel="stylesheet" href="responsive.css?v=4unity">
 <link rel="stylesheet" href="glossy-btn.css?v=2calm">
 <script src="responsive.js?v=2fit"></script>
-<script src="donate.js?v=2inside"></script>
+<script src="donate.js?v=3pos"></script>
 </body>
 </html>
 <style id="teks">
