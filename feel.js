@@ -163,7 +163,7 @@ html body #sheet#sheet#sheet .ehasil .aksi button:nth-child(4){animation-delay:.
 @keyframes gfMsgIn{0%{opacity:0;transform:translateY(12px) scale(.9)}60%{opacity:1;transform:scale(1.02)}80%{transform:scale(.995)}100%{opacity:1;transform:none}}
 @keyframes gfFade{from{opacity:0}to{opacity:1}}
 @keyframes gfQuizIn{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.92)}to{opacity:1;transform:translateX(-50%)}}
-html body #knob{transition:transform .09s cubic-bezier(.2,.8,.3,1);will-change:transform}
+html body #knob{transition:transform .05s linear;will-change:transform}
 html body #joy{transition:transform .22s cubic-bezier(.34,1.6,.64,1)}
 html body #joy:active{transform:scale(.955)}
 html body #game.gf-shake{animation:gfGameShake .36s cubic-bezier(.36,.07,.19,.97) both}
