@@ -90,3 +90,60 @@ html body #sheet#sheet#sheet .ehasil{animation:lenting .5s ease-out both}
 @keyframes lenting{from{transform:translateY(12px);opacity:0}}`;document.head.append(st)}
 /* Kartu kucing dikecilkan. */
 {const st=document.createElement('style');st.textContent=`html body #sheet#sheet#sheet#sheet .ehasil{zoom:1}html body #sheet#sheet#sheet#sheet .ehasil .isiteks p,html body #sheet#sheet#sheet#sheet .ehasil .nilai{font-size:clamp(11px,2.8cqw,16px)}`;document.head.append(st)}
+/* GAME FEEL: animasi bergaya tween Godot (squash & stretch, hop berarah, debu mendarat, tekan pegas). Tanpa ubah layout. */
+(()=>{
+const st=document.createElement('style');
+st.textContent=`
+@keyframes gfHop{0%{transform:translateY(0) scale(1,1)}8%{transform:translateY(0) scale(1.09,.9)}18%{transform:translateY(-6px) scale(.93,1.09)}32%{transform:translateY(-8px) scale(1,1)}44%{transform:translateY(-3px) scale(.97,1.05)}50%{transform:translateY(0) scale(1.09,.9)}56%{transform:translateY(0) scale(.98,1.02)}62%{transform:translateY(0) scale(1,1)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes gfBob{0%,100%{transform:scale(1,1)}35%{transform:scale(1.02,.97)}70%{transform:scale(.99,1.03)}}
+@keyframes gfSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.6deg)}50%{transform:rotate(0) scale(1.02,1.02)}75%{transform:rotate(2.6deg)}}
+@keyframes gfWiggle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-2deg) scale(1.02,.98)}45%{transform:rotate(2deg) scale(.98,1.03)}70%{transform:rotate(-1.2deg) scale(1.01,1.01)}}
+@keyframes gfFloat{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(1.6deg) translateY(-2px)}}
+@keyframes gfShadow{0%,50%,62%,100%{transform:scale(1,.38);opacity:.22}18%,32%,44%{transform:scale(.6,.3);opacity:.1}}
+@keyframes gfEnter{0%{transform:translateY(14px) scale(.86);opacity:0}60%{transform:translateY(-3px) scale(1.04);opacity:1}80%{transform:translateY(1px) scale(.99)}100%{transform:none;opacity:1}}
+html body #mn .cat-slot .cat-spr{will-change:transform;animation-timing-function:cubic-bezier(.34,1.56,.64,1)!important}
+html body #mn .cat-slot.anim-bob .cat-spr{animation:gfBob 2.4s cubic-bezier(.45,0,.55,1) infinite!important}
+html body #mn .cat-slot.anim-hop .cat-spr{animation:gfHop 3.4s cubic-bezier(.3,1.4,.6,1) infinite!important}
+html body #mn .cat-slot.anim-sway .cat-spr{animation:gfSway 3s cubic-bezier(.4,0,.5,1) infinite!important}
+html body #mn .cat-slot.anim-wiggle .cat-spr{animation:gfWiggle 2.8s cubic-bezier(.4,0,.5,1) infinite!important}
+html body #mn .cat-slot.anim-float .cat-spr{animation:gfFloat 3.2s cubic-bezier(.4,0,.5,1) infinite!important}
+html body #mn .cat-slot{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+html body #mn .cat-slot:hover{transform:scale(1.07) translateY(-2px)}
+html body #mn .cat-slot:active{transform:scale(.92);transition-duration:.08s}
+html body #mn .cat-slot::after{content:'';position:absolute;left:22%;right:22%;bottom:22px;height:12px;border-radius:50%;background:radial-gradient(closest-side,#0005,#0000);pointer-events:none;z-index:-1;animation:gfShadow 3.4s linear infinite;animation-delay:inherit}
+html body #mn .cat-slot:not(.anim-hop)::after{animation:gfShadow 3.4s linear infinite;opacity:.2}
+html body #mn .cat-slot .cat-spr.enter{animation:gfEnter .42s cubic-bezier(.34,1.56,.64,1) both,gfBob 2.4s .42s cubic-bezier(.45,0,.55,1) infinite!important}
+html body #mn .cat-slot.zoom-in .cat-spr{transition:transform .22s cubic-bezier(.34,1.56,.64,1);animation:none!important;transform:scale(1.45)}
+html body #mn .cat-slot.zoom-in{transform:none!important}
+.glossy-btn,.aksi button,.ehasil .x,#catInfoPop .glossy-btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s ease-out!important}
+.glossy-btn:active,.aksi button:active,.ehasil .x:active{transform:scale(.93) translateY(2px)!important}
+@keyframes gfPop{0%{transform:scale(.9);opacity:0}65%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+html body #mn .wood{animation:gfPop .32s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gfSlideR{0%{transform:translateX(26px) scale(.98);opacity:.3}70%{transform:translateX(-3px) scale(1.005);opacity:1}100%{transform:none;opacity:1}}
+@keyframes gfSlideL{0%{transform:translateX(-26px) scale(.98);opacity:.3}70%{transform:translateX(3px) scale(1.005);opacity:1}100%{transform:none;opacity:1}}
+@keyframes gfDust{0%{transform:translate(-50%,-50%) scale(.3);opacity:.75}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body #mn .cat-slot .cat-spr,html body #mn .cat-slot::after{animation:none!important}}
+`;
+document.head.append(st);
+/* Partikel debu/hujan bintang tiap tekan (Web Animations API, posisi fixed, tidak menggeser layout). */
+const burst=(x,y,n=6,color='#fff6da')=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<n;i++){const d=document.createElement('i');const a=Math.random()*Math.PI*2,r=14+Math.random()*24;
+  d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${5+Math.random()*5}px;height:${5+Math.random()*5}px;border-radius:50%;background:${color};pointer-events:none;z-index:99999;box-shadow:0 1px 0 #0003`;
+  d.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:.85},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r+10}px)) scale(1)`,opacity:0}],{duration:380+Math.random()*220,easing:'cubic-bezier(.22,.8,.3,1)',fill:'forwards'}).onfinish=()=>d.remove();
+  document.body.append(d);}};
+const ring=(x,y)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('i');
+ d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:12px;height:12px;border-radius:50%;border:3px solid #fff8;pointer-events:none;z-index:99998`;
+ d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:.9},{transform:'translate(-50%,-50%) scale(4.2)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>d.remove();document.body.append(d);};
+document.addEventListener('pointerdown',e=>{
+ const cat=e.target.closest('#mn .cat-slot');if(cat){const r=cat.getBoundingClientRect();burst(r.left+r.width/2,r.bottom-16,8,'#ffe6a8');ring(r.left+r.width/2,r.bottom-14);return;}
+ const b=e.target.closest('.glossy-btn,.aksi button,.ehasil .x');if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,5,'#fff');ring(r.left+r.width/2,r.top+r.height/2);}
+},true);
+/* Kucing masuk satu per satu dengan pegas. */
+const stagger=()=>{if(!('MutationObserver' in window))return;let k=0;
+ document.querySelectorAll('#mn .cat-slot').forEach((el,i)=>{if(el.dataset.gf)return;el.dataset.gf=1;const spr=el.querySelector('.cat-spr');if(!spr)return;
+  const prev=spr.style.animationDelay;el.style.animationDelay='';spr.style.animationDelay=prev;const d=((i%2)?-0.9:0)+i*.06;spr.style.animationDelay=d.toFixed(2)+'s';
+  spr.animate([{transform:'translateY(16px) scale(.82,.88)',opacity:0},{transform:'translateY(-4px) scale(1.06,1.04)',opacity:1,offset:.6},{transform:'translateY(0) scale(1,1)',opacity:1}],{duration:460,delay:i*70,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'});});
+};
+new MutationObserver(()=>stagger()).observe(document.body,{childList:true,subtree:true});
+addEventListener('load',stagger);document.addEventListener('DOMContentLoaded',stagger);
+})();
