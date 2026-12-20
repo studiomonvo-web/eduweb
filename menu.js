@@ -525,7 +525,7 @@ function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[
  for(let k=0;k<n;k++)setTimeout(()=>ACT.play(k==2?'bell':'boing'),250+k*220);
  sheet.querySelector('.tanya').onclick=e=>{ACT.play('tap');sheet.querySelector('.lagi').hidden=false;e.currentTarget.style.visibility='hidden'};
  sheet.querySelector('.share-challenge').onclick=e=>{ACT.play('tap');shareChallenge(d,i,e.currentTarget)};
- sheet.querySelectorAll('.t').forEach(el=>el.onclick=()=>{ACT.play('tap');if(el.classList.contains('x'))menu();else if(el.classList.contains('biru'))start(i);else if(el.classList.contains('merah'))start((i+1)%DB[tab].length); /* kelas, bukan teks: aman di EN/ID */else menu()})}
+ sheet.querySelectorAll('.t').forEach(el=>el.onclick=()=>{ACT.play('tap');if(el.classList.contains('x'))menu();else if(el.classList.contains('biru'))start(i);else if(el.classList.contains('merah')){const L=DB[tab].length,me=find(d[0]);let ni=(i+1)%L;for(let k=0;k<L-1&&find(DB[tab][ni][0])===me;k++)ni=(ni+1)%L;start(ni)} /* kelas, bukan teks: aman di EN/ID */else menu()})}
 function coding(n){const[name,a,goal,rocks,max,idea]=CODE[n];let prog=[],busy=false,x=a[0],y=a[1];
  const D={kanan:['',1,0],atas:['',0,-1],bawah:['',0,1],kiri:['',-1,0]};
  open(`<h2>${n+1}. ${name} <small>maks ${max} blok</small></h2><div class="grid">${Array.from({length:20},(_,i)=>{const c=i%5,r=i/5|0;return`<i>${c==goal[0]&&r==goal[1]?'':rocks.some(q=>q[0]==c&&q[1]==r)?'':''}</i>`}).join('')}<img src="assets/Cat_09_Walk.png"></div><pre></pre>
