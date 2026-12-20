@@ -207,12 +207,14 @@ const SW=1366,SH=624; /* landscape lock: stage selalu 1366x624, portrait ditahan
 const bgPortrait='assets/peta_portrait_preview.png',bgLandscape='assets/peta_landscape_preview.png';
 /* Mode fullscreen (cover): peta menutup seluruh layar. Node kucing di tepi
    yang terpotong cover digeser masuk agar semua elemen tetap terlihat/terklik. */
+const isPortraitWorld=()=>innerHeight>innerWidth;
 const clampCats=(cropX,cropY)=>{
   document.querySelectorAll('#mn .cat-slot').forEach(el=>{
     if(el.dataset.x0===undefined){el.dataset.x0=el.style.left;el.dataset.y0=el.style.top}
     const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
     const x0=parseFloat(el.dataset.x0)||0,y0=parseFloat(el.dataset.y0)||0;
-    const minL=cropX+8,maxL=Math.max(minL,SW-cropX-8-w),minT=cropY+8,maxT=Math.max(minT,SH-cropY-8-h);
+    const W=isPortraitWorld()?1080:SW,H=isPortraitWorld()?1920:SH; /* dunia aktif sesuai orientasi */
+    const minL=cropX+8,maxL=Math.max(minL,W-cropX-8-w),minT=cropY+8,maxT=Math.max(minT,H-cropY-8-h);
     el.style.left=Math.min(Math.max(x0,minL),maxL)+'px';
     el.style.top=Math.min(Math.max(y0,minT),maxT)+'px';
   })};
@@ -226,19 +228,21 @@ const fit=()=>{const root=document.documentElement,h1=document.querySelector('#m
   /* Landscape: FULLSCREEN cover — stage diskala menutup seluruh layar (tanpa band),
      logo & tab jenjang menumpuk di atas peta. */
   const full=innerWidth>innerHeight&&innerWidth>=560;
-  if(full){top=0;bot=0}
+  const portraitCam=innerHeight>innerWidth;
+  if(full||portraitCam){top=0;bot=0} /* fullscreen: peta menutup seluruh layar, header/tab menumpuk di atas peta (bg halaman tidak terlihat) */
   document.body.classList.toggle('cwfull',full);
   const availH=Math.max(150,innerHeight-top-bot);
-  /* Portrait: KAMERA — peta diskala mengisi tinggi layar (bukan contain
-     yang menyisakan strip tipis + ruang kosong raksasa), sisinya digeser
-     pengguna (pan) mulai dari kucing progres saat ini. */
-  const portraitCam=innerHeight>innerWidth;
-  const s=full?Math.max(innerWidth/SW,availH/SH):portraitCam?Math.min(Math.max(availH/SH,innerWidth/SW),1.35):Math.min(innerWidth/SW,availH/SH);
-  const cropX=full?Math.max(0,(SW*s-innerWidth)/2/s):0;
-  const cropY=full?Math.max(0,(SH*s-innerHeight)/2/s):0;
+  /* Portrait: peta portrait ASLI (1080x1920, empat pulau bertumpuk) modes
+     cover fullscreen seperti landscape — sisi berlebih digeser (pan),
+     kucing di tepi dijepit clampCats ke jendela terlihat.
+     Dunia portrait digambar CSS di responsive.css (stage/track/page). */
+  const PWd=portraitCam?1080:SW,PHd=portraitCam?1920:SH;
+  const s=full?Math.max(innerWidth/SW,availH/SH):portraitCam?Math.max(innerWidth/PWd,innerHeight/PHd):Math.min(innerWidth/SW,availH/SH);
+  const cropX=(full||portraitCam)?Math.max(0,(PWd*s-innerWidth)/2/s):0;
+  const cropY=(full||portraitCam)?Math.max(0,(PHd*s-innerHeight)/2/s):0;
   root.style.setProperty('--s',s);root.style.setProperty('--fitTop',top+'px');root.style.setProperty('--fitBot',bot+'px');
   root.style.setProperty('--cropX',cropX);root.style.setProperty('--cropY',cropY);
-  if(portraitCam&&!full){const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,camPan));root.style.setProperty('--panX',camPan+'px')}else root.style.setProperty('--panX','0px');
+  if(portraitCam&&!full){const maxPan=Math.max(0,(PWd*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,camPan));root.style.setProperty('--panX',camPan+'px')}else root.style.setProperty('--panX','0px');
   clampCats(cropX,cropY);
   const bg=innerHeight>innerWidth?bgPortrait:bgLandscape;document.querySelectorAll('#mn .page .bg').forEach(im=>{if(im.src!==location.origin+'/'+bg)im.src=bg})};
 /* Kecilkan font label sampai teks muat penuh: tidak ada teks terpotong / keluar kotak. */
@@ -284,7 +288,11 @@ const CATPOS_KEY='cwCatPosV1';
 const loadCatPos=()=>{try{return JSON.parse(localStorage.getItem(CATPOS_KEY))||{}}catch(e){return{}}};
 const saveCatStore=st=>{try{localStorage.setItem(CATPOS_KEY,JSON.stringify(st))}catch(e){}};
 function layoutPage(p){
-  if(innerHeight>innerWidth)return CAT_POS.map(([x,y])=>[x+38,Math.round(46+y*.8)]); /* art portrait: grid CAT_POS dikompresi vertikal agar baris bawah + label tidak terpotong stage */
+  if(innerHeight>innerWidth){ /* art portrait asli 1080x1920: 4 pulau bertumpuk,
+       tiap pulau cluster 2x2 (pola sama seperti landscape) */
+    const isl=[[425,390],[775,750],[315,1125],[810,1510]],off=[[-95,-85],[95,-85],[-95,85],[95,85]],rnd=mulberry(p*131+7);
+    return Array.from({length:16},(_,slot)=>{const c=isl[slot%4],o=off[Math.floor(slot/4)%4];return [Math.round(c[0]+o[0]+(rnd()*6-3)),Math.round(c[1]+o[1]+(rnd()*5-2.5))]});
+  }
   const store0=loadCatPos();
   let saved=store0.all;
   if(!saved){const anyTab=Object.values(store0).find(v=>v&&typeof v==='object');if(anyTab)saved=anyTab[Object.keys(anyTab)[0]]}
@@ -342,7 +350,7 @@ const list_=()=>DB[tab];
 function codingMenu(){mn.style.display='none';if(window.CWOpenEditor)CWOpenEditor()}
 /* Kamera portrait: pusatkan peta pada kucing progres saat ini di halaman
    yang tampil (pertama belum selesai; semua selesai -> kucing terakhir). */
-function camCenter(){if(innerHeight<=innerWidth)return;const list0=DB[tab]||[];if(!list0.length)return;const start=pg*16;let li=list0.slice(start,start+16).findIndex(d=>!isDone(d));if(li<0)li=Math.max(0,Math.min(15,list0.length-1-start));const lay=layoutPage(pg);const cx=(lay[li]||[SW/2,SH/2])[0];const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,-(cx-SW/2)*s));document.documentElement.style.setProperty('--panX',camPan+'px')}
+function camCenter(){if(innerHeight<=innerWidth)return;const list0=DB[tab]||[];if(!list0.length)return;const start=pg*16;let li=list0.slice(start,start+16).findIndex(d=>!isDone(d));if(li<0)li=Math.max(0,Math.min(15,list0.length-1-start));const lay=layoutPage(pg);const cx=(lay[li]||[540,960])[0];const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(1080*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,-(cx-540)*s));document.documentElement.style.setProperty('--panX',camPan+'px')}
 function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style.display='flex';home.style.display='none';
  const tr=window.CWT||((x)=>x), labels={SD:'SD',SMP:'SMP',SMA:'High school',GEOMETRI:'Geometry',CODING:'Coding'};
  mn.innerHTML=`<h1 style="margin:0 0 4px;text-align:center;background:transparent!important;box-shadow:none!important;padding:0!important"><img src="assets/educatch-logo.png" alt="EduCatch" style="display:block;margin:0 auto;height:clamp(40px,9dvh,64px);width:auto;max-width:66vw;object-fit:contain"></h1>${scene()}<div class="tabs">${[['SD',LV[0]],['SMP',LV[1]],['SMA',LV[2]],['GEOMETRI',''],['CODING','']].map(([t,src])=>`<button class="${t==tab?'on':''}" data-tab="${t}">${src?`<img src="${src}" alt="" width="32" height="32">`:`<span style="display:block;width:24px;height:24px;margin:auto">${window.CWSPRITES?CWSPRITES.svg('segienam','#ffffff',false):''}</span>`}<br>${tr(labels[t])}</button>`).join('')}</div>`;
@@ -442,7 +450,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
        Halaman diganti tombol ‹ › yang selalu terlihat (di luar stage). */
    let px0=null,panStart=0,panMoved=false;
    sw.addEventListener('pointerdown',e=>{px0=e.clientX;panStart=camPan;panMoved=false});
-   sw.addEventListener('pointermove',e=>{if(px0===null)return;const dx=e.clientX-px0;if(Math.abs(dx)>8)panMoved=true;if(!panMoved)return;const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,panStart+dx));document.documentElement.style.setProperty('--panX',camPan+'px')});
+   sw.addEventListener('pointermove',e=>{if(px0===null)return;const dx=e.clientX-px0;if(Math.abs(dx)>8)panMoved=true;if(!panMoved)return;const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(((innerHeight>innerWidth)?1080:SW)*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,panStart+dx));document.documentElement.style.setProperty('--panX',camPan+'px')});
    const panEnd=()=>{if(px0===null)return;px0=null;if(panMoved)swiped=Date.now();panMoved=false};
    sw.addEventListener('pointerup',panEnd);sw.addEventListener('pointercancel',panEnd);
    mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);
