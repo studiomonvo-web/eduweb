@@ -409,7 +409,7 @@ const BAL={help:{blow:'TAHAN untuk tiup — lepas di zona hijau! 3 ronde',pop:'B
  init(){Object.assign(s,{p:'blow',base:.16,v:.16,r:.16,held:false,heldT:0,round:0,puff:0,warn:0,warnT:0})},
  press(){if(s.p=='blow'){s.held=true;s.heldT=0}},
  release(){if(s.p!='blow'||!s.held)return;s.held=false;const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87];
-  if(s.heldT<.35){s.v+=(z[1]-z[0])+.10;s.puff=.25;play('blow')} /* tap singkat = satu tiupan utuh (anak-anak mengetuk, bukan menahan) */
+  if(s.heldT<.35){const zm=(z[0]+z[1])/2;s.v+=s.v<zm?(zm-s.v):.05;s.puff=.25;play('blow')} /* tap singkat = satu tiupan utuh ke tengah zona (anak-anak mengetuk, bukan menahan) */
   if(s.v>=z[0]&&s.v<=z[1]){s.round++;s.base=Math.min(.72,s.base+.19);s.v=s.base;play('yay');if(s.round>=3){win('Balon pas besar, stop tiup!');return}say('Bagus! Ronde '+(s.round+1)+' dari 3 — tiup lebih besar',5)}
   else{const kurang=s.v<z[0];s.v=Math.max(s.base,s.v-.2);s.hurtT=.4;play('creak');say(kurang?'Kurang besar! Tiup lagi':'Kebesaran! Balon mengempis sedikit',6)}s.puff=.25},
  tap(){},
