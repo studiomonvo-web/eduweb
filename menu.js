@@ -253,7 +253,8 @@ function fitLabels(){
   let n=0;while((el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)&&fs>8&&n++<80){fs-=.5;el.style.fontSize=fs+'px'}
  });
 }
-addEventListener('resize',()=>{fit();fitLabels()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();fitLabels();if(mn.style.display==='flex')menu()},80));addEventListener('load',()=>{fit();fitLabels()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{fit();fitLabels()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());fit();
+let fitPend=false;const fitQ=()=>{if(fitPend)return;fitPend=true;requestAnimationFrame(()=>{fitPend=false;fit();fitLabels()})}; /* resize beruntun (chrome HP) digabung 1x per frame */
+addEventListener('resize',fitQ);addEventListener('orientationchange',()=>setTimeout(()=>{fit();fitLabels();if(mn.style.display==='flex')menu()},80));addEventListener('load',()=>{fit();fitLabels()});if(window.visualViewport)visualViewport.addEventListener('resize',fitQ);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());fit();
 const POS_T=[[51,46,165,398],[341,106,455,458],[631,36,745,388],[921,101,1035,453]];
 const HOUSE_F=['rumah_sd','rumah_smp','rumah_sma','rumah_geometri'];
 let pg=0,slideDir=0;
@@ -463,7 +464,8 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
    else setX(-SW)};
   sw.addEventListener('pointerup',swEnd);sw.addEventListener('pointercancel',()=>{if(dx0===null)return;dx0=null;track.style.transition='transform .25s ease';setX(-SW)});
   mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}}
-function start(i){window.__cwDemoWon=0;window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
+function start(i){catTimers.forEach(clearInterval);catTimers=[]; /* timer animasi kucing menu berhenti total selama main (hemat CPU/kuota) */
+window.__cwDemoWon=0;window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
   if(lockedGi(i)){ACT.play('creak');const p=document.getElementById('catInfoPop');if(p){p.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Terkunci</div><h3>Selesaikan Eksperimen ${i} dulu!</h3><p style="font-size:12px;opacity:.8;margin-top:4px">(Eksperimen sebelumnya harus selesai dulu)</p></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="blue"><span>Mengerti</span></button></div></div>`;p.hidden=false;p.querySelector('.glossy-btn').onclick=()=>{p.hidden=true}}mn.style.display='flex';home.style.display='none';return}
  item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]));if(window.CWGameReveal)window.CWGameReveal()}
 const ARTI={

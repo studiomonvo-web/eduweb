@@ -11,7 +11,7 @@
     '#donateBtn{position:fixed;left:10px;top:calc(104px + env(safe-area-inset-top,0px));z-index:9994;display:none;min-height:44px;padding:.45em 1.15em!important;border-radius:999px!important;font-size:16px!important;touch-action:manipulation;cursor:pointer}' +
     '#donateBtn:active{transform:translateY(2px)}' +
     'body:has(#mn[style*="flex"]) #donateBtn{display:inline-flex}' +
-    '@media (orientation:landscape){#donateBtn{top:50%;transform:translateY(-50%)}}' +
+    '@media (orientation:landscape){#donateBtn{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:none}}' + /* kiri bawah: tidak nabrak pager tengah maupun tab bawah */
     '#donateWrap{position:fixed;inset:0;z-index:9997;display:none;place-items:center;background:rgba(10,10,16,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));box-sizing:border-box}' +
     '#donateWrap.on{display:grid}' +
     '#donateCard{position:relative;width:min(430px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;padding:22px 20px 16px;border-radius:12px;background:linear-gradient(180deg,#464650,#33333d);border:2px solid #17171d;box-shadow:0 20px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 4px 0 #ffc21c;color:#f2f2f5;font-family:"Nunito",system-ui,sans-serif;text-align:center;animation:donatePop .28s cubic-bezier(.2,.9,.3,1.15) both}' +
