@@ -39,7 +39,8 @@ function synth(c,name,t){for(const[type,a,b,d,v,off=0]of SND[name]){const g=c.cr
  n.start(t0);n.stop(t0+d)}}
 const SFXF={tap:'click',boing:'boing',meow:'meow',yay:'win',whoosh:'whoosh',bonk:'pop'};
 const sfxCache={};
-function playFile(n){try{const f=SFXF[n];if(!f)return false;let a=sfxCache[f];if(!a){a=new Audio('assets/sfx/'+f+'.mp3');a.preload='auto';sfxCache[f]=a}const c=a.cloneNode();c.playbackRate=.94+Math.random()*.12;const pr=c.play();if(pr)pr.catch(()=>{});return true}catch(e){return false}}
+const sfxLive=[];
+function playFile(n){try{const f=SFXF[n];if(!f)return false;let a=sfxCache[f];if(!a){a=new Audio('assets/sfx/'+f+'.mp3');a.preload='auto';sfxCache[f]=a}const c=a.cloneNode();c.playbackRate=.94+Math.random()*.12;sfxLive.push(c);c.addEventListener('ended',()=>{const i=sfxLive.indexOf(c);if(i>=0)sfxLive.splice(i,1)},{once:true});const pr=c.play();if(pr)pr.catch(()=>{});return true}catch(e){return false}}
 const play=n=>{log.push([clock,n]);if(mute||manual)return;if(playFile(n))return;if(ac)synth(ac,n,ac.currentTime)};
 
 /* ---------- gambar ---------- */

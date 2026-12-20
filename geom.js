@@ -100,6 +100,7 @@ function sceneLow(){try{const sc=S[cur];return (((sc&&sc.cap)||'')+' '+(((sc&&sc
 function shapeForScene(low){if(/es batu|es krim/.test(low))return 'persegi';if(/belah/.test(low))return 'belahketupat';if(/hati/.test(low))return 'hati';if(/persegi panjang/.test(low))return 'persegiPanjang';if(/persegi/.test(low))return 'persegi';if(/segitiga/.test(low))return 'segitiga';if(/lingkaran|bola|balon|telur/.test(low))return 'lingkaran';if(/buku|kartu/.test(low))return 'persegi';return ''}
 function activeCtx(){
   const stage=document.getElementById('stage'),gameEl=document.getElementById('game');
+  if(gameEl&&gameEl.classList.contains('on'))return{low:'mode main',tag:'Mode main',game:false};
   const playing=!!(window.CWACT&&window.CWACT.s&&window.CWACT.s.key&&stage&&stage.style.display==='none'&&!(gameEl&&gameEl.classList.contains('on')));
   if(playing){
     const s=window.CWACT.s,cfg=s.cfg||{},key=s.key||'';

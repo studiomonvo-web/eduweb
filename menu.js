@@ -507,14 +507,14 @@ async function shareChallenge(d,i,button){
   let copied=false;
   if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);copied=true}catch(e){}}
   if(!copied){const input=document.createElement('textarea');input.value=text;input.setAttribute('readonly','');input.style.cssText='position:fixed;opacity:0;left:-9999px';document.body.appendChild(input);try{input.select();if(!document.execCommand('copy'))throw new Error('copy failed')}finally{input.remove()}}
-  button.textContent=tr('Teks tantangan disalin!');setTimeout(()=>{if(button.isConnected)button.textContent=tr('Tantang teman')},1800);
- }catch(e){button.textContent=tr('Bagikan gagal')}
+  (button.querySelector('span')||button).textContent=tr('Teks tantangan disalin!');setTimeout(()=>{if(button.isConnected)(button.querySelector('span')||button).textContent=tr('Tantang teman')},1800);
+ }catch(e){(button.querySelector('span')||button).textContent=tr('Bagikan gagal')}
 }
 function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[tab].indexOf(d),n=guess?2:3;
  sheet.innerHTML=`<div class="card"><div class="ehasil st${n}" data-badge="${n}/3 ★"><img class="win-cat" src="assets/Cat_08_Jump_Cheer.png" alt=""><button class="t x" aria-label="Ke peta"></button>
  <div class="bintang">${[0,1,2].map(k=>`<i class="${k<n?'isi':''}" style="--d:${.25+k*.22}s"></i>`).join('')}</div>
  <p class="nilai">${guess?'Jawaban yang benar':'Kamu benar'}: ${d[4][0]}</p><div class="isiteks">${isi(d)}<p class="lagi" hidden>${ARTI[d[2]]?d[6]+' ':''}<span class="rumus">${d[5]}</span><br>Contoh: ${d[7]} ${d[8]}</p></div>
- <div class="aksi"><button class="t biru"><span>Ulang</span></button><button class="t merah"><span>Lanjut!</span></button><button class="tanya"><span>Contoh</span></button><button class="tanya share-challenge"><span>${(window.CWT||((x)=>x))('Tantang teman')}</span></button></div></div></div>`;
+ <div class="aksi"><button class="t biru btnimg" aria-label="Ulang"><img src="assets/btn-ulang.png" alt="Ulang"></button><button class="t merah btnimg" aria-label="Lanjut!"><img src="assets/btn-lanjut.png" alt="Lanjut!"></button><button class="tanya btnimg" aria-label="Contoh"><img src="assets/btn-contoh.png" alt="Contoh"></button><button class="tanya share-challenge btnimg" aria-label="Tantang teman"><img src="assets/btn-tantang.png" alt="Tantang teman"><span class="shlabel">${(window.CWT||((x)=>x))('Tantang teman')}</span></button></div></div></div>`;
  sheet.style.display='grid';paused=true;
  for(let k=0;k<n;k++)setTimeout(()=>ACT.play(k==2?'bell':'boing'),250+k*220);
  sheet.querySelector('.tanya').onclick=e=>{ACT.play('tap');sheet.querySelector('.lagi').hidden=false;e.currentTarget.style.visibility='hidden'};
