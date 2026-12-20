@@ -962,7 +962,7 @@ if(s.p=='done'){down=false;const sh=document.getElementById('sheet');if(sh&&sh.s
 function release(src){if(!down)return;if(src&&activeSrc&&src!==activeSrc)return;down=false;activeSrc=null;const pid=activePid;activePid=null;
  if(pid!=null&&C.hasPointerCapture&&C.hasPointerCapture(pid)){try{C.releasePointerCapture(pid)}catch(e){}}
  if(!s)return;try{s.m.release&&s.m.release()}catch(e){}if(s.m==BIKE&&clock-t0p<.22)BIKE.jump()}
-C.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();if(!document.fullscreenElement&&e.pointerType=='touch')document.documentElement.requestFullscreen?.().catch(()=>{});if(down&&activePid!==e.pointerId)release();activePid=e.pointerId;activeSrc='pointer';try{C.setPointerCapture(e.pointerId)}catch(err){}
+C.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();/* TIDAK auto-fullscreen saat disentuh: fullscreen mendadak bentrok dengan gestur screenshot bawaan HP (dan mengganggu). Fullscreen hanya dari tombol layar-penuh. */if(down&&activePid!==e.pointerId)release();activePid=e.pointerId;activeSrc='pointer';try{C.setPointerCapture(e.pointerId)}catch(err){}
  const r=C.getBoundingClientRect();press((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);if(down)activePid=e.pointerId;sy0=e.clientY});
 C.addEventListener('lostpointercapture',e=>{if(activePid===e.pointerId)release('pointer')});
 C.addEventListener('contextmenu',e=>e.preventDefault());
