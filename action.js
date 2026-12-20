@@ -886,7 +886,7 @@ Object.assign(MATERI,{jamur:{help:{play:'Tahan layar: pegang jamur itu... jangan
  press(){if(s.p=='play')s.h=true},release(){s.h=false},tap(){},
  up(dt){if(s.p=='play'){if(s.h){s.v=Math.min(1,s.v+dt*.55);if(s.v>=1){go('sick');s.h=false;play('yow');play('creak');s.shake=10;say('PUSING… KERACUNAN!',12);burst(W*.44,G-170,14,['#9be15d','#57c84d','#ffd23f'],160)}}else s.v=Math.max(0,s.v-dt*.5)}
   else if(s.p=='sick'&&s.t>2.3)win('Jamur liar bisa beracun — jangan dipetik atau dimakan!')},
- draw(){bg(S[cur].bg);const cx=W*.44;s.focus=[cx,G-140,175];
+ draw(){bg(S[cur].bg);const cx=W*.44;s.focus=[W/2,G/2,W]; /* hitbox seluruh canvas — klik di mana saja */
   if(s.p=='play'){
    if(!catAct(s.h?'hold':'observe',cx,G+6,{h:240,hz:s.h?9:5,dir:1,frame:s.h?Math.floor(T*10)%4:0}))cat(cx,G,{key:'t',len:1.3,mood:s.h?'focus':'idle',arm:s.h?-.55-Math.sin(T*10)*.18:.1,rot:s.h?.06:0});
   }else{
@@ -1008,7 +1008,7 @@ C.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();/* 
 C.addEventListener('lostpointercapture',e=>{if(activePid===e.pointerId)release('pointer')});
 C.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('wrap').addEventListener('pointerdown',e=>{if(!s||e.target===C||paused)return;if(e.target.closest&&e.target.closest('button,nav,#sheet,#mn,#geoLab,#game,#msg,#quiz'))return;const r=C.getBoundingClientRect();if(!r.width)return;activeSrc='pointer';press((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
-C.addEventListener('pointermove',e=>{if((!down&&activeSrc!=='pointer')||!s)return;if(activePid!=null&&e.pointerId!==activePid)return;if(s.m==BIKE&&sy0-e.clientY>40){sy0=e.clientY;BIKE.jump()}const r=C.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;if(s.m==SODA&&s.p=='shake'&&Math.abs(e.clientY-sy0)>16){sy0=e.clientY;SODA.kickIt(.12)}else if(s.m==THROW)THROW.drag(nx*W,ny);else s.tp=[nx*W,ny*H,T];if(s.m.drag)s.m.drag(nx,ny)});
+C.addEventListener('pointermove',e=>{if((!down&&activeSrc!=='pointer')||!s)return;if(activePid!=null&&e.pointerId!==activePid)return;if(s.m==BIKE&&sy0-e.clientY>40){sy0=e.clientY;BIKE.jump()}const r=C.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;if(s.m==SODA&&s.p=='shake'&&Math.abs(e.clientY-sy0)>16){sy0=e.clientY;SODA.kickIt(.12)}else if(s.m==THROW)THROW.drag(nx*W,ny);else if(s.m.drag)s.m.drag(nx,ny);else s.tp=[nx*W,ny*H,T]});
 addEventListener('pointerup',e=>{if(activeSrc==='pointer'&&(activePid==null||e.pointerId===activePid))release('pointer')});
 addEventListener('pointercancel',e=>{if(activeSrc==='pointer'&&(activePid==null||e.pointerId===activePid))release('pointer')});
 addEventListener('blur',()=>{if(down&&activeSrc!=='key')release()});
