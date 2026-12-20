@@ -585,3 +585,218 @@ html body #catInfoPop#catInfoPop .dlg-btns{gap:8px!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ===== Peta portrait (HP tegak): peta yang sama seperti web, tapi kucing,
+   label angka & pager diperbesar (satuan stage) supaya tetap enak diketuk
+   saat stage 1366px di-skala ke lebar HP. Tanpa gaya kotak mobile lama. ===== */
+@media (orientation:portrait){
+  html body #mn#mn .cat-spr{width:160px!important;height:160px!important;clip-path:circle(43% at 50% 52%)!important}
+  html body #mn#mn .cat-slot{margin-left:-36px!important;margin-top:-36px!important}
+  html body #mn#mn .cat-label{font-size:42px!important;padding:9px 24px!important;min-width:66px!important;border-width:4px!important}
+  html body #mn#mn .pgbtn{width:168px!important;height:168px!important;font-size:96px!important;top:auto!important;bottom:16px!important}
+  html body #mn#mn .pgprev{left:22px!important;right:auto!important}
+  html body #mn#mn .pgnext{right:22px!important;left:auto!important}
+  html body #mn#mn .pglabel .in{font-size:38px!important;padding:10px 30px!important}
+}
+
+/* ===== Popup BERHASIL gaya Unity (panel abu gelap, senada warna game) =====
+   Menggantikan art popup_kucing.png untuk kartu hasil (.ehasil).
+   Variasi per hasil: st3 (sempurna) aksen emas, st2 (jawaban benar dari tebakan)
+   aksen biru — warna aksen mengikuti class yang dipasang lesson() di menu.js. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet:has(.ehasil){
+  background:rgba(10,10,16,.66)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card:has(>.ehasil){
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l))!important;
+  box-sizing:border-box!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{
+  --uacc:#37b6ff;
+  position:relative!important;
+  left:auto!important;top:auto!important;transform:none!important;
+  width:min(520px,100%)!important;
+  max-width:520px!important;
+  height:auto!important;
+  max-height:100%!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:22px 20px 16px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  overflow:hidden!important;
+  background:linear-gradient(180deg,#464650 0,#33333d 100%)!important;
+  border:2px solid #17171d!important;
+  border-radius:12px!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 4px 0 var(--uacc)!important;
+  color:#f2f2f5!important;
+  text-align:center!important;
+  animation:unityPop .32s cubic-bezier(.2,.9,.3,1.15) both!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3{--uacc:#ffc21c}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil,
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil *{
+  color:#f2f2f5!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:none!important;
+  font-family:"Nunito",system-ui,sans-serif!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::before{
+  content:attr(data-badge)!important;
+  display:block!important;
+  position:absolute!important;
+  left:12px!important;top:12px!important;
+  width:auto!important;height:auto!important;
+  background:var(--uacc)!important;
+  color:#23232b!important;
+  font:900 12px/1 "Nunito",system-ui,sans-serif!important;
+  letter-spacing:.4px!important;
+  padding:6px 10px!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.35)!important;
+  z-index:5!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::after{display:none!important}
+@keyframes unityPop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang{
+  flex:0 0 auto!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  min-height:0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{
+  width:clamp(30px,8vw,44px)!important;
+  height:clamp(30px,8vw,44px)!important;
+  flex:none!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 17 19 3-14 13 4 19-17-9-17 9 4-19L5 24l19-3z' fill='%234a4a55' stroke='%2317171d' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  animation:none!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i.isi{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 17 19 3-14 13 4 19-17-9-17 9 4-19L5 24l19-3z' fill='%23ffc21c' stroke='%2317171d' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  animation:unityStar .45s var(--d,0s) cubic-bezier(.3,1.6,.5,1) both!important;
+}
+@keyframes unityStar{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{
+  flex:0 0 auto!important;
+  margin:0!important;
+  font-size:clamp(16px,4.5vw,21px)!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:var(--uacc)!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  max-height:min(38dvh,320px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#6a6a76 #26262e!important;
+  background:#26262e!important;
+  border:1px solid #17171d!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.45)!important;
+  padding:12px 14px!important;
+  text-align:left!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks p{
+  font-size:clamp(13px,3.6vw,15px)!important;
+  line-height:1.45!important;
+  font-weight:600!important;
+  color:#dcdce6!important;
+  margin:3px 0!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .rumus{
+  color:var(--uacc)!important;
+  font-weight:900!important;
+  font-size:clamp(14px,4vw,17px)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:2px 0 0!important;
+  padding:0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
+  flex:1 1 96px!important;
+  min-width:0!important;
+  min-height:44px!important;
+  max-width:100%!important;
+  padding:10px 14px!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  color:#fff!important;
+  background:linear-gradient(180deg,#6d6d78,#4b4b54)!important;
+  border:1px solid #17171d!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 0 #17171d!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::after{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::before{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
+  flex:1 1 132px!important;
+  font-size:17px!important;
+  background:linear-gradient(180deg,#3db4ff,#0078d7)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:hover{filter:brightness(1.12)!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:active{
+  transform:translateY(2px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #17171d!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
+  position:absolute!important;
+  left:auto!important;bottom:auto!important;
+  right:12px!important;top:12px!important;
+  width:38px!important;height:38px!important;
+  min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  transform:none!important;
+  translate:none!important;
+  background:linear-gradient(180deg,#565661,#3c3c46)!important;
+  border:1px solid #17171d!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #17171d!important;
+  color:#fff!important;
+  font-size:20px!important;font-weight:900!important;line-height:1!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+  z-index:6!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x::before{content:"×"!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x:hover{background:linear-gradient(180deg,#e04848,#b32727)!important}
+@media (orientation:landscape) and (max-height:500px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{padding:14px 16px 12px!important;gap:7px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{width:28px!important;height:28px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{font-size:15px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{max-height:34dvh!important;padding:8px 10px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{min-height:40px!important;font-size:13px!important;padding:8px 10px!important}
+}

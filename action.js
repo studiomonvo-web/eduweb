@@ -583,23 +583,7 @@ function sprFrames(name){return sprList(name).filter(im=>im.complete&&im.natural
    jadi 133 pose x 16 bulu = ribuan kombinasi tanpa satu file PNG baru pun. Palet dipilih deterministik
    dari indeks adegan (cur) — sama untuk semua panggilan dalam satu adegan (tidak berkedip antar-state),
    beda antar-eksperimen. o.coat pada catAct/drawSpr bisa memaksa palet tertentu (indeks 0..15). */
-const SPRCOATS=[
- {n:'asli',f:''},
- {n:'oren',f:'hue-rotate(-16deg) saturate(1.9) brightness(1.07)'},
- {n:'abu',f:'hue-rotate(178deg) saturate(1.7) brightness(0.95) contrast(1.04)'},
- {n:'coklat',f:'hue-rotate(-24deg) saturate(1.45) brightness(0.74) contrast(1.07)'},
- {n:'cream',f:'hue-rotate(-9deg) saturate(1.55) brightness(1.17)'},
- {n:'pink',f:'hue-rotate(298deg) saturate(1.75) brightness(1.09)'},
- {n:'biru',f:'hue-rotate(162deg) saturate(1.85) brightness(1.03)'},
- {n:'mint',f:'hue-rotate(88deg) saturate(1.45) brightness(1.08)'},
- {n:'ungu',f:'hue-rotate(232deg) saturate(1.75) brightness(1.04)'},
- {n:'hitam',f:'saturate(1.15) brightness(0.52) contrast(1.12)'},
- {n:'salmon',f:'hue-rotate(-50deg) saturate(1.95) brightness(1.07)'},
- {n:'emas',f:'hue-rotate(-38deg) saturate(2) brightness(1.13)'},
- {n:'jahe',f:'hue-rotate(-30deg) saturate(1.7) brightness(1.12)'},
- {n:'karamel',f:'hue-rotate(-18deg) saturate(1.65) brightness(0.88)'},
- {n:'abuMuda',f:'hue-rotate(182deg) saturate(1.35) brightness(1.13)'},
- {n:'pelangi',f:'hue-rotate(118deg) saturate(1.5) brightness(1.07)'}];
+const SPRCOATS=[{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''},{n:'asli',f:''}];
 if(typeof window!='undefined')window.CWCOATS=SPRCOATS;
 const sprHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
 const sprSeed=()=>{try{return(typeof cur=='number'&&cur>=0)?cur:0}catch(e){return 0}};
@@ -971,7 +955,8 @@ function step(dt){clock+=dt;
 let sy0=0,t0p=0,jumpT=0,activePid=null,activeSrc=null,padCursor=[.5,.5],padPrev={};
 const clamp01=v=>Math.max(0,Math.min(1,v));
 function press(x,y){if(!ac)try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ac&&ac.resume&&ac.resume();if(!s||paused)return;down=true;sy0=y*H;t0p=clock;
- s.px=x*W;s.tp=[x*W,y*H,T];if(s.fresh){s.fresh=false;s.t=0;return}if(s.p=='done'){if(s.t>.35){down=false;const sh=document.getElementById('sheet');if(window.CWShowLesson&&!(sh&&sh.style.display=='grid')){try{window.CWShowLesson()}catch(e){show(cur+1)}}else show(cur+1)}return}
+ s.px=x*W;s.tp=[x*W,y*H,T];if(s.fresh){s.fresh=false;s.t=0} /* 1x tap: mulai SEKALIGUS aksi pertama (tidak hangus jadi tap kosong) */
+if(s.p=='done'){down=false;const sh=document.getElementById('sheet');if(sh&&sh.style.display=='grid')return;let opened=false;if(window.CWShowLesson){try{opened=CWShowLesson()}catch(e){}}if(!opened)show(cur+1);return} /* 1x tap saat done selalu lanjut: kartu pelajaran bila ada, selain itu adegan berikut */
  if(s.focus&&!(y==0&&(x==.9||x==.1))){const dx=x*W-s.focus[0],dy=y*H-s.focus[1],R=s.focus[2]*1.25+16;if(dx*dx+dy*dy>R*R){s.focusFailT=T;play('creak');say('Sentuh bendanya dulu!',3);return}}
  try{s.m.press&&s.m.press();s.m.tap&&s.m.tap(x,x<.5?0:1,y)}catch(e){}}
 function release(src){if(!down)return;if(src&&activeSrc&&src!==activeSrc)return;down=false;activeSrc=null;const pid=activePid;activePid=null;

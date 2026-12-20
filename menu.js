@@ -277,7 +277,7 @@ const CATPOS_KEY='cwCatPosV1';
 const loadCatPos=()=>{try{return JSON.parse(localStorage.getItem(CATPOS_KEY))||{}}catch(e){return{}}};
 const saveCatStore=st=>{try{localStorage.setItem(CATPOS_KEY,JSON.stringify(st))}catch(e){}};
 function layoutPage(p){
-  if(innerHeight>innerWidth)return CAT_POS.map(([x,y])=>[x+38,y+60]); /* art portrait: grid lama */
+  if(innerHeight>innerWidth)return CAT_POS.map(([x,y])=>[x+38,Math.round(46+y*.8)]); /* art portrait: grid CAT_POS dikompresi vertikal agar baris bawah + label tidak terpotong stage */
   const store0=loadCatPos();
   let saved=store0.all;
   if(!saved){const anyTab=Object.values(store0).find(v=>v&&typeof v==='object');if(anyTab)saved=anyTab[Object.keys(anyTab)[0]]}
@@ -307,7 +307,7 @@ function clampOnIsland(x,y,isl){
   return [Math.min(Math.max(x,x0+106),x1-106),Math.min(Math.max(y,y0+70),y1-92)];
 }
 function catCard(d,gi,slot,center){
-  const [ccx,ccy]=clampOnIsland(center[0],center[1],ISLANDS[slot%4]);
+  const [ccx,ccy]=innerHeight>innerWidth?center:clampOnIsland(center[0],center[1],ISLANDS[slot%4]); /* portrait: grid CAT_POS asli, jangan dijepit ke pulau landscape (menumpuk) */
   const num=gi+1;
   const pose=CAT_POSES[(gi*29)%CAT_POSES.length];
   const fr=framesOf(pose),coatF=catCoatF(d[0]);
@@ -316,18 +316,15 @@ function catCard(d,gi,slot,center){
   const lockCls=lockedGi(gi)?' locked':'';
   return `<button class="cat-slot anim-${CAT_ANIMS[slot%5]}${lockCls}" data-i="${gi}" data-slot="${slot}" aria-label="${d[2]}" style="left:${ccx-46}px;top:${ccy-46}px"><img class="cat-spr" data-pose="${pose}" data-frames="${fr}" style="${coatF?'filter:'+coatF+' drop-shadow(0 5px 3px #0005);':''}animation-delay:${(-(slot%5)*.37).toFixed(2)}s" src="assets/spr/${pose}/0.png" alt=""><span class="cat-label">${num}</span>${doneCls?'<span class="cat-done">✓</span>':''}</button>`};
 const mobileMenu=()=>innerWidth<=720||innerHeight<=480||(innerWidth<=900&&(innerHeight>innerWidth||innerHeight<=500));
-const menuPageSize=()=>mobileMenu()&&innerHeight<=500?4:mobileMenu()?8:16;
+const menuPageSize=()=>16; /* peta sama di semua ukuran layar: selalu 16 kucing/halaman seperti web */
 const isDone=d=>!!(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]]);
 /* Urutan level: eksperimen ke-N terkunci sampai eksperimen sebelumnya beres */
 const lockedGi=gi=>gi>0&&!!DB[tab]&&!isDone(DB[tab][gi-1]);
 function scene(){
   const all=list_(),size=menuPageSize(),pages=Math.max(1,Math.ceil(all.length/size));if(pg>=pages)pg=pages-1;
-  if(mobileMenu()){
-    const tr=window.CWT||((x)=>x),compact=size===4;
-    const items=all.slice(pg*size,pg*size+size).map((d,j)=>{const idx=pg*size+j,title=tr(shortTitle(d[2])),completed=isDone(d);const pose=CAT_POSES[(idx*29)%CAT_POSES.length],coatF=catCoatF(d[0]),num=idx+1,doneCls=completed?' is-done':'',lockCls=lockedGi(idx)?' locked':'';return `<button class="mobile-num${doneCls}${lockCls}" data-i="${idx}" aria-label="${d[2]}${completed?', '+tr('Selesai'):''}" title="${d[2]}"><img class="mobile-num-spr" src="assets/spr/${pose}/0.png" alt="" style="filter:${coatF?coatF+' ':''}drop-shadow(0 2px 2px rgba(54,43,38,.22))"><span class="mobile-num-label">${num}</span>${completed?'<span class="mobile-num-done">✓</span>':''}<span class="mobile-num-title">${title}</span></button>`}).join('');
-    const pager=all.length>size?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
-    return `<div class="stagewrap mobile-stagewrap"><div class="stage mobile-stage${compact?' mobile-stage--compact':''}" style="background-image:url('${innerHeight>innerWidth?bgPortrait:bgLandscape}');background-size:cover;background-position:center"><div class="mobile-list">${items}</div>${pager}</div></div>`;
-  }
+  /* SEMUA layar (web & HP) memakai peta yang sama persis: stage 1366x624,
+     kucing-kucing di atas pulau pasir, digeser antar-halaman. Tidak ada
+     tampilan kotak-kotak khusus mobile — fit() yang men-skala peta ini. */
   const cellsOf=p=>{const lay=layoutPage(p);return all.slice(p*16,p*16+16).map((d,j)=>catCard(d,p*16+j,j,lay[j])).join('')};
   const pageOf=(p,f)=>`<div class="page"><img class="bg${f?' flip':''}" src="${innerHeight>innerWidth?bgPortrait:bgLandscape}" alt=""><div class="cats">${cellsOf(p)}</div></div>`;
   const pager=all.length>16?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
@@ -400,6 +397,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
    const gi=+b.dataset.i,d=list_()[gi];if(!d)return;
    if(lockedGi(gi)){showLockPop(gi);return}
    ACT.play('meow');
+   if(mobileMenu()){start(gi);return} /* HP: 1x tap kucing langsung main, tanpa popup perantara */
    mn.querySelectorAll('.cat-slot.zoom-in').forEach(x=>x.classList.remove('zoom-in'));
    b.classList.add('zoom-in'); /* kucing membesar di tempat, kaki tetap di pasir pulaunya */
    const closeInfo=()=>{infoPop.hidden=true;mn.querySelectorAll('.cat-slot.zoom-in').forEach(x=>x.classList.remove('zoom-in'))};
@@ -471,7 +469,7 @@ async function shareChallenge(d,i,button){
  }catch(e){button.textContent=tr('Bagikan gagal')}
 }
 function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[tab].indexOf(d),n=guess?2:3;
- sheet.innerHTML=`<div class="card"><div class="ehasil"><button class="t x" aria-label="Ke peta"></button>
+ sheet.innerHTML=`<div class="card"><div class="ehasil st${n}" data-badge="${n}/3 ★"><button class="t x" aria-label="Ke peta"></button>
  <div class="bintang">${[0,1,2].map(k=>`<i class="${k<n?'isi':''}" style="--d:${.25+k*.22}s"></i>`).join('')}</div>
  <p class="nilai">${guess?'Jawaban yang benar':'Kamu benar'}: ${d[4][0]}</p><div class="isiteks">${isi(d)}<p class="lagi" hidden>${ARTI[d[2]]?d[6]+' ':''}<span class="rumus">${d[5]}</span><br>Contoh: ${d[7]} ${d[8]}</p></div>
  <div class="aksi"><button class="t biru">Ulang</button><button class="t merah">Lanjut!</button><button class="tanya">Contoh</button><button class="tanya share-challenge">${(window.CWT||((x)=>x))('Tantang teman')}</button></div></div></div>`;
