@@ -638,18 +638,18 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{
   align-items:stretch!important;
   gap:10px!important;
   overflow:hidden!important;
-  background:linear-gradient(180deg,#464650 0,#33333d 100%)!important;
-  border:2px solid #17171d!important;
-  border-radius:12px!important;
-  box-shadow:0 20px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 4px 0 var(--uacc)!important;
-  color:#f2f2f5!important;
+  background:linear-gradient(180deg,#8fd4ff 0%,#54b2ff 45%,#3393ef 100%)!important;
+  border:4px solid #17568f!important;
+  border-radius:36px!important;
+  box-shadow:0 10px 0 rgba(23,86,143,.45),0 22px 40px rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.55)!important;
+  color:#173d5e!important;
   text-align:center!important;
-  animation:unityPop .32s cubic-bezier(.2,.9,.3,1.15) both!important;
+  animation:unityPop .38s cubic-bezier(.34,1.56,.64,1) both!important;
 }
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3{--uacc:#ffc21c}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil,
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil *{
-  color:#f2f2f5!important;
+  color:#173d5e!important;
   -webkit-text-stroke:0!important;
   text-shadow:none!important;
   font-family:"Nunito",system-ui,sans-serif!important;
@@ -660,8 +660,9 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::before{
   position:absolute!important;
   left:12px!important;top:12px!important;
   width:auto!important;height:auto!important;
-  background:var(--uacc)!important;
-  color:#23232b!important;
+  background:#fff!important;
+  border:3px solid #17568f!important;
+  color:#17568f!important;
   font:900 12px/1 "Nunito",system-ui,sans-serif!important;
   letter-spacing:.4px!important;
   padding:6px 10px!important;
@@ -698,10 +699,12 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{
   font-size:clamp(16px,4.5vw,21px)!important;
   line-height:1.25!important;
   font-weight:900!important;
-  color:var(--uacc)!important;
+  color:#fff!important;
+  text-shadow:0 2px 0 rgba(23,86,143,.75)!important;
   text-align:center!important;
   overflow-wrap:anywhere!important;
 }
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3 .nilai{color:#ffe066!important}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
   flex:0 1 auto!important;
   min-height:0!important;
@@ -711,11 +714,11 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
   -webkit-overflow-scrolling:touch!important;
   overscroll-behavior:contain!important;
   scrollbar-width:thin!important;
-  scrollbar-color:#6a6a76 #26262e!important;
-  background:#26262e!important;
-  border:1px solid #17171d!important;
-  border-radius:8px!important;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.45)!important;
+  scrollbar-color:#8fb8dd #fffdf4!important;
+  background:#fffdf4!important;
+  border:3px solid #17568f!important;
+  border-radius:22px!important;
+  box-shadow:inset 0 2px 0 #ffe9bd!important;
   padding:12px 14px!important;
   text-align:left!important;
 }
@@ -723,12 +726,12 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks p{
   font-size:clamp(13px,3.6vw,15px)!important;
   line-height:1.45!important;
   font-weight:600!important;
-  color:#dcdce6!important;
+  color:#4a3b36!important;
   margin:3px 0!important;
   overflow-wrap:anywhere!important;
 }
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .rumus{
-  color:var(--uacc)!important;
+  color:#1b6f9c!important;
   font-weight:900!important;
   font-size:clamp(14px,4vw,17px)!important;
 }
@@ -754,11 +757,12 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
   white-space:normal!important;
   text-align:center!important;
   overflow-wrap:anywhere!important;
-  color:#fff!important;
-  background:linear-gradient(180deg,#6d6d78,#4b4b54)!important;
-  border:1px solid #17171d!important;
-  border-radius:8px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 0 #17171d!important;
+  color:#0d3d68!important;
+  background:linear-gradient(180deg,#d6efff,#7cc2ff)!important;
+  border:3px solid #17568f!important;
+  border-radius:999px!important;
+  box-shadow:0 5px 0 #17568f,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
 }
@@ -767,12 +771,16 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::befor
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
   flex:1 1 132px!important;
   font-size:17px!important;
-  background:linear-gradient(180deg,#3db4ff,#0078d7)!important;
+  background:linear-gradient(180deg,#ffc46b,#ff8a3d)!important;
+  border-color:#b35c14!important;
+  box-shadow:0 5px 0 #b35c14,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  color:#fff!important;
+  text-shadow:0 2px 0 rgba(146,64,8,.45)!important;
 }
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:hover{filter:brightness(1.12)!important}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:active{
   transform:translateY(2px)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #17171d!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 rgba(0,0,0,.3)!important;
 }
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
   position:absolute!important;
@@ -785,11 +793,11 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
   place-items:center!important;
   transform:none!important;
   translate:none!important;
-  background:linear-gradient(180deg,#565661,#3c3c46)!important;
-  border:1px solid #17171d!important;
-  border-radius:8px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #17171d!important;
-  color:#fff!important;
+  background:#fff!important;
+  border:3px solid #17568f!important;
+  border-radius:50%!important;
+  box-shadow:0 3px 0 #17568f!important;
+  color:#17568f!important;
   font-size:20px!important;font-weight:900!important;line-height:1!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
@@ -855,6 +863,30 @@ html body #mn#mn .track .page:not(:nth-child(2)) .cat-slot::after{animation:none
   html body #ed#ed#ed .side{height:44px!important;min-height:44px!important}
   html body #ed#ed#ed #code{min-height:90px!important}
   html body #ed#ed#ed #pal{height:72px!important;min-height:72px!important}
+}
+
+/* ===== Kartu game-over (#msg): gaya anak-anak juga — krem cerah, tombol pil glossy ===== */
+html body #msg#msg .card{
+  background:linear-gradient(180deg,#ffffff,#fff3d6)!important;
+  border:4px solid #17568f!important;
+  border-radius:30px!important;
+  box-shadow:0 8px 0 rgba(23,86,143,.4),0 18px 36px rgba(0,0,0,.3)!important;
+  clip-path:none!important;
+}
+html body #msg#msg button{
+  background:linear-gradient(180deg,#ffc46b,#ff8a3d)!important;
+  border:3px solid #b35c14!important;
+  border-radius:999px!important;
+  box-shadow:0 5px 0 #b35c14,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  color:#fff!important;
+  text-shadow:0 2px 0 rgba(146,64,8,.45)!important;
+}
+html body #msg#msg #watchBtn{
+  background:linear-gradient(180deg,#d6efff,#7cc2ff)!important;
+  border-color:#17568f!important;
+  box-shadow:0 5px 0 #17568f,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  color:#0d3d68!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)!important;
 }
 
 /* Tombol Trakteer lama (embed trbtn) sudah diganti popup donasi di dalam
