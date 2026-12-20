@@ -993,3 +993,20 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.
     height:clamp(46px,calc(var(--pw) * .13),84px)!important;
   }
 }
+
+/* ===== Editor Coding: drag di HP + landscape rapi ===== */
+html body #ed#ed#ed #code{touch-action:pan-x pan-y!important}
+html body #ed#ed#ed #code .b{touch-action:none!important}
+html body #ed#ed#ed #pal .b{touch-action:none!important}
+html body #ed#ed#ed .b{cursor:grab;user-select:none;-webkit-user-select:none}
+html body #ed#ed#ed .b:active{cursor:grabbing}
+@media (orientation:landscape) and (max-width:950px){
+  html body #ed#ed#ed #top{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+  html body #ed#ed#ed #top::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed #top .r{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important}
+  html body #ed#ed#ed #top .r[style*="width:auto"],html body #ed#ed#ed #go .r{width:auto!important;min-width:30px!important;padding:0 8px!important}
+  html body #ed#ed#ed #mid{flex-direction:row!important}
+  html body #ed#ed#ed .side{flex-direction:column!important;width:50px!important;height:auto!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important}
+  html body #ed#ed#ed #cats{align-content:flex-start!important}
+  html body #ed#ed#ed #pal{overflow-x:auto!important;overflow-y:hidden!important}
+}
