@@ -46,6 +46,13 @@ btn.addEventListener('pointerdown',e=>{e.stopPropagation();try{window.ACT&&ACT.p
 document.body.insertAdjacentHTML('beforeend',`<div id="geoLab"><div class="sheet" style="position:relative">
 <button id="geoClose" aria-label="Tutup">✕</button>
 <h2>Lab Geometri</h2>
+<div id="geoCtx">Konteks: …</div>
+<div id="geoTabs">
+  <button type="button" data-t="guling" class="on">Guling</button>
+  <button type="button" data-t="luas">Luas &amp; Keliling</button>
+  <button type="button" data-t="sudut">Sudut</button>
+  <button type="button" data-t="simetri">Simetri Lipat</button>
+</div>
 
 <section class="sim on" id="sim-guling">
  <label>r = <span id="gR">3</span> cm</label>
@@ -88,13 +95,39 @@ document.body.insertAdjacentHTML('beforeend',`<div id="geoLab"><div class="sheet
 </div></div>`);
 
 const lab=$('#geoLab');
-let lastTab='luas',iceCtx=false,ctxObj='wheel';
+let lastTab='guling',iceCtx=false,ctxObj='wheel';
 function sceneLow(){try{const sc=S[cur];return (((sc&&sc.cap)||'')+' '+(((sc&&sc.ls)||{}).sj||'')+' '+(((sc&&sc.ls)||{}).h||'')).toLowerCase()}catch(e){return ''}}
 function shapeForScene(low){if(/es batu|es krim/.test(low))return 'persegi';if(/belah/.test(low))return 'belahketupat';if(/hati/.test(low))return 'hati';if(/persegi panjang/.test(low))return 'persegiPanjang';if(/persegi/.test(low))return 'persegi';if(/segitiga/.test(low))return 'segitiga';if(/lingkaran|bola|balon|telur/.test(low))return 'lingkaran';if(/buku|kartu/.test(low))return 'persegi';return ''}
-function tabForScene(low){if(/sudut|siku/.test(low))return 'sudut';if(/simetri|lipat|belah/.test(low))return 'simetri';if(/lingkaran|roda|putaran|diameter|bola|balon|telur/.test(low))return 'guling';if(/es batu|es krim|persegi|segitiga|luas|keliling|segi|matematika|bintang|buku|kartu/.test(low))return 'luas';return lastTab}
-btn.onclick=()=>{const low=sceneLow(),sh=shapeForScene(low);iceCtx=/es batu|es krim|mencair/.test(low);ctxObj=/telur/.test(low)?'telur':/balon/.test(low)?'balon':/bola/.test(low)?'bola':'wheel';wheelSVG(+$('#gRange').value);
+function activeCtx(){
+  const stage=document.getElementById('stage'),gameEl=document.getElementById('game');
+  const playing=!!(window.CWACT&&window.CWACT.s&&window.CWACT.s.key&&stage&&stage.style.display==='none'&&!(gameEl&&gameEl.classList.contains('on')));
+  if(playing){
+    const s=window.CWACT.s,cfg=s.cfg||{},key=s.key||'';
+    const help=(s.m&&s.m.help&&(s.m.help.play||''))||'';
+    const low=[key,cfg.obj,cfg.title,help].filter(Boolean).join(' ').toLowerCase();
+    return {low,tag:cfg.title||key,game:true}
+  }
+  return {low:sceneLow(),tag:(function(){try{return (S[cur]&&S[cur].cap)||''}catch(e){return ''}})(),game:false}
+}
+function tabForCtx(c){
+  const low=c.low||'';
+  if(/simetri|lipat|fold|mirror|cermin|belah/.test(low))return 'simetri';
+  if(/sudut|siku|rotasi|rotate|kunci|jarum|gear|gigi|derajat|degree/.test(low))return 'sudut';
+  if(/spin|putar|guling|roda|kincir|gasing|kipas|balon|telur|lingkaran/.test(low))return 'guling';
+  return 'luas'
+}
+function setTab(t){
+  lastTab=t;
+  document.querySelectorAll('#geoTabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  document.querySelectorAll('.sim').forEach(x=>x.classList.toggle('on',x.id==='sim-'+t));
+}
+btn.onclick=()=>{
+ const c=activeCtx(),low=c.low,sh=shapeForScene(low);
+ iceCtx=/es batu|es krim|mencair/.test(low);ctxObj=/telur/.test(low)?'telur':/balon/.test(low)?'balon':/bola/.test(low)?'bola':'wheel';
+ wheelSVG(+$('#gRange').value);
  if(sh){const ls=$('#lShape');if(ls&&[...ls.options].some(o=>o.value==sh)){ls.value=sh;luasDraw()}const ys=$('#yShape');if(ys&&[...ys.options].some(o=>o.value==sh)){ys.value=sh;simetriDraw()}}
- document.querySelectorAll('.sim').forEach(x=>x.classList.toggle('on',x.id==='sim-'+tabForScene(low)));
+ setTab(tabForCtx(c));
+ const ctx=$('#geoCtx');if(ctx)ctx.textContent='Konteks: '+(c.tag||(c.game?'Game':'Adegan'));
  lab.style.display='grid';try{paused=true}catch(e){}};
 $('#geoClose').onclick=()=>{lab.style.display='none'; try{paused=false;}catch(e){} };
 lab.addEventListener('pointerdown',e=>{if(e.target===lab)$('#geoClose').click()});
@@ -113,9 +146,7 @@ $('#geoCat').addEventListener('pointerdown',e=>{
 
 // ---- Tab ----
 document.querySelectorAll('#geoTabs button').forEach(b=>b.onclick=()=>{
-  lastTab=b.dataset.t;
-  document.querySelectorAll('#geoTabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.sim').forEach(x=>x.classList.toggle('on',x.id==='sim-'+b.dataset.t));
+  setTab(b.dataset.t);
   window.CWMEOW&&CWMEOW();
 });
 

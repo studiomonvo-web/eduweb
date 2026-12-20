@@ -173,7 +173,7 @@ demoBtn.onclick=()=>{if(window.CWDemoToggle)window.CWDemoToggle(demoBtn)};
 const demoBack=document.createElement('button');demoBack.id='demoBack';demoBack.className='glossy-btn';demoBack.dataset.theme='pink';demoBack.title='Kembali dari demo';demoBack.innerHTML='<span>←</span>';document.body.appendChild(demoBack);
 demoBack.onclick=()=>{if(window.CWDemoToggle)window.CWDemoToggle(demoBtn)};
 /* Hapus Cache: reset total (progres level kembali 0 + cache dibersihkan). */
-const resetBtn=document.createElement('button');resetBtn.type='button';resetBtn.id='resetBtn';resetBtn.textContent='Hapus Cache';resetBtn.setAttribute('aria-label','Hapus cache dan reset progres');document.body.appendChild(resetBtn);
+const resetBtn=document.createElement('button');resetBtn.type='button';resetBtn.id='resetBtn';resetBtn.title='Hapus cache & reset progres';resetBtn.setAttribute('aria-label','Hapus cache dan reset progres');resetBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';document.body.appendChild(resetBtn);
 const resetPop=document.createElement('div');resetPop.id='resetPop';resetPop.innerHTML='<div class="reset-card"><h2>Hapus Cache?</h2><p>Semua progres level akan kembali dari <b>0</b> dan cache dibersihkan.</p><div class="reset-btns"><button type="button" class="rb-cancel">Batal</button><button type="button" class="rb-ok">Hapus</button></div></div>';document.body.appendChild(resetPop);
 const closeReset=()=>resetPop.classList.remove('on');
 resetBtn.onclick=()=>resetPop.classList.add('on');
@@ -511,7 +511,7 @@ async function shareChallenge(d,i,button){
  }catch(e){button.textContent=tr('Bagikan gagal')}
 }
 function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[tab].indexOf(d),n=guess?2:3;
- sheet.innerHTML=`<div class="card"><div class="ehasil st${n}" data-badge="${n}/3 ★"><button class="t x" aria-label="Ke peta"></button>
+ sheet.innerHTML=`<div class="card"><div class="ehasil st${n}" data-badge="${n}/3 ★"><img class="win-cat" src="assets/Cat_08_Jump_Cheer.png" alt=""><button class="t x" aria-label="Ke peta"></button>
  <div class="bintang">${[0,1,2].map(k=>`<i class="${k<n?'isi':''}" style="--d:${.25+k*.22}s"></i>`).join('')}</div>
  <p class="nilai">${guess?'Jawaban yang benar':'Kamu benar'}: ${d[4][0]}</p><div class="isiteks">${isi(d)}<p class="lagi" hidden>${ARTI[d[2]]?d[6]+' ':''}<span class="rumus">${d[5]}</span><br>Contoh: ${d[7]} ${d[8]}</p></div>
  <div class="aksi"><button class="t biru"><span>Ulang</span></button><button class="t merah"><span>Lanjut!</span></button><button class="tanya"><span>Contoh</span></button><button class="tanya share-challenge"><span>${(window.CWT||((x)=>x))('Tantang teman')}</span></button></div></div></div>`;

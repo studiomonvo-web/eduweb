@@ -15,6 +15,10 @@ const TREES=['tree_bulat','tree_pinus','tree_apel','tree_tinggi','tree_sakura'].
 const arm=(x,y,ang,k=240/520,len=1)=>{X.save();X.translate(x,y);X.rotate(ang);X.scale(k*len,k);X.drawImage(armIm,-17,-48);X.restore()};
 const INK='#4a3b36';
 let W=800,H=500,G=380,T=0,s=null,log=[],clock=0,ac=null,down=false,manual=false;
+/* Feel global: squash & stretch kanvas saat ada ledakan/ledakan kena (gaya Unity).
+   Tidak menyentuh UI sama sekali; hanya skala adegan kanvas sebentar. */
+const CWFEEL={v:0};
+const kickFeel=k=>{CWFEEL.v=Math.max(CWFEEL.v,Math.min(1,k==null?.8:k))};
 
 /* ---------- suara (synth, bisa dirender ulang offline) ---------- */
 const SND={ // [bentuk, f0, f1, durasi, volume, jeda]
@@ -33,7 +37,10 @@ function synth(c,name,t){for(const[type,a,b,d,v,off=0]of SND[name]){const g=c.cr
   const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(a,t0);f.frequency.exponentialRampToValueAtTime(b,t0+d);n.connect(f);f.connect(g)}
  else{n=c.createOscillator();n.type=type;n.frequency.setValueAtTime(a,t0);n.frequency.exponentialRampToValueAtTime(b,t0+d);n.connect(g)}
  n.start(t0);n.stop(t0+d)}}
-const play=n=>{log.push([clock,n]);if(ac&&!mute&&!manual)synth(ac,n,ac.currentTime)};
+const SFXF={tap:'click',boing:'boing',meow:'meow',yay:'win',whoosh:'whoosh',bonk:'pop'};
+const sfxCache={};
+function playFile(n){try{const f=SFXF[n];if(!f)return false;let a=sfxCache[f];if(!a){a=new Audio('assets/sfx/'+f+'.mp3');a.preload='auto';sfxCache[f]=a}const c=a.cloneNode();c.playbackRate=.94+Math.random()*.12;const pr=c.play();if(pr)pr.catch(()=>{});return true}catch(e){return false}}
+const play=n=>{log.push([clock,n]);if(mute||manual)return;if(playFile(n))return;if(ac)synth(ac,n,ac.currentTime)};
 
 /* ---------- gambar ---------- */
 const el=(x,y,rx,ry,f,st,lw=4,r=0)=>{X.beginPath();X.ellipse(x,y,Math.abs(rx),Math.abs(ry),r,0,7);if(f){X.fillStyle=f;X.fill()}if(st){X.strokeStyle=st;X.lineWidth=lw;X.stroke()}};
@@ -175,9 +182,9 @@ function cloud(t,cx,cy,max,sz,up){t=CWT(t);X.save();X.font=`800 ${sz}px "Baloo 2
 const drawTree=(im,x,gy,h)=>{if(im.complete&&im.naturalWidth)X.drawImage(im,x-h/2,gy-h*.922,h,h);else{line([[x,gy],[x,gy-h*.45]],'#a8603c',9);el(x,gy-h*.62,h*.2,h*.2,'#3f8f64','#3a2b45',3)}};
 const bg=c=>{X.fillStyle=c;X.fillRect(0,0,W,H);for(let i=0;i<4;i++){const x=((i*290-T*12)%(W+200)+W+200)%(W+200)-100,y=H*.12+(i%2)*40;[[0,0,24],[28,6,19],[-28,8,17]].forEach(([a,b,r])=>el(x+a,y+b,r,r,'#fff'))}
  for(let i=0;i<4;i++)el(W*(i/3),G+30,W*.24,H*(i%2?.2:.27),i%2?'#8fbf8a':'#a9cf8f');[.07,.2,.8,.93].forEach((k,i)=>drawTree(TREES[i%TREES.length],W*k,G+8,140));X.fillStyle='#8fce8b';X.fillRect(0,G,W,H-G);X.fillStyle='#fff6';X.fillRect(0,G,W,5)};
-const burst=(x,y,n=8,c=['#ffd23f','#ff5d8f','#fff','#4dd0e1'],sp=85)=>{if(!s)return;n=Math.min(n,26);for(let i=0;i<n;i++){const a=i/n*6.28,v=sp*(.5+Math.random()*.7);s.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:.5+Math.random()*.3,c:c[i%c.length],r:3+Math.random()*3,k:'d',rot:0,vr:0})}};
+const burst=(x,y,n=8,c=['#ffd23f','#ff5d8f','#fff','#4dd0e1'],sp=85)=>{if(!s)return;kickFeel(.7);n=Math.min(n,26);for(let i=0;i<n;i++){const a=i/n*6.28,v=sp*(.5+Math.random()*.7);s.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:.5+Math.random()*.3,c:c[i%c.length],r:3+Math.random()*3,k:'d',rot:0,vr:0})}};
 const dust=(x,y,n=5)=>{if(!s)return;for(let i=0;i<n;i++){const d=i%2?1:-1;s.fx.push({x:x+d*(8+i*6),y:y-4,vx:d*(40+Math.random()*60),vy:-30-Math.random()*40,t:.5+Math.random()*.3,c:'#fff6dc',r:9+Math.random()*7,k:'u'})}};
-const shards=(x,y,n=12,c2=['#ef476f','#ff8fa8','#d9345c'])=>{if(!s)return;n=Math.min(Math.round(n*1.8),34);
+const shards=(x,y,n=12,c2=['#ef476f','#ff8fa8','#d9345c'])=>{if(!s)return;kickFeel(.95);n=Math.min(Math.round(n*1.8),34);
  for(let i=0;i<n;i++){const a=-1.57+(Math.random()-.5)*3.6,v=160+Math.random()*340;s.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:1.6+Math.random()*.9,c:Array.isArray(c2)?c2[i%c2.length]:c2,r:5+Math.random()*9,k:'s',rot:Math.random()*6,vr:(Math.random()-.5)*20})}
  s.fx.push({x,y,vx:0,vy:0,t:.35,k:'r',r:90+n*3,c:'#fff'},{x,y,vx:0,vy:0,t:.5,k:'p',r:1,c:'#ffd23f',rot:(Math.random()-.5)*.5});
  dust(x,y,4);flinchT=T;s.shake=Math.max(s.shake,9);if(!s.beku)s.beku=.06};
@@ -211,7 +218,7 @@ const bar=(v,label,c,x,y)=>{
  x=Math.max(w/2+6,Math.min(W-w/2-6,x));y=Math.max(28,y);
  ruler(x,y-2,w,q,c);rawTxt(CWT(label),x,y-10,Math.max(12,Math.min(15,W*.027)),q>.65?'#111111':INK)};
 const go=(p)=>{s.p=p;s.t=0};
-const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;play('bonk');play('yay');burst(W/2,H*.4,14,['#ffd23f','#ff5d8f','#fff','#4dd0e1'],170);waterSplash(W/2,H*.4,12)};
+const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;kickFeel(1);play('bonk');play('yay');burst(W/2,H*.4,14,['#ffd23f','#ff5d8f','#fff','#4dd0e1'],170);waterSplash(W/2,H*.4,12)};
 
 /* ---------- petunjuk arah & gestur untuk SEMUA mini-game ----------
    Teks kiri-atas tanpa kotak (gaya garis tepi krem, sama seperti teks lain):
@@ -934,8 +941,14 @@ function step(dt){clock+=dt;
  C.style.display='block';{const stEl=document.getElementById('stage'),lpEl=document.getElementById('lpl');if(stEl)stEl.style.display='none';if(lpEl)lpEl.style.display='none'}
  const r=C.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),cw=Math.round(r.width*d),ch=Math.round(r.height*d);if(C.width!=cw||C.height!=ch){C.width=cw;C.height=ch}
  const asp=cw/ch||1.6;W=asp>1.2?500*asp:560;H=W/asp;G=H*(asp>1.2?.77:.7);
- if(!paused&&!s.fresh){if(s.beku>0){s.beku-=dt;dt=0}T+=dt;s.t+=dt;s.wt-=dt;s.shake*=Math.pow(.02,dt);s.m.up(dt);for(const f of s.fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.k=='s'?620:f.k=='u'?-40:f.k=='d'?500:0)*dt;if(f.k=='s'){f.vx*=1-dt*1.2;f.rot+=f.vr*dt;if(f.y>G-4&&f.vy>0){f.y=G-4;f.vy*=-.42;f.vx*=.72;f.vr*=.6}}}s.fx=s.fx.filter(f=>f.t>0)}
- X.setTransform(cw/W,0,0,cw/W,0,0);X.clearRect(0,0,W,H);X.fillStyle=(S[cur].bg||'#bfe8ff');X.fillRect(0,0,W,H);X.save();kamera();X.translate(Math.sin(T*70)*s.shake,Math.cos(T*55)*s.shake*.6);try{s.m.draw();if(s.m!=DEMO)ambient()}catch(e){X.fillStyle=(S[cur].bg||'#bfe8ff');X.fillRect(0,0,W,H)}
+ if(!paused&&!s.fresh){if(s.beku>0){s.beku-=dt;dt=0}T+=dt;s.t+=dt;s.wt-=dt;s.shake*=Math.pow(.02,dt);CWFEEL.v*=Math.pow(.002,dt);s.m.up(dt);for(const f of s.fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.k=='s'?620:f.k=='u'?-40:f.k=='d'?500:0)*dt;if(f.k=='s'){f.vx*=1-dt*1.2;f.rot+=f.vr*dt;if(f.y>G-4&&f.vy>0){f.y=G-4;f.vy*=-.42;f.vx*=.72;f.vr*=.6}}}s.fx=s.fx.filter(f=>f.t>0)}
+ X.setTransform(cw/W,0,0,cw/W,0,0);X.clearRect(0,0,W,H);
+  const bgc=(S[cur]&&S[cur].bg)||'#bfe8ff';
+  X.setTransform(1,0,0,1,0,0);X.fillStyle=bgc;X.fillRect(0,0,cw,ch);
+  X.setTransform(cw/W,0,0,cw/W,0,0);
+  X.save();
+  if(CWFEEL.v>0.01){const cx=W/2,cy=H;X.translate(cx,cy);X.scale(1+CWFEEL.v*.05,1-CWFEEL.v*.09);X.translate(-cx,-cy)}
+  X.fillStyle=bgc;X.fillRect(0,0,W,H);kamera();X.translate(Math.sin(T*70)*s.shake,Math.cos(T*55)*s.shake*.6);try{s.m.draw();if(s.m!=DEMO)ambient()}catch(e){X.fillStyle=bgc;X.fillRect(0,0,W,H)}
  /* ring fokus merah dihapus: salah sentuh kini dibalas partikel (lihat press) */
  s.fx.forEach(drawfx);X.restore();
  if(document.getElementById('sheet')?.style.display!='grid'){const a=s.at;if(a&&s.wt>0)aksi(s.word,a[0],a[1],a[2]);else if(a&&a[3])aksi(a[3],a[0],a[1],a[2]);else if(s.wt>0)aksi(s.word,W/2,G-110,190)}s.at=null;juice();if(0)wave(s.word,W/2,H*.32,Math.min(48,W/(s.word.length*.62+2))*(1+Math.max(0,s.wt-1)*1.6),'#e5484d',6);
