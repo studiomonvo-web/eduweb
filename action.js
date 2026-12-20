@@ -538,26 +538,26 @@ jungkat:{help:{play:'Tap bergantian KIRI lalu KANAN di kedua ujung!'},init(){Obj
   const pu=1+Math.sin(T*6)*.1,txp=s.side?rx:lx-80,typ=s.side?ry-58:ly-66;
   tapIcon(txp,typ,s.side?1:-1,pu);
   bar(s.v,'Giliran','#ff8fa8',W/2,H*.36)}},
-sikat:{help:{play:'Geser bolak-balik: gosok giginya!'},init(){Object.assign(s,{p:'play',v:0,lx:null,dir:1,h:false});
-  try{s.im=img('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -290 400 400" width="400" height="400">${(P.sikat||'').replace(/class="paper"/g,'stroke="#fff" stroke-width="3"')}</svg>`))}catch(e){s.im=null}},
- press(){s.h=true},release(){s.h=false},
+sikat:{help:{play:'Tahan layar lalu geser bolak-balik: sikat gigi benar-benar menggosok'},init(){Object.assign(s,{p:'play',v:0,lx:null,dir:1,h:false,stroke:0});},
+ press(){s.h=true;s.lx=null},
+ release(){s.h=false;s.lx=null},
  up(dt){if(s.p!='play')return;const px=s.tp?s.tp[0]:null;
-  if(px!=null&&s.lx!=null){const dx=px-s.lx;s.v=Math.min(1,s.v+Math.abs(dx)/W*1.5);if(dx)s.dir=dx>0?1:-1}
+  if(s.h&&px!=null&&s.lx!=null){const dx=px-s.lx;s.v=Math.min(1,s.v+Math.abs(dx)/W*1.55);if(Math.abs(dx)>1){const nd=dx>0?1:-1;if(nd!==s.dir){s.stroke++;play('tap')}s.dir=nd}}
   s.lx=px;if(s.v>=1)win('Gigi bersih berkilau!')},
-	 draw(){bg(S[cur].bg);const cx=W*.42,mx=cx+4,my=G-132;s.focus=[cx,G-130,165];
-	  const fr=s.p=='done'?3:(s.h?Math.floor(T*10)%4:0),active=s.h&&s.p=='play';
-	  const st=s.p=='done'?'happy':active?'blow':'observe';
-	  if(!catAct(st,cx,G+8,{frame:fr,h:246,dir:1}))cat(cx,G,{key:'t',mood:s.p=='done'?'happy':(active?'focus':'idle'),arm:active?-.9:.2});
-	  /* Sikat tidak boleh hilang: properti digambar sebagai benda yang benar-benar
-	     berada di dekat mulut, bergerak bolak-balik mengikuti gerakan gosok. */
-	  const brushX=cx+54+(active?Math.sin(T*10)*12:0),brushY=G-132+(active?Math.cos(T*10)*5:0);
-	  X.save();X.translate(brushX,brushY);X.rotate(s.dir>0?-.22:.22);
-	  line([[0,0],[78,0]],'#4dd0e1',9);line([[4,0],[72,0]],'#fff4d6',3);
-	  for(let i=0;i<5;i++)line([[74+i*3,-2],[82+i*3,-14]],'#fff',3);
-	  X.restore();
-  for(let i=0;i<9;i++){if(s.v*9<=i)break;el(mx-26+(i%3)*22,my+12+((i/3)|0)*13,8,6,'#ffffff',INK,1.5)}
-  if(s.p=='done')bintang(mx+36,my-26,16,'#ffd23f');
-  bar(s.v,'Gosok','#ff8fa8',W*.72,104)}}};
+ draw(){bg(S[cur].bg);const cx=W*.42,mx=cx+18,my=G-136;s.focus=[cx,G-130,175];
+  const active=s.h&&s.p=='play';
+  const fr=s.p=='done'?3:active?Math.floor(T*12)%4:0;
+  if(!catAct(s.p=='done'?'cheer':active?'brush':'observe',cx,G+8,{frame:fr,h:246,dir:1}))cat(cx,G,{key:'t',len:1.3,mood:s.p=='done'?'happy':(active?'focus':'idle'),arm:active?-.85+Math.sin(T*14)*.3:.2,rot:active?Math.sin(T*14)*.04:0});
+  /* Sikat benar-benar berada di mulut dan bergesek bolak-balik saat layar digeser. */
+  const bx=cx+44+(active?Math.sin(T*14)*18:0),by=G-130+(active?Math.cos(T*28)*5:0);
+  X.save();X.translate(bx,by);X.rotate((s.dir>0?-.25:.25)+(active?Math.sin(T*14)*.15:0));
+  line([[0,0],[74,0]],'#4dd0e1',10);line([[6,0],[68,0]],'#fff4d6',3);
+  for(let i=0;i<6;i++)line([[72+i*3,-2],[80+i*3,-14]],'#fff',3);
+  X.restore();
+  if(active)for(let i=0;i<7;i++){const q=(T*2.2+i/7)%1;el(mx-30+i*10+Math.sin(i*2.7+T*9)*8,my+10-q*56,4+q*8,4+q*8,'#ffffffcc','#9fd8e8',1.5)}
+  for(let i=0;i<9;i++){if(s.v*9<=i)break;el(mx-24+(i%3)*20,my+10+((i/3)|0)*12,8,6,'#ffffff',INK,1.5)}
+  if(s.p=='done')for(let i=0;i<3;i++)bintang(mx-24+i*38,my-30-((i%2)*12),14,'#ffd23f');
+  bar(s.v,'Gosok gigi','#4dd0e1',W*.72,104)}}};
 
 const benda=(x,y,k,f)=>{X.save();X.translate(x,y);X.scale(k,k);f();X.restore()};
 Object.assign(MATERI,{
@@ -765,12 +765,12 @@ const OBJ40={
 };
 const OBJ40_STATES={eskrim:['padat','lembek','leleh1','leleh2','habis'],termo:['dingin','hangat','panas'],ember:['penuh','kosong','tumpah'],kincir:['diam','putar'],weker:['diam','bunyi'],senter:['mati','nyala'],layang:['terbang'],jamur:['utuh'],kapal:['berlayar'],spons:['kering','diperas'],sabun:['batang','busa','gelembung'],karet:['kendur','tegang'],kunci:['diam','kilau'],magnet:['diam','tarik'],lup:['diam'],gasing:['diam','putar'],yoyo:['diam'],botol:['kosong','isi','kocok'],sapu:['diam','menyapu'],peluit:['diam','tiup']};
 const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:label},
- init(){Object.assign(s,{p:'play',v:0,held:false,n:0,side:0,lx:null,rounds:0,hits:0,cd:0,hurtT:0,gustT:3+Math.random()*2,verb});
+ init(){Object.assign(s,{p:'play',v:0,held:false,n:0,side:0,lx:null,rounds:0,hits:0,cd:0,hurtT:0,gustT:3+Math.random()*2,verb,pulse:0});
   if(!s.im){try{s.im=img('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -290 400 400" width="400" height="400">${(P[s.key]||'').replace(/class="paper"/g,'stroke="#fff" stroke-width="3"')}</svg>`))}catch(e){s.im=null}} if(OBJ40[s.key]){s.obj40={};for(const st of OBJ40_STATES[s.key]||[])s.obj40[st]=img(`assets/objekt/${OBJ40[s.key].f}/state_${st}.png`)}},
  press(){s.held=true},
  release(){s.held=false;if(verb=='holdrelease'&&s.p=='play'){const z=[[.56,.85],[.60,.84],[.64,.82]][s.rounds]||[.64,.82];if(s.v>=z[0]&&s.v<=z[1]){s.rounds++;s.v=0;play('yay');if(s.rounds>=3){win(winText);return}say('Bagus! Ronde '+(s.rounds+1)+' dari 3',5)}else{s.v=0;s.hurtT=.5;play('creak');say('Lepasnya belum pas, coba lagi!')}}},
  tap(x,side){if(s.p!='play')return;
-   if(verb=='tapburst'){if(s.cd>0)return;s.cd=.09;s.v=Math.min(1,s.v+tapInc);play('tap')}
+   if(verb=='tapburst'){if(s.cd>0)return;s.cd=.09;s.v=Math.min(1,s.v+tapInc);s.pulse=1;play('tap')}
    else if(verb=='alternate'){if(side==s.side){s.n++;s.v=Math.min(1,s.n/10);play('tap')}else{s.n=Math.max(0,s.n-1);s.v=Math.min(1,s.n/10);s.hurtT=.5;play('creak');say('Ganti sisi! Langkah mundur…',5)}s.side=1-s.side}
    else if(verb=='timing'){if(s.key=='pasir'){const sd=sandInit(),odd=Math.round(sd.rot/Math.PI)%2!==0,topNow=odd?sd.bot:sd.top;
     if(sd.flipT<1)return;sd.warned=0;
@@ -778,7 +778,7 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
     else{s.wantFlip=1;play('creak');say('Belum habis, pasirnya masih jalan…',5)}}
    else{const zw=.45-s.hits*.05;if(Math.abs(Math.sin(T*(2.2+s.hits*.6)))<zw){s.hits++;s.v=s.hits/3;play('boing');if(s.hits>=3)win(winText);else say('Tepat! '+s.hits+'/3 — tap lagi saat penanda di zona hijau',4)}else{s.hurtT=.5;play('creak');say('Meleset! Tunggu penanda merah masuk zona hijau, baru tap',5)}}}
    else if(verb=='hold'||verb=='drag')s.v=Math.min(1,s.v+.04)},
- up(dt){if(s.p!='play')return;if(s.key=='pasir')pasirStep(dt);s.cd=Math.max(0,(s.cd||0)-dt);s.hurtT=Math.max(0,(s.hurtT||0)-dt);
+ up(dt){if(s.p!='play')return;if(s.key=='pasir')pasirStep(dt);s.pulse=Math.max(0,(s.pulse||0)-dt*7);s.cd=Math.max(0,(s.cd||0)-dt);s.hurtT=Math.max(0,(s.hurtT||0)-dt);
    if(verb=='hold'){s.gustT-=dt;if(s.gustT<=0){s.gustT=3+Math.random()*3;if(s.v>.25){s.v=Math.max(0,s.v-.18);s.hurtT=.6;play('whoosh');say('Angin! Tahan terus!',5)}}}
    if(verb=='hold'&&s.held)s.v=Math.min(1,s.v+dt*.26);
   else if(verb=='holdrelease'){if(s.held)s.v=Math.min(1,s.v+dt*.38);else s.v=Math.max(0,s.v-dt*.18)}
@@ -788,6 +788,7 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
  draw(){bg(S[cur].bg);const catX=s.key=='eskrim'?W*.44:(s.key=='kincir'||s.key=='kipas')?W*.40:s.key=='sabun'?W*.44:W*.26;
    const px=s.key=='pasir'?W*.44:catX+72,py=G-118; /* object dipegang kucing (depan dada/tangan), ukuran pas */el(px,G+4,80,11,'#0002');s.focus=[px,py,165];
   X.save();X.translate(px,py);
+  const pulse=s.pulse||0;
   let rot=0,sx=1,sy=1,dx=0,dy=0;
   if(motion=='spin')rot=T*(2+s.v*12);
   else if(motion=='melt'){sy=1-s.v*.62;sx=1+s.v*.18}
@@ -808,6 +809,7 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
   else if(motion=='seesaw'){rot=(s.side?1:-1)*(.08+s.v*.16)}
   else if(motion=='drip'){rot=-s.v*.4}
    else if(motion=='bubbles'&&s.key=='sabun'){const sq=1+Math.sin(T*16)*.09*s.v;sx=sq;sy=2-sq} /* busa terlihat kepencet */
+  if(pulse>0){rot+=Math.sin(T*50)*pulse*.12;sx*=1+pulse*.1;sy*=1-pulse*.07}
   if(s.key=='pasir'){rot=0;sx=1;sy=1;dx=0;dy=0}X.translate(dx,dy);X.rotate(rot);X.scale(sx,sy);
   if(s.key=='pasir')drawPasir();
    else if(OBJ40[s.key]&&(()=>{const o40=OBJ40[s.key],st=o40.pick(s.v,s);s.obj40=s.obj40||{};const im40=s.obj40[st]||(s.obj40[st]=img(`assets/objekt/${o40.f}/state_${st}.png`));if(im40.complete&&im40.naturalWidth){X.drawImage(im40,-75,-80,150,150);return true}return false})()){}
@@ -842,6 +844,7 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
 	  if(verb=='timing'&&s.key!='pasir'){const v=Math.sin(T*(2.2+s.hits*.6)),w=130,y=H*.27,zw=(.45-s.hits*.05)*w;ruler(W/2,y-2,w*2,v*.5+.5,'#ef476f',.5-zw/w,.5+zw/w);txt('Tap saat penanda di ZONA HIJAU ('+s.hits+'/3)',W/2,y-26,19,'#111')}
 	   if(s.key=='pasir'){const sd=sandInit(),odd=Math.round(sd.rot/Math.PI)%2!==0,topNow=odd?sd.bot:sd.top;if(topNow<=.3&&sd.flipT>=1&&s.p=='play')txt('Habis! Balik!',W*.44,G-246,17,'#2f9e5f')}
 	  if(verb=='holdrelease'){const y=H*.27,z=[[.56,.85],[.60,.84],[.64,.82]][s.rounds]||[.64,.82];ruler(W/2,y-2,260,s.v,'#ef476f',z[0],z[1]);txt('Ronde '+(s.rounds+1)+'/3',W/2,y-26,19)}
+  if(verb=='tapburst'&&pulse>0)for(let i=0;i<4;i++){const a=T*9+i*1.57;el(px+Math.cos(a)*(54+pulse*20),py+Math.sin(a)*(54+pulse*20),4+pulse*4,4+pulse*4,'#ffd23f','#b98a14',1.5)}
   if(verb!='timing'&&verb!='holdrelease')bar(s.v,'Aksi','#ff8fa8',catX,G-240)}}); /* bar selalu di atas kepala kucing */
 const PROP_MECH={
  eskrim:['hold','melt','Tahan: jemur es krim sampai meleleh','Es krim meleleh jadi cair!'],
@@ -878,6 +881,32 @@ const PROP_MECH={
  sapu:['drag','tilt','Geser: sapu lantainya bersih','Lantai bersih berkilau!'],
  peluit:['hold','shake','Tahan: tiup peluitnya','Puit! Bunyinya nyaring!']};
 Object.assign(MATERI,Object.fromEntries(Object.entries(PROP_MECH).map(([k,c])=>[k,mkMech(...c)])));
+Object.assign(MATERI,{jamur:{help:{play:'Tahan layar: pegang jamur itu... jangan dimakan!'},
+ init(){Object.assign(s,{p:'play',v:0,h:false});try{s.im=img('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -290 400 400" width="400" height="400">${(P.jamur||'').replace(/class="paper"/g,'stroke="#fff" stroke-width="3"')}</svg>`))}catch(e){s.im=null}},
+ press(){if(s.p=='play')s.h=true},release(){s.h=false},tap(){},
+ up(dt){if(s.p=='play'){if(s.h){s.v=Math.min(1,s.v+dt*.55);if(s.v>=1){go('sick');s.h=false;play('yow');play('creak');s.shake=10;say('PUSING… KERACUNAN!',12);burst(W*.44,G-170,14,['#9be15d','#57c84d','#ffd23f'],160)}}else s.v=Math.max(0,s.v-dt*.5)}
+  else if(s.p=='sick'&&s.t>2.3)win('Jamur liar bisa beracun — jangan dipetik atau dimakan!')},
+ draw(){bg(S[cur].bg);const cx=W*.44;s.focus=[cx,G-140,175];
+  if(s.p=='play'){
+   if(!catAct(s.h?'hold':'observe',cx,G+6,{h:240,hz:s.h?9:5,dir:1,frame:s.h?Math.floor(T*10)%4:0}))cat(cx,G,{key:'t',len:1.3,mood:s.h?'focus':'idle',arm:s.h?-.55-Math.sin(T*10)*.18:.1,rot:s.h?.06:0});
+  }else{
+   const sh=Math.sin(s.t*34)*Math.max(0,.5-s.t)*.08;
+   if(!catAct('dizzy',cx,G+6,{h:240,hz:10,frame:Math.floor(T*12)%4,rot:sh-.18*Math.min(1,s.t)}))cat(cx,G,{key:'t',mood:s.t<.9?'pain':'dizzy',rot:sh-.22*Math.min(1,s.t),arm:.9,sy:1-Math.min(.16,s.t*.08)});
+   for(let i=0;i<9;i++){const q=(s.t*1.6+i/9)%1;el(cx-62+Math.sin(i*2.1+s.t*7)*54,G-210-q*120,5+q*5,5+q*5,'#b8f28a','#3f8f2f',1.5)}
+   bintang(cx-64+Math.cos(s.t*8)*46,G-236+Math.sin(s.t*8)*16,11,'#9be15d');bintang(cx+64+Math.cos(s.t*8+3.1)*46,G-236+Math.sin(s.t*8+3.1)*16,11,'#ffd23f');
+   if(s.t<2)aksi('KERACUNAN!',cx,G-292,W*.7);
+  }
+  /* Jamur dipegang di dekat mulut saat ditahan, lalu jatuh saat keracunan. */
+  const hx=cx+40,hy=G-118-Math.sin(T*3)*3;
+  let mx=hx,my=hy,mrot=-.15;
+  if(s.p=='sick'){const q=Math.min(1,s.t/.6);mx=hx+q*70;my=hy+q*(G-24-hy);mrot=-.15+q*1.4}
+  else if(s.h){mx=cx+44+Math.sin(T*12)*5;my=G-136-Math.sin(T*12)*7}
+  X.save();X.translate(mx,my);X.rotate(mrot);if(s.h){const mk=1.05;X.scale(mk,mk)}
+  if(s.im&&s.im.complete&&s.im.naturalWidth)X.drawImage(s.im,-62,-86,124,124);
+  else{el(0,-26,44,26,'#ef476f',INK,4);el(-14,-32,9,9,'#fff');el(16,-38,10,10,'#fff');shape('M-16-4Q0 6 16-4L20 34H-20Z','#fff4d6',INK,4)}
+  X.restore();
+  if(s.p=='play')bar(s.v,s.h?'Memegang jamur…':'Tahan untuk memegang','#57c84d',cx,G-252);
+  else if(s.p=='sick')txt('PUSING! Jangan makan jamur liar!',W/2,G-258,24,'#b3001b')}}});
 /* ---------- kapal: TARIK TALI ke dermaga — stamina, gelombang dorong balik, tali tergambar ---------- */
 Object.assign(MATERI,{kapal:{help:{walk:'Kucing berjalan ke tali kapal…',play:'TAHAN untuk menarik tali kapal — lepas buat istirahat, awas gelombang!'},
  init(){Object.assign(s,{p:'walk',cx:-30,shipF:.82,stam:1,tens:0,held:false,gustT:3.2,hurtT:0,pullPh:0})},
