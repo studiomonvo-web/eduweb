@@ -639,7 +639,7 @@ const FOC=new Map([
 let last=0;
 function hand(M){if(!CP)return;const s=ST(),[hx,g,o]=CP;CP=null;const w=W(),h=H(),t0=T(),dt=Math.min(.05,Math.max(0,t0-last));last=t0;
  const age=s.tp?t0-s.tp[2]:9,sc=.82,L=60*sc,free=M===STEER||M===HOLD||M===KITE||M===MEMORY||M===JUMP||M===FEED;
- let t=FOC.has(M)?FOC.get(M)(s,w,h,g):null;if(!t&&!free&&age<.8)t=[s.tp[0],s.tp[1],10];s.focus=t?[t[0],t[1],t[2]+85]:null;
+ let t=FOC.has(M)?FOC.get(M)(s,w,h,g):null;if(!t&&!free&&age<.8)t=[s.tp[0],s.tp[1],10];s.focus=t&&t[3]!==undefined?[t[0],t[1],t[2]+85]:null; /* fallback tap-terakhir hanya untuk animasi lengan; tidak menolak tap di tempat lain */
  let x=hx,y=g,a=free?(o.arm??.9):.9,len=1,dir=1;
  if(t&&(t[3]||age<.8)&&s.p!='done'){dir=t[0]<150?-1:1;
   if(t[4]){x=t[0]-t[2]-95}else{const dy=t[1]-(g-116*sc),lift=Math.max(-150,Math.min(0,dy+.7*L)),r=dy-lift;
