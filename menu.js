@@ -348,8 +348,8 @@ function catCard(d,gi,slot,center){
 const mobileMenu=()=>innerWidth<=720||innerHeight<=480||(innerWidth<=900&&(innerHeight>innerWidth||innerHeight<=500));
 const menuPageSize=()=>16; /* peta sama di semua ukuran layar: selalu 16 kucing/halaman seperti web */
 const isDone=d=>!!(d[9]?done[tab+'g500-'+d[9].id]:done[tab+d[0]]);
-/* Urutan level: eksperimen ke-N terkunci sampai eksperimen sebelumnya beres */
-const lockedGi=gi=>gi>0&&!!DB[tab]&&!isDone(DB[tab][gi-1]);
+/* Urutan level: semua terbuka (sequential lock dimatikan agar user baru tidak langsung stuck) */
+const lockedGi=gi=>false;
 function scene(){
   const all=list_(),size=menuPageSize(),pages=Math.max(1,Math.ceil(all.length/size));if(pg>=pages)pg=pages-1;
   /* SEMUA layar (web & HP) memakai peta yang sama persis: stage 1366x624,
@@ -480,9 +480,11 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
    else setX(-SW)};
   sw.addEventListener('pointerup',swEnd);sw.addEventListener('pointercancel',()=>{if(dx0===null)return;dx0=null;track.style.transition='transform .25s ease';setX(-SW)});
   mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}}
-function start(i){if(needsUnlock(tab,i)){ACT.play('creak');if(window.CWPaywall)window.CWPaywall();else alert('Buka semua level lewat Trakteer.');return}catTimers.forEach(clearInterval);catTimers=[]; /* timer animasi kucing menu berhenti total selama main (hemat CPU/kuota) */
+function start(i){if(needsUnlock(tab,i)){ACT.play('creak');if(window.CWPaywall)window.CWPaywall();else alert('Buka semua level lewat Trakteer.');return}
+  /* Cek lock sebelum menyembunyikan menu, agar popup tidak muncul tiba-tiba saat game belum mulai */
+  if(lockedGi(i)){showLockPop(i);return}
+  catTimers.forEach(clearInterval);catTimers=[]; /* timer animasi kucing menu berhenti total selama main (hemat CPU/kuota) */
 window.__cwDemoWon=0;window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
-  if(lockedGi(i)){ACT.play('creak');const p=document.getElementById('catInfoPop');if(p){p.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Terkunci</div><h3>Selesaikan Eksperimen ${i} dulu!</h3><p style="font-size:12px;opacity:.8;margin-top:4px">(Eksperimen sebelumnya harus selesai dulu)</p></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="blue"><span>Mengerti</span></button></div></div>`;p.hidden=false;p.querySelector('.glossy-btn').onclick=()=>{p.hidden=true}}mn.style.display='flex';home.style.display='none';return}
  item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]));if(window.CWGameReveal)window.CWGameReveal()}
 const ARTI={
 'Ubi Panas':['meniup ubi sampai hangat.','Bagian dalam ubi lama dinginnya, jadi belah dan tiup dulu sebelum digigit.'],
@@ -547,11 +549,11 @@ function coding(n){const[name,a,goal,rocks,max,idea]=CODE[n];let prog=[],busy=fa
 home.onclick=menu;
 /* Ketukan saat mini-game selesai -> buka kartu pelajaran (bukan lompat adegan),
    jadi jalur "demo -> pelajaran -> lanjut" selalu ketemu. */
-window.CWShowLesson=()=>{if(!seen&&!window.__cwDemoWon&&item&&ACT.s&&ACT.s.p=='done'){seen=true;lesson();return true}return false};
-setInterval(()=>{if(!seen&&!window.__cwDemoWon&&item&&mn.style.display=='none'&&ACT.s&&ACT.s.p=='done'&&ACT.s.t>1.5){seen=true;lesson()}},100);
+window.CWShowLesson=()=>{if(!seen&&item&&ACT.s&&ACT.s.p=='done'){seen=true;lesson();return true}return false};
+setInterval(()=>{if(!seen&&item&&mn.style.display=='none'&&ACT.s&&ACT.s.p=='done'&&ACT.s.t>1.5){seen=true;lesson()}},100);
 menu();
 const challenge=new URLSearchParams(location.search).get('challenge');
-if(challenge){const[level,rawIndex]=challenge.split(':'),idx=Number(rawIndex);if(DB[level]&&Number.isInteger(idx)&&idx>=0&&idx<DB[level].length){tab=level;pg=Math.floor(idx/menuPageSize());menu();start(idx)}}
+if(challenge){const[level,rawIndex]=challenge.split(':'),idx=Number(rawIndex);if(DB[level]&&Number.isInteger(idx)&&idx>=0&&idx<DB[level].length){tab=level;pg=Math.floor(idx/menuPageSize());menu();if(!lockedGi(idx))start(idx)}}
 })();
 const h=window.TAB||location.hash.slice(1);if(h){const b=()=>{document.querySelectorAll('.tabs button').forEach(x=>(((x.dataset.tab||'').toUpperCase()===String(h).toUpperCase())||x.textContent.includes(h))&&x.click())};addEventListener('load',b)}
 
