@@ -931,7 +931,7 @@ function ambient(){const x=W*(.5+.42*Math.sin(T*.37)),y=H*(.27+.06*Math.sin(T*1.
 function step(dt){clock+=dt;
  /* Auto-lanjut: habis kartu pelajaran/tanpa menu, maju sendiri ke adegan berikut. */
  if(s&&s.p=='done'&&!s.autoAdv&&s.t>2.4&&!window.__cwDemoWon){const sh=document.getElementById('sheet');if(!(sh&&sh.style.display=='grid')){s.autoAdv=1;down=false;show(cur+1);return}}
- if(!s||gameOn){if(gameOn){C.style.display='none';const stEl=document.getElementById('stage'),lpEl=document.getElementById('lpl');if(stEl)stEl.style.display='';if(lpEl)lpEl.style.display=''}updateInstruction();return}
+ const msgOn=document.getElementById('msg')?.classList.contains('on');if(!s||gameOn||msgOn){if(gameOn||msgOn){C.style.display='none';const stEl=document.getElementById('stage'),lpEl=document.getElementById('lpl');if(stEl)stEl.style.display='';if(lpEl)lpEl.style.display=''}updateInstruction();return} /* game-over: canvas adegan (z5) jangan menggambar di atas kartu #msg */
  updateInstruction();
  C.style.display='block';{const stEl=document.getElementById('stage'),lpEl=document.getElementById('lpl');if(stEl)stEl.style.display='none';if(lpEl)lpEl.style.display='none'}
  const r=C.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),cw=Math.round(r.width*d),ch=Math.round(r.height*d);if(C.width!=cw||C.height!=ch){C.width=cw;C.height=ch}
