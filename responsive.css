@@ -836,5 +836,26 @@ html body #mn#mn .tabs button{flex:0 0 auto}
 html body #mn#mn .track .page:not(:nth-child(2)) .cat-spr,
 html body #mn#mn .track .page:not(:nth-child(2)) .cat-slot::after{animation:none!important}
 
+/* ===== Editor Coding PORTRAIT: layout kolom (bar atas 2 baris utuh,
+   strip karakter/halaman horizontal, stage selebar layar, palet &
+   workspace di bawah). Spesifisitas #ed#ed#ed mengalahkan rule
+   mobile-coding-fit lama di index.html. ===== */
+@media (orientation:portrait) and (max-width:900px){
+  html body #ed#ed#ed #top{flex-wrap:wrap!important;max-height:none!important;overflow:visible!important;height:auto!important;row-gap:6px!important}
+  html body #ed#ed#ed #top .r{width:auto!important;min-width:34px!important;padding:0 9px!important}
+  html body #ed#ed#ed #top>*{flex:none!important}
+  html body #ed#ed#ed #mid{flex-direction:column!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;justify-content:flex-start!important}
+  html body #ed#ed#ed .side{flex-direction:row!important;width:auto!important;height:52px!important;min-height:52px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;padding:2px 4px!important;scrollbar-width:none}
+  html body #ed#ed#ed .side::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed #edWrap{width:100%!important;flex:1 1 auto!important;min-height:110px!important}
+  html body #ed#ed#ed #edStage{width:min(100cqw,133.3cqh)!important;max-width:100%!important;max-height:100%!important}
+  html body #ed#ed#ed #code{height:auto!important;flex:1 1 auto!important;min-height:110px!important}
+}
+@media (orientation:portrait) and (max-width:900px) and (max-height:700px){
+  html body #ed#ed#ed .side{height:44px!important;min-height:44px!important}
+  html body #ed#ed#ed #code{min-height:90px!important}
+  html body #ed#ed#ed #pal{height:72px!important;min-height:72px!important}
+}
+
 /* Tombol Trakteer lama (embed trbtn) sudah diganti popup donasi di dalam
    web — lihat donate.js. Aturan #trbtn-container-0 sengaja dihapus. */
