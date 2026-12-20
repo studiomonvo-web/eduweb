@@ -952,3 +952,44 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg img{width:100%!important;height:auto!important;display:block!important;pointer-events:none!important}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg:active{transform:translateY(3px)!important}
 #sheet .btnimg .shlabel{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Aksi kartu hasil: tinggi semua tombol sama. Di HP 2x2 supaya
+   "Tantang teman" tidak sendiri di baris terakhir dan tidak menjunthi.
+   Pakai 7 ID agar menang dari aturan .btnimg (6 ID) di atas. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:clamp(4px,calc(var(--pw) * .014),10px)!important;
+  margin-top:6px!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:clamp(42px,calc(var(--pw) * .09),64px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:block!important;
+  flex:none!important;
+  overflow:visible!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  display:block!important;
+}
+@media (max-width:560px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button{
+    height:clamp(46px,calc(var(--pw) * .13),84px)!important;
+  }
+}

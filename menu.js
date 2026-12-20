@@ -184,6 +184,11 @@ resetPop.querySelector('.rb-ok').onclick=async()=>{try{localStorage.clear()}catc
 document.querySelector('header').style.display='none';
 let tab='SD',item=null,seen=false,guess=0,done={};try{done=JSON.parse(localStorage.catDone||'{}')}catch(e){}
 const mark=k=>{done[k]=1;try{localStorage.catDone=JSON.stringify(done)}catch(e){}};
+/* Paywall: 15 level pertama tiap jenjang SD/SMP/SMA gratis. Coding & Geometri selalu gratis. */
+const FREE_LIMIT=15,PAID_TABS=['SD','SMP','SMA'];
+const isUnlocked=()=>{try{return localStorage.getItem('catUnlock')==='1'}catch(e){return false}};
+const needsUnlock=(t,gi)=>PAID_TABS.indexOf(t)>=0&&gi>=FREE_LIMIT&&!isUnlocked();
+window.CWIsUnlocked=isUnlocked;
 const open=h=>{sheet.innerHTML=`<div class="card"><div class="awan"><div class="awan-in">${h}</div></div></div>`;sheet.style.display='grid';paused=true};
 let catTimers=[],editCats=false,justDragged=0;
 const close=()=>{sheet.style.display='none';paused=false;catTimers.forEach(clearInterval);catTimers=[]};
@@ -427,6 +432,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  mn.querySelectorAll('.cat-slot').forEach(b=>b.onclick=()=>{
    if(editCats||Date.now()-justDragged<350)return;
    const gi=+b.dataset.i,d=list_()[gi];if(!d)return;
+   if(needsUnlock(tab,gi)){ACT.play('creak');if(window.CWPaywall)window.CWPaywall();return}
    if(lockedGi(gi)){showLockPop(gi);return}
    ACT.play('meow');
    if(mobileMenu()){start(gi);return} /* HP: 1x tap kucing langsung main, tanpa popup perantara */
@@ -450,7 +456,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  });
  infoPop.addEventListener('click',e=>{if(e.target===infoPop&&infoPop._close)infoPop._close()});
  const sw=mn.querySelector('.stagewrap'),track=mn.querySelector('.track'),stageEl=mn.querySelector('.stage'),pages=Math.max(1,Math.ceil(DB[tab].length/menuPageSize()));
-  mn.querySelectorAll('.mobile-num').forEach(b=>b.onclick=()=>{const gi=+b.dataset.i;if(lockedGi(gi)){showLockPop(gi);return}ACT.play('meow');start(gi)});
+  mn.querySelectorAll('.mobile-num').forEach(b=>b.onclick=()=>{const gi=+b.dataset.i;if(needsUnlock(tab,gi)){ACT.play('creak');if(window.CWPaywall)window.CWPaywall();return}if(lockedGi(gi)){showLockPop(gi);return}ACT.play('meow');start(gi)});
  const pp=mn.querySelector('.pgprev'),pn=mn.querySelector('.pgnext');
  [pp,pn].forEach(b=>b&&b.addEventListener('pointerdown',e=>e.stopPropagation()));
  if(pp)pp.onclick=()=>{if(pg>0){pg--;ACT.play('tap');menu()}};
@@ -474,7 +480,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
    else setX(-SW)};
   sw.addEventListener('pointerup',swEnd);sw.addEventListener('pointercancel',()=>{if(dx0===null)return;dx0=null;track.style.transition='transform .25s ease';setX(-SW)});
   mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}}
-function start(i){catTimers.forEach(clearInterval);catTimers=[]; /* timer animasi kucing menu berhenti total selama main (hemat CPU/kuota) */
+function start(i){if(needsUnlock(tab,i)){ACT.play('creak');if(window.CWPaywall)window.CWPaywall();else alert('Buka semua level lewat Trakteer.');return}catTimers.forEach(clearInterval);catTimers=[]; /* timer animasi kucing menu berhenti total selama main (hemat CPU/kuota) */
 window.__cwDemoWon=0;window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
   if(lockedGi(i)){ACT.play('creak');const p=document.getElementById('catInfoPop');if(p){p.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Terkunci</div><h3>Selesaikan Eksperimen ${i} dulu!</h3><p style="font-size:12px;opacity:.8;margin-top:4px">(Eksperimen sebelumnya harus selesai dulu)</p></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="blue"><span>Mengerti</span></button></div></div>`;p.hidden=false;p.querySelector('.glossy-btn').onclick=()=>{p.hidden=true}}mn.style.display='flex';home.style.display='none';return}
  item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]));if(window.CWGameReveal)window.CWGameReveal()}
