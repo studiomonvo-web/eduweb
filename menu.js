@@ -81,7 +81,7 @@ body:has(#mn[style*="display: none"]) #back{display:none}
 @media(orientation:landscape){#mn{padding:8px 12px 84px!important;background:linear-gradient(#72b4cf 0 90px,#8fac7c 0)!important}#mn h1{margin-bottom:12px!important;font-size:19px!important}.town{grid-template-columns:repeat(4,1fr);max-width:860px;border-width:14px;padding:10px}.roof{height:24px}.wall{padding:4px 0}.ic{width:44px;height:44px}.lot b{margin-top:8px}.tabs{bottom:12px}.tabs button{width:54px;height:54px}}.lot .zone{transition:opacity .35s ease}.lot:hover .zone{opacity:.15!important}.lot:focus-visible .zone{opacity:.25!important}
 #mn h1{position:relative;z-index:5}
 #mn .stagewrap{position:absolute;left:0;right:0;top:var(--fitTop,84px);bottom:var(--fitBot,96px);overflow:hidden}
-#mn .stage{position:absolute;left:50%;top:50%;width:1366px;height:624px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
+#mn .stage{position:absolute;left:50%;top:50%;width:1366px;height:624px;transform:translate(calc(-50% + var(--panX,0px)),-50%) scale(var(--s,1));overflow:hidden}
 #mn .stage .bg{position:absolute;inset:0;width:100%;height:100%}
 #mn .stage .bg.flip{transform:scaleX(-1)}
 #mn .track{position:absolute;left:0;top:0;width:4098px;height:624px;display:flex;transform:translateX(-1366px);will-change:transform}
@@ -216,22 +216,29 @@ const clampCats=(cropX,cropY)=>{
     el.style.left=Math.min(Math.max(x0,minL),maxL)+'px';
     el.style.top=Math.min(Math.max(y0,minT),maxT)+'px';
   })};
+let camPan=0; /* offset kamera portrait (px layar), dijepit di fit() */
 const fit=()=>{const root=document.documentElement,h1=document.querySelector('#mn h1'),tb=document.querySelector('#mn .tabs');
   let top=84,bot=96;
   if(h1&&mn.style.display!=='none'){const r=h1.getBoundingClientRect();if(r.height>0)top=Math.ceil(r.bottom+12)}
+  const ec=document.querySelector('#mn .exp-count');if(ec&&mn.style.display!=='none'){const r=ec.getBoundingClientRect();if(r.height>0)top=Math.max(top,Math.ceil(r.bottom+8))} /* teks progres (bisa 2 baris di HP sempit) tidak boleh tertutup peta */
   if(tb&&mn.style.display!=='none'){const r=tb.getBoundingClientRect();if(r.height>0)bot=Math.ceil(innerHeight-r.top+12)}
   top=Math.max(54,Math.min(top,Math.round(innerHeight*.26)));bot=Math.max(62,Math.min(bot,Math.round(innerHeight*.3)));
   /* Landscape: FULLSCREEN cover — stage diskala menutup seluruh layar (tanpa band),
      logo & tab jenjang menumpuk di atas peta. */
-  const full=innerWidth>innerHeight&&innerWidth>=640;
+  const full=innerWidth>innerHeight&&innerWidth>=560;
   if(full){top=0;bot=0}
   document.body.classList.toggle('cwfull',full);
   const availH=Math.max(150,innerHeight-top-bot);
-  const s=full?Math.max(innerWidth/SW,availH/SH):Math.min(innerWidth/SW,availH/SH);
+  /* Portrait: KAMERA — peta diskala mengisi tinggi layar (bukan contain
+     yang menyisakan strip tipis + ruang kosong raksasa), sisinya digeser
+     pengguna (pan) mulai dari kucing progres saat ini. */
+  const portraitCam=innerHeight>innerWidth;
+  const s=full?Math.max(innerWidth/SW,availH/SH):portraitCam?Math.min(Math.max(availH/SH,innerWidth/SW),1.35):Math.min(innerWidth/SW,availH/SH);
   const cropX=full?Math.max(0,(SW*s-innerWidth)/2/s):0;
   const cropY=full?Math.max(0,(SH*s-innerHeight)/2/s):0;
   root.style.setProperty('--s',s);root.style.setProperty('--fitTop',top+'px');root.style.setProperty('--fitBot',bot+'px');
   root.style.setProperty('--cropX',cropX);root.style.setProperty('--cropY',cropY);
+  if(portraitCam&&!full){const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,camPan));root.style.setProperty('--panX',camPan+'px')}else root.style.setProperty('--panX','0px');
   clampCats(cropX,cropY);
   const bg=innerHeight>innerWidth?bgPortrait:bgLandscape;document.querySelectorAll('#mn .page .bg').forEach(im=>{if(im.src!==location.origin+'/'+bg)im.src=bg})};
 /* Kecilkan font label sampai teks muat penuh: tidak ada teks terpotong / keluar kotak. */
@@ -282,7 +289,7 @@ function layoutPage(p){
   let saved=store0.all;
   if(!saved){const anyTab=Object.values(store0).find(v=>v&&typeof v==='object');if(anyTab)saved=anyTab[Object.keys(anyTab)[0]]}
   if(saved&&saved.length===16)return saved.map(([x,y],i)=>clampOnIsland(x,y,ISLANDS[i%4])); /* satu layout untuk semua tab & halaman, dipaksa di pulau */
-  const full=innerWidth>innerHeight&&innerWidth>=640;
+  const full=innerWidth>innerHeight&&innerWidth>=560;
   const sc=full?Math.max(innerWidth/SW,innerHeight/SH):0;
   const cropX=full?Math.max(0,(SW*sc-innerWidth)/2/sc):0;
   const cropY=full?Math.max(0,(SH*sc-innerHeight)/2/sc):0;
@@ -328,16 +335,22 @@ function scene(){
   const cellsOf=p=>{const lay=layoutPage(p);return all.slice(p*16,p*16+16).map((d,j)=>catCard(d,p*16+j,j,lay[j])).join('')};
   const pageOf=(p,f)=>`<div class="page"><img class="bg${f?' flip':''}" src="${innerHeight>innerWidth?bgPortrait:bgLandscape}" alt=""><div class="cats">${cellsOf(p)}</div></div>`;
   const pager=all.length>16?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
-  return `<div class="stagewrap"><div class="stage"><div class="track">${pageOf(Math.max(0,pg-1),1)}${pageOf(pg)}${pageOf(Math.min(pages-1,pg+1),1)}</div>${pager}</div></div>`;
+  const cam=innerHeight>innerWidth; /* portrait: pager di luar stage yang ter-pan, selalu terlihat */
+  return `<div class="stagewrap${cam?' camwrap':''}"><div class="stage"><div class="track">${pageOf(Math.max(0,pg-1),1)}${pageOf(pg)}${pageOf(Math.min(pages-1,pg+1),1)}</div>${cam?'':pager}</div>${cam?pager:''}</div>`;
 }
 const list_=()=>DB[tab];
 function codingMenu(){mn.style.display='none';if(window.CWOpenEditor)CWOpenEditor()}
+/* Kamera portrait: pusatkan peta pada kucing progres saat ini di halaman
+   yang tampil (pertama belum selesai; semua selesai -> kucing terakhir). */
+function camCenter(){if(innerHeight<=innerWidth)return;const list0=DB[tab]||[];if(!list0.length)return;const start=pg*16;let li=list0.slice(start,start+16).findIndex(d=>!isDone(d));if(li<0)li=Math.max(0,Math.min(15,list0.length-1-start));const lay=layoutPage(pg);const cx=(lay[li]||[SW/2,SH/2])[0];const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,-(cx-SW/2)*s));document.documentElement.style.setProperty('--panX',camPan+'px')}
 function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style.display='flex';home.style.display='none';
  const tr=window.CWT||((x)=>x), labels={SD:'SD',SMP:'SMP',SMA:'High school',GEOMETRI:'Geometry',CODING:'Coding'};
  mn.innerHTML=`<h1 style="margin:0 0 4px;text-align:center;background:transparent!important;box-shadow:none!important;padding:0!important"><img src="assets/educatch-logo.png" alt="EduCatch" style="display:block;margin:0 auto;height:clamp(40px,9dvh,64px);width:auto;max-width:66vw;object-fit:contain"></h1>${scene()}<div class="tabs">${[['SD',LV[0]],['SMP',LV[1]],['SMA',LV[2]],['GEOMETRI',''],['CODING','']].map(([t,src])=>`<button class="${t==tab?'on':''}" data-tab="${t}">${src?`<img src="${src}" alt="" width="32" height="32">`:`<span style="display:block;width:24px;height:24px;margin:auto">${window.CWSPRITES?CWSPRITES.svg('segienam','#ffffff',false):''}</span>`}<br>${tr(labels[t])}</button>`).join('')}</div>`;
  const completed=DB[tab].filter(isDone).length;
  mn.querySelector('h1').insertAdjacentHTML('afterend',`<div class="exp-count" aria-label="${tr('Progres eksperimen')}">${completed} / ${DB[tab].length} ${tr('Selesai')} · ${tr('Pilih → Main → Belajar')}</div>`);
- fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();
+ fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();camCenter();
+ /* Tab aktif selalu terlihat walau bar jenjang harus digeser (layar sempit). */
+ {const tel=mn.querySelector('.tabs'),ton=mn.querySelector('.tabs button.on');if(tel&&ton){try{tel.scrollLeft=Math.max(0,ton.offsetLeft-(tel.clientWidth-ton.clientWidth)/2)}catch(e){}}}
  catTimers.forEach(clearInterval);catTimers=[];
  const curPage=(mn.querySelectorAll('.track .page')[1]||mn);curPage.querySelectorAll('.cat-spr').forEach((im,k)=>{const pose=im.dataset.pose,fr=+im.dataset.frames||4;let f=0,dir=1;
   /* MINDFUL: frame kucing di peta maju-mundur perlahan (bukan melompat balik ke frame 0 tiap ~0,2 dtk);
@@ -425,6 +438,15 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
  if(pn)pn.onclick=()=>{if(pg<pages-1){pg++;ACT.play('tap');menu()}};
  if(sw&&track){let dx0=null,swiped=0,scale=1;
   const setX=v=>{track.style.transform=`translateX(${v}px)`};
+  if(innerHeight>innerWidth){ /* PORTRAIT: geser = kamera peta (pan), bukan ganti halaman.
+       Halaman diganti tombol ‹ › yang selalu terlihat (di luar stage). */
+   let px0=null,panStart=0,panMoved=false;
+   sw.addEventListener('pointerdown',e=>{px0=e.clientX;panStart=camPan;panMoved=false});
+   sw.addEventListener('pointermove',e=>{if(px0===null)return;const dx=e.clientX-px0;if(Math.abs(dx)>8)panMoved=true;if(!panMoved)return;const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(SW*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,panStart+dx));document.documentElement.style.setProperty('--panX',camPan+'px')});
+   const panEnd=()=>{if(px0===null)return;px0=null;if(panMoved)swiped=Date.now();panMoved=false};
+   sw.addEventListener('pointerup',panEnd);sw.addEventListener('pointercancel',panEnd);
+   mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);
+  }else{
   sw.addEventListener('pointerdown',e=>{dx0=e.clientX;track.style.transition='none';scale=stageEl.getBoundingClientRect().width/SW||1});
   sw.addEventListener('pointermove',e=>{if(dx0===null)return;let dx=(e.clientX-dx0)/scale;if((pg==0&&dx>0)||(pg==pages-1&&dx<0))dx*=.35;setX(-SW+dx)});
   const swEnd=e=>{if(dx0===null)return;const dx=(e.clientX-dx0)/scale;dx0=null;track.style.transition='transform .28s ease';
@@ -432,7 +454,7 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
    if(toNext||toPrev){swiped=Date.now();setX(toNext?-2*SW:0);ACT.play('tap');setTimeout(()=>{pg+=toNext?1:-1;menu()},150)}
    else setX(-SW)};
   sw.addEventListener('pointerup',swEnd);sw.addEventListener('pointercancel',()=>{if(dx0===null)return;dx0=null;track.style.transition='transform .25s ease';setX(-SW)});
-  mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}
+  mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}}
 function start(i){window.__cwDemoWon=0;window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
   if(lockedGi(i)){ACT.play('creak');const p=document.getElementById('catInfoPop');if(p){p.innerHTML=`<div class="wood"><img class="dlg-img" src="assets/dialog_kucing/dialog_kucing_${String(1+(Math.random()*10|0)).padStart(2,'0')}.png" alt=""><div class="dlg-txt"><div class="n">Terkunci</div><h3>Selesaikan Eksperimen ${i} dulu!</h3><p style="font-size:12px;opacity:.8;margin-top:4px">(Eksperimen sebelumnya harus selesai dulu)</p></div><div class="dlg-btns"><button type="button" class="glossy-btn" data-theme="blue"><span>Mengerti</span></button></div></div>`;p.hidden=false;p.querySelector('.glossy-btn').onclick=()=>{p.hidden=true}}mn.style.display='flex';home.style.display='none';return}
  item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]));if(window.CWGameReveal)window.CWGameReveal()}
