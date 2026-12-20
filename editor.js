@@ -24,8 +24,10 @@ Katak:'assets/sp_katak.png',Burung:'assets/sp_burung.png',Ikan:'assets/sp_ikan.p
 const tree=(x,y)=>`<image href="assets/tree_${x<200?'bulat':'apel'}.png" x="${x-36}" y="${y-42}" width="72" height="72"/>`; /* pohon PNG assets/tree_*.png (make_trees.py) */
 const scene=(a,b,x='')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path fill="${a}" d="M0 0h400v300H0z"/><path fill="${b}" d="M0 210q100-45 200-10t200-15v115H0z"/>${x}</svg>`;
 const BG=[scene('#bfe3ef','#8fbf78',tree(50,170)+tree(350,160)),scene('#27305c','#6a6f86','<g fill="#fff6b0"><circle cx="330" cy="55" r="22"/><circle cx="70" cy="40" r="3"/><circle cx="160" cy="90" r="3"/></g>'),scene('#8fd0e8','#2f86b5','<circle cx="60" cy="55" r="26" fill="#ffc933"/>'),scene('#f6dfae','#c98f55','<path d="M250 200l55-110 55 110z" fill="#a9704a"/>'),scene('#fff','#fff'),'<img src="assets/peta_landscape_preview.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'];
-const mkc=(k,x=10,y=9)=>({k,x,y,hx:x,hy:y,s:[]}),mkp=()=>({bg:5,text:'',c:[mkc('Kucing')]}); /* default: bg peta landscape seperti menu */
+const mkc=(k,x=10,y=9)=>({k,x,y,hx:x,hy:y,s:[]}),mkp=()=>({bg:0,text:'',c:[mkc('Kucing')]}); /* default: bg scene pertama (siang hari, bukan peta menu) */
 let P;try{P=JSON.parse(localStorage.cw)}catch(e){}P=P||[mkp()];
+/* Migrasi: bg:5 (peta menu) tidak valid untuk scene editor — reset ke bg:0 */
+try{P.forEach(p=>{if(p.bg===5)p.bg=0})}catch(e){}
 /* 100 level coding siap main (UI sama): sequence, repeat/loop, variabel, campuran.
    Selesai = kucing sampai di target (+ syarat variabel bila ada). */
 function genLevelsgoal(){
