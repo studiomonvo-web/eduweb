@@ -249,14 +249,11 @@ function updateInstruction(){
 function guideDone(){if(demoOn||window.__cwDemoWon)return; /* selama demo (dan sesudah demo menang) tidak ada tombol Lanjut */ if(!s||s.p!='done')return;const a=Math.min(1,(s.t-.12)/.35);if(a<=0)return;
  const cw2=Math.min(300,W*.72),ch2=56,cx=W/2,cy=Math.min(H-38,G+72),pu=1+Math.sin(T*6)*.045;
  X.save();X.translate(cx,cy);X.globalAlpha=a;X.scale(pu,pu);
- const grd=X.createLinearGradient(0,-ch2/2,0,ch2/2);grd.addColorStop(0,'#8fc9ff');grd.addColorStop(1,'#4aa8ff');
-X.fillStyle=grd;X.strokeStyle='#2b6cb0';X.lineWidth=4;X.beginPath();X.roundRect(-cw2/2,-ch2/2,cw2,ch2,28);X.fill();X.stroke();
+ const grd=X.createLinearGradient(0,-ch2/2,0,ch2/2);grd.addColorStop(0,'#bfe9ff');grd.addColorStop(.45,'#5cb8ff');grd.addColorStop(1,'#2f8fe8');
+X.fillStyle=grd;X.strokeStyle='#17568f';X.lineWidth=4;X.beginPath();X.roundRect(-cw2/2,-ch2/2,cw2,ch2,28);X.fill();X.stroke();
 const gl=X.createLinearGradient(0,-ch2/2,0,ch2*.1);gl.addColorStop(0,'rgba(255,255,255,.75)');gl.addColorStop(1,'rgba(255,255,255,.12)');
 X.fillStyle=gl;X.beginPath();X.roundRect(-cw2/2+10,-ch2/2+6,cw2-20,ch2*.4,20);X.fill();
- X.textAlign='center';X.textBaseline='middle';X.font='600 25px Fredoka,"Baloo 2",system-ui';X.fillStyle='rgba(20,60,110,.45)';X.fillText(CWT('Lanjut ▶'),7,4);X.fillStyle='#fff';X.fillText(CWT('Lanjut ▶'),6,2);X.restore();
- X.save();X.globalAlpha=a;X.translate(cx+cw2/2+30+Math.sin(T*6)*7,cy);X.beginPath();X.moveTo(0,-15);X.lineTo(20,0);X.lineTo(0,15);X.closePath();
- const ag=X.createLinearGradient(0,-15,0,15);ag.addColorStop(0,'#8fc9ff');ag.addColorStop(1,'#4aa8ff');
-X.fillStyle=ag;X.fill();X.strokeStyle='#2b6cb0';X.lineWidth=3;X.stroke();X.restore()}
+ X.textAlign='center';X.textBaseline='middle';X.font='800 26px Fredoka,"Baloo 2",system-ui';const tg=X.createLinearGradient(0,-14,0,14);tg.addColorStop(0,'#ffffff');tg.addColorStop(1,'#dff4ff');X.fillStyle='rgba(23,86,143,.55)';X.fillText(CWT('Lanjut'),0,4);X.lineWidth=5;X.strokeStyle='rgba(23,86,143,.35)';X.strokeText(CWT('Lanjut'),0,2);X.fillStyle=tg;X.fillText(CWT('Lanjut'),0,2);X.restore()}
 
 /* ---------- 1. ubi panas: gigit → kepanasan → tiup → makan ---------- */
 const UBI={help:{ready:'Tap untuk GIGIT ubinya!',hot:'Aduh, masih panas! Tunggu sebentar…',cool:'Tap berkali-kali: TIUP!',eat:'Tap untuk makan pelan-pelan'},
@@ -436,7 +433,7 @@ const BAL={help:{blow:'TAHAN untuk tiup — lepas di zona hijau! 3 ronde',pop:'B
      const fw=balSt8=='kecil'?.238:balSt8=='sedang'?.375:.547,dW=2*R/fw;
      X.drawImage(bim,bx+w-dW/2,my-dW*.526,dW,dW);
    }else{el(bx+w,my,R,R*1.08,grad(bx,my,R,'#ffc1d0','#d9345c'),INK,3);el(bx-R*.4,my-R*.45,R*.14,R*.24,'#fffa',null,0,.6)}
-	   const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87],zw=Math.min(180,W*.34),zx=x+16,zy=Math.max(46,G-238);
+	   const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87],zw=Math.min(210,W*.38),zx=x+16,zy=Math.max(40,my-R-54);
 	   ruler(zx+zw/2,zy,zw,s.v,'#ef476f',z[0],z[1]);
 	   txt('Ronde '+(s.round+1)+'/3 — lepas di hijau!',x+60,zy-22,18);s.at=[bx+w,my,R*1.7,s.p=='blow'&&s.held?'TIUP…':''];
    }}};
@@ -939,7 +936,7 @@ function step(dt){clock+=dt;
  const asp=cw/ch||1.6;W=asp>1.2?500*asp:560;H=W/asp;G=H*(asp>1.2?.77:.7);
  if(!paused&&!s.fresh){if(s.beku>0){s.beku-=dt;dt=0}T+=dt;s.t+=dt;s.wt-=dt;s.shake*=Math.pow(.02,dt);s.m.up(dt);for(const f of s.fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.k=='s'?620:f.k=='u'?-40:f.k=='d'?500:0)*dt;if(f.k=='s'){f.vx*=1-dt*1.2;f.rot+=f.vr*dt;if(f.y>G-4&&f.vy>0){f.y=G-4;f.vy*=-.42;f.vx*=.72;f.vr*=.6}}}s.fx=s.fx.filter(f=>f.t>0)}
  X.setTransform(cw/W,0,0,cw/W,0,0);X.clearRect(0,0,W,H);X.fillStyle=(S[cur].bg||'#bfe8ff');X.fillRect(0,0,W,H);X.save();kamera();X.translate(Math.sin(T*70)*s.shake,Math.cos(T*55)*s.shake*.6);try{s.m.draw();if(s.m!=DEMO)ambient()}catch(e){X.fillStyle=(S[cur].bg||'#bfe8ff');X.fillRect(0,0,W,H)}
- if(s.focus&&T-(s.focusFailT||-9)<.5){const fq=(T-s.focusFailT)/.5;X.beginPath();X.arc(s.focus[0],s.focus[1],s.focus[2]*(0.75+fq*.25),0,7);X.strokeStyle=`rgba(239,71,111,${Math.max(0,1-fq)})`;X.lineWidth=4;X.stroke()}
+ /* ring fokus merah dihapus: salah sentuh kini dibalas partikel (lihat press) */
  s.fx.forEach(drawfx);X.restore();
  if(document.getElementById('sheet')?.style.display!='grid'){const a=s.at;if(a&&s.wt>0)aksi(s.word,a[0],a[1],a[2]);else if(a&&a[3])aksi(a[3],a[0],a[1],a[2]);else if(s.wt>0)aksi(s.word,W/2,G-110,190)}s.at=null;juice();if(0)wave(s.word,W/2,H*.32,Math.min(48,W/(s.word.length*.62+2))*(1+Math.max(0,s.wt-1)*1.6),'#e5484d',6);
  const csz=Math.max(16,Math.min(26,Math.round(17*W/Math.max(1,r.width))));
@@ -958,7 +955,7 @@ const clamp01=v=>Math.max(0,Math.min(1,v));
 function press(x,y){if(!ac)try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ac&&ac.resume&&ac.resume();if(!s||paused)return;down=true;sy0=y*H;t0p=clock;
  s.px=x*W;s.tp=[x*W,y*H,T];if(s.fresh){s.fresh=false;s.t=0} /* 1x tap: mulai SEKALIGUS aksi pertama (tidak hangus jadi tap kosong) */
 if(s.p=='done'){down=false;const sh=document.getElementById('sheet');if(sh&&sh.style.display=='grid')return;let opened=false;if(window.CWShowLesson){try{opened=CWShowLesson()}catch(e){}}if(!opened)show(cur+1);return} /* 1x tap saat done selalu lanjut: kartu pelajaran bila ada, selain itu adegan berikut */
- if(s.focus&&!(y==0&&(x==.9||x==.1))){const dx=x*W-s.focus[0],dy=y*H-s.focus[1],R=s.focus[2]*1.25+16;if(dx*dx+dy*dy>R*R){s.focusFailT=T;play('creak');say('Sentuh bendanya dulu!',3);return}}
+ if(s.focus&&!(y==0&&(x==.9||x==.1))){const dx=x*W-s.focus[0],dy=y*H-s.focus[1],R=s.focus[2]*1.25+16;if(dx*dx+dy*dy>R*R){burst(s.focus[0],s.focus[1],18,['#ffd23f','#ff8fa8','#ffffff','#4dd0e1'],190);play('creak');say('Sentuh bendanya dulu!',3);return}}
  try{s.m.press&&s.m.press();s.m.tap&&s.m.tap(x,x<.5?0:1,y)}catch(e){}}
 function release(src){if(!down)return;if(src&&activeSrc&&src!==activeSrc)return;down=false;activeSrc=null;const pid=activePid;activePid=null;
  if(pid!=null&&C.hasPointerCapture&&C.hasPointerCapture(pid)){try{C.releasePointerCapture(pid)}catch(e){}}

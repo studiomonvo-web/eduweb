@@ -765,12 +765,13 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
   border:3px solid #6e4520!important;
   border-radius:999px!important;
   box-shadow:0 4px 0 #6e4520,inset 0 2px 0 rgba(255,255,255,.9)!important;
+  position:relative!important;overflow:hidden!important;
   text-shadow:none!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
 }
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::after{display:none!important}
-html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::before{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::before{content:""!important;display:block!important;position:absolute!important;top:5%!important;left:9%!important;right:9%!important;height:42%!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.12))!important;opacity:.55!important;pointer-events:none!important}html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button>*{position:relative!important;z-index:1!important}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
   flex:1 1 132px!important;
   font-size:17px!important;

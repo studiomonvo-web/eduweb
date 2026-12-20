@@ -514,10 +514,10 @@ function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[
  sheet.innerHTML=`<div class="card"><div class="ehasil st${n}" data-badge="${n}/3 ★"><button class="t x" aria-label="Ke peta"></button>
  <div class="bintang">${[0,1,2].map(k=>`<i class="${k<n?'isi':''}" style="--d:${.25+k*.22}s"></i>`).join('')}</div>
  <p class="nilai">${guess?'Jawaban yang benar':'Kamu benar'}: ${d[4][0]}</p><div class="isiteks">${isi(d)}<p class="lagi" hidden>${ARTI[d[2]]?d[6]+' ':''}<span class="rumus">${d[5]}</span><br>Contoh: ${d[7]} ${d[8]}</p></div>
- <div class="aksi"><button class="t biru">Ulang</button><button class="t merah">Lanjut!</button><button class="tanya">Contoh</button><button class="tanya share-challenge">${(window.CWT||((x)=>x))('Tantang teman')}</button></div></div></div>`;
+ <div class="aksi"><button class="t biru"><span>Ulang</span></button><button class="t merah"><span>Lanjut!</span></button><button class="tanya"><span>Contoh</span></button><button class="tanya share-challenge"><span>${(window.CWT||((x)=>x))('Tantang teman')}</span></button></div></div></div>`;
  sheet.style.display='grid';paused=true;
  for(let k=0;k<n;k++)setTimeout(()=>ACT.play(k==2?'bell':'boing'),250+k*220);
- sheet.querySelector('.tanya').onclick=e=>{ACT.play('tap');sheet.querySelector('.lagi').hidden=false;e.target.style.visibility='hidden'};
+ sheet.querySelector('.tanya').onclick=e=>{ACT.play('tap');sheet.querySelector('.lagi').hidden=false;e.currentTarget.style.visibility='hidden'};
  sheet.querySelector('.share-challenge').onclick=e=>{ACT.play('tap');shareChallenge(d,i,e.currentTarget)};
  sheet.querySelectorAll('.t').forEach(el=>el.onclick=()=>{ACT.play('tap');if(el.classList.contains('x'))menu();else if(el.classList.contains('biru'))start(i);else if(el.classList.contains('merah'))start((i+1)%DB[tab].length); /* kelas, bukan teks: aman di EN/ID */else menu()})}
 function coding(n){const[name,a,goal,rocks,max,idea]=CODE[n];let prog=[],busy=false,x=a[0],y=a[1];
