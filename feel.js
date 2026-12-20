@@ -111,8 +111,8 @@ st.textContent=`
 @keyframes gfShadowIdle{0%,100%{transform:scale(1,.36);opacity:.2}50%{transform:scale(.86,.33);opacity:.14}}
 @keyframes gfShadowHop{0%,56%,100%{transform:scale(1,.36);opacity:.22}5%,35%{transform:scale(1.04,.35);opacity:.24}21%{transform:scale(.6,.3);opacity:.1}}
 html body #mn .cat-slot{isolation:isolate;transition:transform .3s cubic-bezier(.34,1.56,.64,1);will-change:transform}
-html body #mn .cat-slot:hover{transform:translateY(-3px) scale(1.075)}
-html body #mn .cat-slot:active{transform:translateY(2px) scale(.9);transition-duration:.07s}
+html body #mn .cat-slot:hover{transform:translateY(-3px) scale(1.04)}
+html body #mn .cat-slot:active{transform:translateY(2px) scale(.95);transition-duration:.12s}
 html body #mn .cat-slot.locked:hover,html body #mn .cat-slot.zoom-in,html body #mn .cat-slot.zoom-in:hover{transform:none}
 html body #mn .cat-slot .cat-spr{will-change:transform;transform-origin:50% 88%}
 html body #mn .cat-slot.anim-bob .cat-spr{animation:gfBob 2.3s var(--gf-d,0s) cubic-bezier(.45,0,.55,1) infinite!important}
@@ -134,7 +134,7 @@ html body #mn .mobile-num:active{transform:translateY(3px) scale(.94);transition
 html body #mn .mobile-num-spr{animation:gfFloat 3s var(--gf-d,0s) cubic-bezier(.45,0,.55,1) infinite}
 html body #mn .tabs button{transition:transform .24s cubic-bezier(.34,1.56,.64,1),filter .2s ease-out}
 html body #mn .tabs button:hover{transform:translateY(-2px) scale(1.06)}
-html body #mn .tabs button:active{transform:translateY(2px) scale(.9)!important;transition-duration:.07s}
+html body #mn .tabs button:active{transform:translateY(2px) scale(.95)!important;transition-duration:.12s}
 
 /* ===== Penonton adegan (SVG) ===== */
 @keyframes gfSceneIn{0%{opacity:.15;transform:scale(1.035)}60%{opacity:1;transform:scale(.997)}100%{opacity:1;transform:none}}
@@ -145,14 +145,14 @@ html body #stage .sc.on .pos:not(.petted):not(.petspin){animation:gfCatIn .62s c
 html body #stage .lp.on{animation:gfPanelIn .56s cubic-bezier(.3,1.45,.5,1) both}
 
 /* ===== Popup kayu & kartu hasil ===== */
-@keyframes gfWoodIn{0%{opacity:0;transform:scale(.6) translateY(16px) rotate(-3deg)}60%{opacity:1;transform:scale(1.06) translateY(-3px) rotate(1deg)}80%{transform:scale(.985)}100%{opacity:1;transform:none}}
-@keyframes gfBtnIn{0%{opacity:0;transform:scale(.5) translateY(10px)}60%{opacity:1;transform:scale(1.08) translateY(-2px)}100%{opacity:1;transform:none}}
-@keyframes gfEhasil{0%{opacity:0;transform:translateY(26px) scale(.55) rotate(-4deg)}55%{opacity:1;transform:translateY(-6px) scale(1.06) rotate(1.5deg)}78%{transform:translateY(2px) scale(.985) rotate(-.5deg)}100%{opacity:1;transform:none}}
-html body #catInfoPop .wood{animation:gfWoodIn .42s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes gfWoodIn{0%{opacity:0;transform:scale(.9) translateY(12px)}60%{opacity:1;transform:scale(1.02)}80%{transform:scale(.995)}100%{opacity:1;transform:none}}
+@keyframes gfBtnIn{0%{opacity:0;transform:scale(.85) translateY(8px)}60%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes gfEhasil{0%{opacity:0;transform:translateY(14px) scale(.92)}60%{opacity:1;transform:scale(1.02)}80%{transform:scale(.995)}100%{opacity:1;transform:none}}
+html body #catInfoPop .wood{animation:gfWoodIn .3s cubic-bezier(.22,1,.36,1) both}
 html body #catInfoPop .wood .glossy-btn{animation:gfBtnIn .4s .08s cubic-bezier(.34,1.6,.64,1) both}
 html body #catInfoPop .wood .glossy-btn:nth-child(2){animation-delay:.15s}
-html body #sheet#sheet#sheet .ehasil{animation:gfEhasil .58s cubic-bezier(.3,1.4,.5,1) both}
-html body #sheet#sheet#sheet .ehasil .aksi button{animation:gfBtnIn .42s cubic-bezier(.34,1.6,.64,1) both}
+html body #sheet#sheet#sheet .ehasil{animation:gfEhasil .34s cubic-bezier(.22,1,.36,1) both}
+html body #sheet#sheet#sheet .ehasil .aksi button{animation:gfBtnIn .28s cubic-bezier(.22,1,.36,1) both}
 html body #sheet#sheet#sheet .ehasil .aksi button:nth-child(1){animation-delay:.24s}
 html body #sheet#sheet#sheet .ehasil .aksi button:nth-child(2){animation-delay:.30s}
 html body #sheet#sheet#sheet .ehasil .aksi button:nth-child(3){animation-delay:.36s}
@@ -160,7 +160,7 @@ html body #sheet#sheet#sheet .ehasil .aksi button:nth-child(4){animation-delay:.
 
 /* ===== Mode main joystick ===== */
 @keyframes gfGameShake{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-5px,3px) rotate(-.6deg)}26%{transform:translate(5px,-3px) rotate(.6deg)}42%{transform:translate(-4px,-2px) rotate(-.4deg)}58%{transform:translate(4px,2px) rotate(.4deg)}74%{transform:translate(-2px,1px)}88%{transform:translate(1px,-1px)}}
-@keyframes gfMsgIn{0%{opacity:0;transform:translateY(30px) scale(.6) rotate(-3deg)}55%{opacity:1;transform:translateY(-6px) scale(1.05) rotate(1deg)}78%{transform:translateY(2px) scale(.985) rotate(-.4deg)}100%{opacity:1;transform:none}}
+@keyframes gfMsgIn{0%{opacity:0;transform:translateY(12px) scale(.9)}60%{opacity:1;transform:scale(1.02)}80%{transform:scale(.995)}100%{opacity:1;transform:none}}
 @keyframes gfFade{from{opacity:0}to{opacity:1}}
 @keyframes gfQuizIn{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.92)}to{opacity:1;transform:translateX(-50%)}}
 html body #knob{transition:transform .09s cubic-bezier(.2,.8,.3,1);will-change:transform}
@@ -169,19 +169,19 @@ html body #joy:active{transform:scale(.955)}
 html body #game.gf-shake{animation:gfGameShake .36s cubic-bezier(.36,.07,.19,.97) both}
 html body #game .gf-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:30;background:radial-gradient(ellipse at center,#e5484d00 35%,#e5484d99 100%)}
 html body #game #msg.on{animation:gfFade .22s ease-out both}
-html body #game #msg.on .card{animation:gfMsgIn .55s cubic-bezier(.3,1.4,.5,1) both}
+html body #game #msg.on .card{animation:gfMsgIn .32s cubic-bezier(.22,1,.36,1) both}
 html body #game #msg.on .card button{animation:gfBtnIn .4s .3s cubic-bezier(.34,1.6,.64,1) both}
 html body #quiz{animation:gfQuizIn .45s cubic-bezier(.3,1.4,.5,1) both}
 html body #quiz button,html body #msg button{transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out}
-html body #quiz button:active,html body #msg button:active{transform:translateY(2px) scale(.92)!important}
+html body #quiz button:active,html body #msg button:active{transform:translateY(2px) scale(.95)!important}
 html body nav button{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out,background .2s ease-out}
 html body nav button:hover{transform:translateY(-2px) scale(1.08)}
-html body nav button:active{transform:translateY(2px) scale(.86)!important;box-shadow:0 1px 0 rgba(0,0,0,.22)!important;transition-duration:.06s}
+html body nav button:active{transform:translateY(2px) scale(.94)!important;box-shadow:0 1px 0 rgba(0,0,0,.22)!important;transition-duration:.1s}
 html body #back{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out}
 html body #back:active{transform:translateY(3px) scale(.94)}
 html body .pgbtn{transition:transform .24s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out}
 html body .pgbtn:not(:disabled):hover{transform:scale(1.1)}
-html body .pgbtn:not(:disabled):active{transform:scale(.88)!important;box-shadow:0 2px 0 #4a3b36!important}
+html body .pgbtn:not(:disabled):active{transform:scale(.94)!important;box-shadow:0 2px 0 #4a3b36!important}
 
 /* ===== Reduced motion: matikan semua ===== */
 @media (prefers-reduced-motion:reduce){
