@@ -1,7 +1,8 @@
-/* Donasi di DALAM web: tombol "Donasi" di kiri menu membuka popup nominal
-   di dalam EduCatch; langkah bayar terakhir dibuka di tab baru menuju
-   Trakteer (halaman Trakteer melarang iframe dari situs lain:
-   CSP frame-ancestors 'self'), tab game tetap terbuka di belakangnya. */
+/* Donasi di DALAM web: tombol "trakteer" (glossy merah, kiri menu) membuka
+   popup ala Coin Shop di dalam EduCatch — baris nominal pil krem dengan
+   tombol hijau; langkah bayar terakhir dibuka di tab baru menuju Trakteer
+   (halaman Trakteer melarang iframe dari situs lain: CSP frame-ancestors
+   'self'), tab game tetap terbuka di belakangnya. */
 (function () {
   var LINK = 'https://trakteer.id/vynaworks';
   if (document.getElementById('donateBtn')) return;
@@ -11,30 +12,28 @@
     '#donateBtn{position:fixed;left:10px;top:calc(104px + env(safe-area-inset-top,0px));z-index:9994;display:none;min-height:44px;padding:.45em 1.15em!important;border-radius:999px!important;font-size:16px!important;touch-action:manipulation;cursor:pointer}' +
     '#donateBtn:active{transform:translateY(2px)}' +
     'body:has(#mn[style*="flex"]) #donateBtn{display:inline-flex}' +
-    '@media (orientation:landscape){#donateBtn{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:none}}' + /* kiri bawah: tidak nabrak pager tengah maupun tab bawah */
-    '#donateWrap{position:fixed;inset:0;z-index:9997;display:none;place-items:center;background:rgba(10,10,16,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));box-sizing:border-box}' +
+    '@media (orientation:landscape){#donateBtn{top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:none}}' +
+    '#donateWrap{position:fixed;inset:0;z-index:9997;display:none;place-items:center;background:rgba(10,10,16,.55);padding:calc(24px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));box-sizing:border-box}' +
     '#donateWrap.on{display:grid}' +
-    '#donateCard{position:relative;width:min(430px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;padding:22px 20px 16px;border-radius:32px;background:linear-gradient(180deg,#8fd4ff,#54b2ff 45%,#3393ef);border:4px solid #17568f;box-shadow:0 10px 0 rgba(23,86,143,.45),0 22px 40px rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.55);color:#173d5e;font-family:"Nunito",system-ui,sans-serif;text-align:center;animation:donatePop .28s cubic-bezier(.2,.9,.3,1.15) both}' +
-    '@keyframes donatePop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}' +
-    '#donateCard .cat{font-size:34px;line-height:1;display:block;margin-bottom:2px}' +
-    '#donateCard h2{margin:2px 0 4px;font-size:20px;font-weight:900;color:#fff}' +
-    '#donateCard .sub{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#eaf6ff;font-weight:600}' +
-    '#donateCard .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}' +
-    '#donateCard .chip{position:relative;min-height:44px;padding:9px 14px;border-radius:999px;border:3px solid #17568f;background:linear-gradient(180deg,#d6efff,#7cc2ff);box-shadow:0 4px 0 #17568f,inset 0 2px 0 rgba(255,255,255,.8);color:#0d3d68;font:900 15px/1.15 "Nunito",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
-    '#donateCard .chip small{display:block;font-size:10px;font-weight:800;color:#ffd84d;letter-spacing:.3px}' +
-    '#donateCard .chip.sel{background:linear-gradient(180deg,#ffc46b,#ff8a3d);border-color:#b35c14;box-shadow:0 4px 0 #b35c14,inset 0 2px 0 rgba(255,255,255,.8);color:#fff;text-shadow:0 2px 0 rgba(146,64,8,.45)}' +
-    '#donateCard .chip.sel small{color:#fff}' +
-    '#donateCard .free{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;color:#eaf6ff;font-weight:800;font-size:14px}' +
-    '#donateCard .free input{width:150px;min-height:44px;padding:9px 12px;border-radius:999px;border:3px solid #17568f;background:#fff;color:#17568f;font:800 16px "Nunito",system-ui,sans-serif;text-align:center;box-sizing:border-box}' +
-    '#donateCard .free input::placeholder{color:#9a9aa8;font-weight:600}' +
-    '#donateCard .hint{min-height:16px;margin:-6px 0 8px;font-size:12px;font-weight:700;color:#ffb3b3}' +
-    '#donateCard .go{display:inline-block;width:100%;box-sizing:border-box;padding:13px 18px;border-radius:999px;border:3px solid #b35c14;background:linear-gradient(180deg,#ffc46b,#ff8a3d);box-shadow:0 5px 0 #b35c14,inset 0 2px 0 rgba(255,255,255,.8);color:#fff;text-shadow:0 2px 0 rgba(146,64,8,.45);font:900 17px/1.2 "Nunito",system-ui,sans-serif;text-decoration:none;touch-action:manipulation}' +
-    '#donateCard .go:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #17171d}' +
-    '#donateCard .note{margin:10px 0 0;font-size:12px;line-height:1.4;color:#d9efff;font-weight:600}' +
-    '#donateCard .x{position:absolute;right:10px;top:10px;width:36px;height:36px;min-width:0!important;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:50%;border:3px solid #17568f;background:#fff;box-shadow:0 3px 0 #17568f!important;color:#17568f;font:900 19px/1 system-ui;cursor:pointer;touch-action:manipulation}' +
-    '#donateCard .x:hover{background:linear-gradient(180deg,#e04848,#b32727)}' +
-    '@media (orientation:landscape){#donateCard{width:min(540px,100%)}}' +
-    '@media (max-height:500px){#donateCard{padding:14px 16px 12px}#donateCard .cat{font-size:24px}#donateCard h2{font-size:17px;margin:0 0 2px}#donateCard .sub{font-size:12.5px;margin:0 0 8px}#donateCard .chips{gap:6px;margin-bottom:8px}#donateCard .chip{min-height:38px;padding:7px 12px;font-size:14px}#donateCard .free{margin-bottom:8px}#donateCard .free input{min-height:38px;padding:7px 10px}}' +
+    '#donateCard{position:relative;width:min(430px,100%);box-sizing:border-box;padding:40px 18px 16px;border-radius:24px;background:linear-gradient(180deg,#ffeec2,#ffd98a);border:5px solid #2b6cb0;box-shadow:0 8px 0 rgba(27,80,140,.35),0 18px 36px rgba(0,0,0,.3);color:#4a3b36;font-family:"Baloo 2",system-ui,sans-serif;text-align:center;animation:donatePop .32s cubic-bezier(.34,1.56,.64,1) both}' +
+    '@keyframes donatePop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}' +
+    '#donateCard .ribbon{position:absolute;top:-20px;left:50%;transform:translateX(-50%);margin:0;background:linear-gradient(180deg,#ff7ad9,#ec3fae);color:#fff;font:900 20px/1 "Baloo 2",system-ui,sans-serif;padding:9px 46px 11px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);text-shadow:0 2px 0 rgba(146,64,124,.55);filter:drop-shadow(0 3px 0 rgba(27,80,140,.35));white-space:nowrap;z-index:6}' +
+    '#donateCard .sub{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#7a5a2e;font-weight:700}' +
+    '#donateCard .sub b{color:#c25e00}' +
+    '#donateCard .rowitem{display:flex;align-items:center;gap:10px;background:#fff8e6;border:3px dashed #d9a441;border-radius:18px;padding:8px 10px;margin:8px 0;text-align:left}' +
+    '#donateCard .ic{font-size:30px;line-height:1;flex:none}' +
+    '#donateCard .amt{font:900 18px/1.1 "Baloo 2",system-ui,sans-serif;color:#6b4a00}' +
+    '#donateCard .tag{display:inline-block;background:#ec3fae;color:#fff;font:900 9px/1 "Baloo 2",system-ui,sans-serif;padding:4px 8px;border-radius:999px;letter-spacing:.4px;vertical-align:middle;margin-left:2px}' +
+    '#donateCard .buy{margin-left:auto;flex:none;background:linear-gradient(180deg,#8be26b,#52b52e);border:3px solid #2e7d18;border-radius:999px;box-shadow:0 4px 0 #2e7d18,inset 0 2px 0 rgba(255,255,255,.8);color:#fff;font:900 15px/1 "Baloo 2",system-ui,sans-serif;text-shadow:0 2px 0 rgba(32,94,14,.5);padding:10px 22px;text-decoration:none;touch-action:manipulation}' +
+    '#donateCard .buy:active{transform:translateY(2px);box-shadow:0 1px 0 #2e7d18}' +
+    '#donateCard .freein{flex:1;min-width:0;min-height:44px;padding:9px 14px;border-radius:999px;border:3px dashed #d9a441;background:#fff;color:#6b4a00;font:800 16px "Nunito",system-ui,sans-serif;box-sizing:border-box}' +
+    '#donateCard .freein::placeholder{color:#b39b6d;font-weight:600}' +
+    '#donateCard .hint{min-height:16px;margin:2px 0 0;font-size:12px;font-weight:700;color:#c0392b}' +
+    '#donateCard .note{margin:10px 0 0;font-size:12px;line-height:1.4;color:#a07c3f;font-weight:600}' +
+    '#donateCard .x{position:absolute;right:-14px;top:-14px;width:42px;height:42px;min-width:0!important;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:50%;border:3px solid #b97e00;background:#ffd23f;box-shadow:0 3px 0 #b97e00!important;color:#7a5200;font:900 20px/1 system-ui;cursor:pointer;touch-action:manipulation;z-index:7}' +
+    '#donateCard .x:hover{background:#ff5d5d;color:#fff;border-color:#b32727;box-shadow:0 3px 0 #b32727!important}' +
+    '@media (orientation:landscape){#donateCard{width:min(460px,100%)}}' +
+    '@media (max-height:540px){#donateCard{padding:36px 14px 10px}#donateCard .ribbon{font-size:17px;padding:7px 36px 9px}#donateCard .sub{font-size:12.5px;margin-bottom:6px}#donateCard .rowitem{padding:5px 9px;margin:6px 0}#donateCard .ic{font-size:24px}#donateCard .amt{font-size:16px}#donateCard .buy{padding:8px 18px;font-size:14px}#donateCard .freein{min-height:38px;padding:7px 12px}}' +
     '@media (prefers-reduced-motion:reduce){#donateCard{animation:none}}';
   document.head.appendChild(st);
 
@@ -47,50 +46,34 @@
   btn.innerHTML = '<span class="in">♥ trakteer</span>';
   document.body.appendChild(btn);
 
+  function row(amt, tag) {
+    return '<div class="rowitem"><span class="ic" aria-hidden="true">🪙</span>' +
+      '<span class="amt">Rp' + amt.toLocaleString('id-ID') + (tag ? ' <span class="tag">' + tag + '</span>' : '') + '</span>' +
+      '<a class="buy" href="' + LINK + '?amount=' + amt + '" target="_blank" rel="noopener">Donasi</a></div>';
+  }
   var wrap = document.createElement('div');
   wrap.id = 'donateWrap';
   wrap.innerHTML =
     '<div id="donateCard" role="dialog" aria-modal="true" aria-label="Donasi EduCatch">' +
     '<button type="button" class="x" aria-label="Tutup">×</button>' +
-    '<span class="cat" aria-hidden="true">🐱</span>' +
-    '<h2>Traktir EduCatch</h2>' +
-    '<p class="sub">aku ex guru yang lagi cari pemasukan dari game edukasi ini.<br><b style="color:#ffd84d">5rb = unlock semua level</b> — atau seikhlasnya juga boleh banget.</p>' +
-    '<div class="chips">' +
-    '<button type="button" class="chip sel" data-amt="5000">Rp5.000<small>UNLOCK SEMUA</small></button>' +
-    '<button type="button" class="chip" data-amt="10000">Rp10.000</button>' +
-    '<button type="button" class="chip" data-amt="25000">Rp25.000</button>' +
-    '<button type="button" class="chip" data-amt="50000">Rp50.000</button>' +
-    '</div>' +
-    '<label class="free">atau nominal lain: <input id="donateFree" type="number" inputmode="numeric" min="1000" step="1000" placeholder="cth: 7000"></label>' +
+    '<h2 class="ribbon">Traktir EduCatch</h2>' +
+    '<p class="sub">aku ex guru yang lagi cari pemasukan dari game edukasi ini. <b>5rb = unlock semua level</b> — atau seikhlasnya juga boleh banget.</p>' +
+    row(5000, 'UNLOCK SEMUA') + row(10000, '') + row(25000, '') + row(50000, '') +
+    '<div class="rowitem"><span class="ic" aria-hidden="true">🪙</span>' +
+    '<input class="freein" id="donateFree" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Nominal lain…">' +
+    '<a class="buy" id="donateGoCustom" href="' + LINK + '?amount=1000" target="_blank" rel="noopener">Donasi</a></div>' +
     '<p class="hint" id="donateHint"></p>' +
-    '<a class="go" id="donateGo" href="' + LINK + '?amount=5000" target="_blank" rel="noopener">Lanjut Bayar di Trakteer →</a>' +
-    '<p class="note">Popup ini ada di dalam EduCatch — pembayaran diproses aman di Trakteer (QRIS / e-wallet / VA) di tab baru. Tab game kamu tetap terbuka.</p>' +
+    '<p class="note">Pembayaran diproses aman di Trakteer (QRIS / e-wallet / VA) di tab baru. Popup ini ada di dalam EduCatch, tab game kamu tetap terbuka.</p>' +
     '</div>';
   document.body.appendChild(wrap);
 
-  var go = wrap.querySelector('#donateGo');
   var free = wrap.querySelector('#donateFree');
+  var goCustom = wrap.querySelector('#donateGoCustom');
   var hint = wrap.querySelector('#donateHint');
-  var chips = Array.prototype.slice.call(wrap.querySelectorAll('.chip'));
-  var amount = 5000;
-
-  function setAmount(n) {
-    amount = n;
-    go.href = LINK + '?amount=' + n;
-    hint.textContent = (free.value && n < 1000) ? 'Minimal Rp1.000 ya — atau pilih nominal cepat di atas.' : '';
-  }
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      chips.forEach(function (x) { x.classList.remove('sel'); });
-      c.classList.add('sel');
-      free.value = '';
-      setAmount(parseInt(c.dataset.amt, 10) || 5000);
-    });
-  });
   free.addEventListener('input', function () {
     var n = parseInt(free.value, 10);
-    if (free.value && !isNaN(n)) { chips.forEach(function (x) { x.classList.remove('sel'); }); setAmount(n); }
-    else if (!free.value) { setAmount(5000); }
+    if (free.value && !isNaN(n) && n < 1000) { hint.textContent = 'Minimal Rp1.000 ya.'; goCustom.href = LINK + '?amount=1000'; }
+    else { hint.textContent = ''; goCustom.href = LINK + '?amount=' + (isNaN(n) ? 1000 : n); }
   });
 
   function open() {
@@ -102,6 +85,6 @@
   btn.addEventListener('click', open);
   wrap.querySelector('.x').addEventListener('click', close);
   wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
-  go.addEventListener('click', function () { setTimeout(close, 300); });
+  wrap.querySelectorAll('.buy').forEach(function (a) { a.addEventListener('click', function () { setTimeout(close, 300); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('on')) close(); });
 })();
