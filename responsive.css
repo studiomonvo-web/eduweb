@@ -640,10 +640,10 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{
   align-items:stretch!important;
   gap:10px!important;
   overflow:visible!important;
-  background:linear-gradient(180deg,#ffeec2,#ffd98a)!important;
-  border:5px solid #2b6cb0!important;
-  border-radius:24px!important;
-  box-shadow:0 8px 0 rgba(27,80,140,.35),0 18px 36px rgba(0,0,0,.28)!important;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:5px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3)!important;
   color:#173d5e!important;
   text-align:center!important;
   animation:unityPop .38s cubic-bezier(.34,1.56,.64,1) both!important;
@@ -662,14 +662,14 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::before{
   position:absolute!important;
   left:50%!important;top:-20px!important;transform:translateX(-50%)!important;
   width:auto!important;height:auto!important;
-  background:linear-gradient(180deg,#ff7ad9,#ec3fae)!important;
-  color:#fff!important;
+  background:linear-gradient(180deg,#8a5a30,#6e4520)!important;
+  color:#ffe9c4!important;
   font:900 20px/1 "Baloo 2",system-ui,sans-serif!important;
   letter-spacing:.02em!important;
   padding:9px 46px 11px!important;
   clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)!important;
-  text-shadow:0 2px 0 rgba(146,64,124,.55)!important;
-  filter:drop-shadow(0 3px 0 rgba(27,80,140,.35))!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)!important;
+  filter:drop-shadow(0 3px 0 rgba(80,52,20,.5))!important;
   white-space:nowrap!important;
   z-index:6!important;
 }
@@ -702,12 +702,12 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{
   font-size:clamp(16px,4.5vw,21px)!important;
   line-height:1.25!important;
   font-weight:900!important;
-  color:#14619e!important;
-  text-shadow:none!important;
+  color:#ffe9c4!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.3)!important;
   text-align:center!important;
   overflow-wrap:anywhere!important;
 }
-html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3 .nilai{color:#b35c14!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3 .nilai{color:#ffd23f!important}
 html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
   flex:0 1 auto!important;
   min-height:0!important;
@@ -717,9 +717,9 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
   -webkit-overflow-scrolling:touch!important;
   overscroll-behavior:contain!important;
   scrollbar-width:thin!important;
-  scrollbar-color:#d9a441 #fff8e6!important;
-  background:#fff8e6!important;
-  border:3px dashed #d9a441!important;
+  scrollbar-color:#a97c46 #f7ead0!important;
+  background:#f7ead0!important;
+  border:3px dashed #a97c46!important;
   border-radius:18px!important;
   box-shadow:none!important;
   padding:12px 14px!important;
@@ -760,11 +760,11 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
   white-space:normal!important;
   text-align:center!important;
   overflow-wrap:anywhere!important;
-  color:#17568f!important;
-  background:#fff8e6!important;
-  border:3px solid #2b6cb0!important;
+  color:#6e4520!important;
+  background:#f7ead0!important;
+  border:3px solid #6e4520!important;
   border-radius:999px!important;
-  box-shadow:0 4px 0 #2b6cb0,inset 0 2px 0 rgba(255,255,255,.9)!important;
+  box-shadow:0 4px 0 #6e4520,inset 0 2px 0 rgba(255,255,255,.9)!important;
   text-shadow:none!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
@@ -796,11 +796,11 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
   place-items:center!important;
   transform:none!important;
   translate:none!important;
-  background:#ffd23f!important;
-  border:3px solid #b97e00!important;
+  background:#8a5a30!important;
+  border:3px solid #5d3a1a!important;
   border-radius:50%!important;
-  box-shadow:0 3px 0 #b97e00!important;
-  color:#7a5200!important;
+  box-shadow:0 3px 0 #5d3a1a!important;
+  color:#ffe9c4!important;
   font-size:20px!important;font-weight:900!important;line-height:1!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
@@ -838,7 +838,7 @@ html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x:hover{background
   html body #mn#mn .camwrap .pglabel{bottom:calc(88px + var(--safe-b,0px))!important;z-index:30!important}
   html body #mn#mn .camwrap .pglabel .in{font-size:15px!important;padding:6px 18px!important}
 }
-html body #mn#mn .tabs{max-width:100vw;overflow-x:auto;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #mn#mn .tabs{max-width:100vw;overflow-x:auto;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 12px 12px!important}
 html body #mn#mn .tabs::-webkit-scrollbar{display:none}
 html body #mn#mn .tabs button{flex:0 0 auto}
 
@@ -846,6 +846,20 @@ html body #mn#mn .tabs button{flex:0 0 auto}
    halaman aktif) dimatikan — track selalu 3 halaman di DOM. */
 html body #mn#mn .track .page:not(:nth-child(2)) .cat-spr,
 html body #mn#mn .track .page:not(:nth-child(2)) .cat-slot::after{animation:none!important}
+
+/* Tombol Hapus Cache (menu, kanan atas di bawah pemilih bahasa) + popup kayu */
+html body #resetBtn{position:fixed;top:calc(52px + var(--safe-t,0px));right:10px;z-index:9994;display:none;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff8e6;border:3px solid #6e4520;box-shadow:0 3px 0 #6e4520;color:#6e4520;font:900 13px "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+body:has(#mn[style*="flex"]) #resetBtn{display:block}
+#resetPop{position:fixed;inset:0;z-index:9998;display:none;place-items:center;background:rgba(20,12,4,.55);padding:16px}
+#resetPop.on{display:grid}
+#resetPop .reset-card{width:min(360px,92vw);background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f);border:5px solid #6e4520;border-radius:20px;box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3);padding:24px 22px 18px;text-align:center;color:#ffe9c4;font-family:"Baloo 2",system-ui,sans-serif}
+#resetPop h2{margin:0 0 8px;font-size:21px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+#resetPop p{font-weight:700;line-height:1.5;margin:0 0 16px}
+#resetPop .reset-btns{display:flex;gap:10px;justify-content:center}
+#resetPop .reset-btns button{min-height:46px;padding:10px 26px;border-radius:999px;font:900 15px "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#resetPop .rb-cancel{background:#f7ead0;border:3px solid #6e4520;color:#6e4520;box-shadow:0 4px 0 #6e4520}
+#resetPop .rb-ok{background:linear-gradient(180deg,#f43f52,#d81e36);border:3px solid #8f1020;color:#fff;box-shadow:0 4px 0 #8f1020;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#resetPop .reset-btns button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 
 /* ===== Editor Coding PORTRAIT: layout kolom (bar atas 2 baris utuh,
    strip karakter/halaman horizontal, stage selebar layar, palet &
@@ -870,10 +884,10 @@ html body #mn#mn .track .page:not(:nth-child(2)) .cat-slot::after{animation:none
 
 /* ===== Kartu game-over (#msg): gaya anak-anak juga — krem cerah, tombol pil glossy ===== */
 html body #msg#msg .card{
-  background:linear-gradient(180deg,#ffeec2,#ffd98a)!important;
-  border:5px solid #2b6cb0!important;
-  border-radius:24px!important;
-  box-shadow:0 8px 0 rgba(27,80,140,.35),0 18px 36px rgba(0,0,0,.3)!important;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:5px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3)!important;
   clip-path:none!important;
   position:relative!important;
   overflow:visible!important;
@@ -881,13 +895,13 @@ html body #msg#msg .card{
 html body #msg#msg .card .in{clip-path:none!important;background:transparent!important;padding-top:36px!important;overflow:visible!important}
 html body #msg#msg h2{
   position:absolute!important;top:-20px!important;left:50%!important;transform:translateX(-50%)!important;
-  background:linear-gradient(180deg,#ff7ad9,#ec3fae)!important;
-  color:#fff!important;
+  background:linear-gradient(180deg,#8a5a30,#6e4520)!important;
+  color:#ffe9c4!important;
   font-size:min(20px,5.2vw)!important;
   padding:9px clamp(22px,7vw,46px) 11px!important;margin:0!important;
   clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)!important;
-  text-shadow:0 2px 0 rgba(146,64,124,.55)!important;
-  filter:drop-shadow(0 3px 0 rgba(27,80,140,.35))!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)!important;
+  filter:drop-shadow(0 3px 0 rgba(80,52,20,.5))!important;
   white-space:nowrap!important;
 }
 html body #msg#msg button{
@@ -899,26 +913,29 @@ html body #msg#msg button{
   text-shadow:0 2px 0 rgba(32,94,14,.5)!important;
 }
 html body #msg#msg #watchBtn{
-  background:#fff8e6!important;
-  border:3px solid #2b6cb0!important;
-  color:#17568f!important;
-  box-shadow:0 4px 0 #2b6cb0!important;
+  background:#f7ead0!important;
+  border:3px solid #6e4520!important;
+  color:#6e4520!important;
+  box-shadow:0 4px 0 #6e4520!important;
   text-shadow:none!important;
 }
+html body #msg#msg p{color:#3d2c18!important}
 /* Panel kuis: kartu krem border biru, pilihan pil krem border putus-putus */
 html body #quiz#quiz{
-  background:linear-gradient(180deg,#ffeec2,#ffd98a)!important;
-  border:4px solid #2b6cb0!important;
-  border-radius:22px!important;
-  box-shadow:0 6px 0 rgba(27,80,140,.35)!important;
-  color:#4a3b36!important;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:4px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 6px 0 rgba(80,52,20,.45)!important;
+  color:#ffe9c4!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.3)!important;
 }
 html body #quiz#quiz button{
-  background:#fff8e6!important;
-  border:3px dashed #d9a441!important;
+  background:#f7ead0!important;
+  border:3px dashed #a97c46!important;
   border-radius:999px!important;
-  box-shadow:0 3px 0 #b98a14!important;
-  color:#6b4a00!important;
+  box-shadow:0 3px 0 #6e4520!important;
+  color:#6e4520!important;
+  text-shadow:none!important;
 }
 
 /* Tombol Trakteer lama (embed trbtn) sudah diganti popup donasi di dalam

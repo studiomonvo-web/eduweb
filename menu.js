@@ -172,6 +172,15 @@ const demoBtn=document.createElement('button');demoBtn.id='demoBtn';demoBtn.clas
 demoBtn.onclick=()=>{if(window.CWDemoToggle)window.CWDemoToggle(demoBtn)};
 const demoBack=document.createElement('button');demoBack.id='demoBack';demoBack.className='glossy-btn';demoBack.dataset.theme='pink';demoBack.title='Kembali dari demo';demoBack.innerHTML='<span>←</span>';document.body.appendChild(demoBack);
 demoBack.onclick=()=>{if(window.CWDemoToggle)window.CWDemoToggle(demoBtn)};
+/* Hapus Cache: reset total (progres level kembali 0 + cache dibersihkan). */
+const resetBtn=document.createElement('button');resetBtn.type='button';resetBtn.id='resetBtn';resetBtn.textContent='Hapus Cache';resetBtn.setAttribute('aria-label','Hapus cache dan reset progres');document.body.appendChild(resetBtn);
+const resetPop=document.createElement('div');resetPop.id='resetPop';resetPop.innerHTML='<div class="reset-card"><h2>Hapus Cache?</h2><p>Semua progres level akan kembali dari <b>0</b> dan cache dibersihkan.</p><div class="reset-btns"><button type="button" class="rb-cancel">Batal</button><button type="button" class="rb-ok">Hapus</button></div></div>';document.body.appendChild(resetPop);
+const closeReset=()=>resetPop.classList.remove('on');
+resetBtn.onclick=()=>resetPop.classList.add('on');
+resetPop.querySelector('.rb-cancel').onclick=closeReset;
+resetPop.addEventListener('click',e=>{if(e.target===resetPop)closeReset()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReset()});
+resetPop.querySelector('.rb-ok').onclick=async()=>{try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}if(window.caches){try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}}if(navigator.serviceWorker){try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister())}catch(e){}}location.reload()};
 document.querySelector('header').style.display='none';
 let tab='SD',item=null,seen=false,guess=0,done={};try{done=JSON.parse(localStorage.catDone||'{}')}catch(e){}
 const mark=k=>{done[k]=1;try{localStorage.catDone=JSON.stringify(done)}catch(e){}};
@@ -343,7 +352,7 @@ function scene(){
      tampilan kotak-kotak khusus mobile — fit() yang men-skala peta ini. */
   const cellsOf=p=>{const lay=layoutPage(p);return all.slice(p*16,p*16+16).map((d,j)=>catCard(d,p*16+j,j,lay[j])).join('')};
   const pageOf=(p,f)=>`<div class="page"><img class="bg${f?' flip':''}" src="${innerHeight>innerWidth?bgPortrait:bgLandscape}" alt=""><div class="cats">${cellsOf(p)}</div></div>`;
-  const pager=all.length>16?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
+  const pager=all.length>16?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button>`:'';
   const cam=innerHeight>innerWidth; /* portrait: pager di luar stage yang ter-pan, selalu terlihat */
   return `<div class="stagewrap${cam?' camwrap':''}"><div class="stage"><div class="track">${pageOf(Math.max(0,pg-1),1)}${pageOf(pg)}${pageOf(Math.min(pages-1,pg+1),1)}</div>${cam?'':pager}</div>${cam?pager:''}</div>`;
 }
@@ -355,8 +364,7 @@ function camCenter(){if(innerHeight<=innerWidth)return;const list0=DB[tab]||[];i
 function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style.display='flex';home.style.display='none';
  const tr=window.CWT||((x)=>x), labels={SD:'SD',SMP:'SMP',SMA:'High school',GEOMETRI:'Geometry',CODING:'Coding'};
  mn.innerHTML=`<h1 style="margin:0 0 4px;text-align:center;background:transparent!important;box-shadow:none!important;padding:0!important"><img src="assets/educatch-logo.png" alt="EduCatch" style="display:block;margin:0 auto;height:clamp(40px,9dvh,64px);width:auto;max-width:66vw;object-fit:contain"></h1>${scene()}<div class="tabs">${[['SD',LV[0]],['SMP',LV[1]],['SMA',LV[2]],['GEOMETRI',''],['CODING','']].map(([t,src])=>`<button class="${t==tab?'on':''}" data-tab="${t}">${src?`<img src="${src}" alt="" width="32" height="32">`:`<span style="display:block;width:24px;height:24px;margin:auto">${window.CWSPRITES?CWSPRITES.svg('segienam','#ffffff',false):''}</span>`}<br>${tr(labels[t])}</button>`).join('')}</div>`;
- const completed=DB[tab].filter(isDone).length;
- mn.querySelector('h1').insertAdjacentHTML('afterend',`<div class="exp-count" aria-label="${tr('Progres eksperimen')}">${completed} / ${DB[tab].length} ${tr('Selesai')} · ${tr('Pilih → Main → Belajar')}</div>`);
+ /* teks "x/y Selesai" sengaja dihapus dari menu (permintaan pemilik) */
  fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();camCenter();
  /* Tab aktif selalu terlihat walau bar jenjang harus digeser (layar sempit). */
  {const tel=mn.querySelector('.tabs'),ton=mn.querySelector('.tabs button.on');if(tel&&ton){try{tel.scrollLeft=Math.max(0,ton.offsetLeft-(tel.clientWidth-ton.clientWidth)/2)}catch(e){}}}
@@ -366,6 +374,8 @@ function menu(){close();ensureDB();window.CW500_ACTIVE=null;paused=true;mn.style
      pengguna reduced-motion mendapat frame diam. */
   if(fr<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   catTimers.push(setInterval(()=>{f+=dir;if(f>=fr-1){f=fr-1;dir=-1}else if(f<=0){f=0;dir=1}im.src=`assets/spr/${pose}/${f}.png`},460+(k%4)*110))});
+ /* Prefetch idle: frame animasi halaman aktif dimuat diam-diam agar tidak ada gambar telat/berkedip. */
+ if(window.requestIdleCallback){const pf=[],seenPf=new Set();const put=u=>{if(!seenPf.has(u)){seenPf.add(u);pf.push(u)}};DB[tab].forEach((d,gi)=>{const pose=CAT_POSES[(gi*29)%CAT_POSES.length];put(`assets/spr/${pose}/0.png`);if(gi>=pg*16&&gi<pg*16+16){const fr=framesOf(pose);for(let f=1;f<fr;f++)put(`assets/spr/${pose}/${f}.png`)}});let pi=0;const stepPf=()=>{const t0=performance.now();while(pi<pf.length&&performance.now()-t0<24){const im=new Image();im.decoding='async';im.src=pf[pi++]}if(pi<pf.length)requestIdleCallback(stepPf,{timeout:1200})};requestIdleCallback(stepPf,{timeout:1500})}
  /* Bar geser kucing (drag langsung di peta + Simpan, tanpa utak-atik code) */
  const bar=document.createElement('div');bar.id='catEditBar';
  bar.innerHTML=`<button type="button" class="glossy-btn gb-sm" data-theme="purple"><span>${editCats?'Selesai':'Geser'}</span></button><button type="button" class="glossy-btn gb-sm" data-theme="green"${editCats?'':' hidden'}><span>Simpan</span></button><button type="button" class="glossy-btn gb-sm" data-theme="red"${editCats?'':' hidden'}><span>Atur Ulang</span></button>`;
