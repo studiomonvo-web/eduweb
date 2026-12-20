@@ -596,7 +596,9 @@ html body #catInfoPop#catInfoPop .dlg-btns{gap:8px!important}
   html body #mn#mn .track .page{width:1080px!important;height:1920px!important}
   html body #mn#mn .cat-spr{width:140px!important;height:140px!important;clip-path:circle(43% at 50% 52%)!important}
   html body #mn#mn .cat-slot{margin-left:-24px!important;margin-top:-24px!important}
-  html body #mn#mn .cat-label{font-size:40px!important;padding:8px 20px!important;min-width:58px!important;border-width:3px!important}
+  html body #mn#mn .cat-label{font-size:34px!important;padding:0!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 rgba(27,80,140,.6),0 0 7px rgba(27,80,140,.35)!important}
+  html body #mn#mn .cat-label::before{display:none!important}
+  html body #mn#mn .cat-slot.locked .cat-label{background:none!important;border:0!important;box-shadow:none!important;color:#5f7285!important;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.65)!important}
   html body #mn#mn .pgbtn{width:168px!important;height:168px!important;font-size:96px!important;top:auto!important;bottom:16px!important}
   html body #mn#mn .pgprev{left:22px!important;right:auto!important}
   html body #mn#mn .pgnext{right:22px!important;left:auto!important}

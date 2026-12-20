@@ -4,7 +4,7 @@ const I={flag:'M6 21V4h12l-3 4 3 4H6',tap:'M9 11V5a2 2 0 014 0v6l5 2-2 8H10l-5-7
 right:'M4 12h15M13 5l7 7-7 7',left:'M20 12H5M11 5l-7 7 7 7',up:'M12 20V5M5 11l7-7 7 7',down:'M12 4v15M5 13l7 7 7-7',cw:'M20 12a8 8 0 11-3-6M17 2v5h-5',ccw:'M4 12a8 8 0 103-6M7 2v5h5',hop:'M3 19C6 2 18 2 21 19M16 16l5 3 2-6',home:'M3 11l9-8 9 8M6 10v10h12V10',
 say:'M4 4h16v12H11l-5 5v-5H4z',grow:'M12 5v14M5 12h14',shrink:'M5 12h14',size:'M5 5h14v14H5z',hide:'M3 3l18 18M4 12c4-7 12-7 16 0',show:'M2 12c5-9 15-9 20 0-5 9-15 9-20 0zM12 10v4',
 pop:'M4 9h4l6-5v16l-6-5H4zM18 9q3 3 0 6',rec:'M12 3v10M6 11q6 9 12 0M12 17v4',wait:'M12 7v6l4 2M12 3a9 9 0 100 18 9 9 0 000-18',stop:'M6 6h12v12H6z',speed:'M4 6l8 6-8 6zM13 6l8 6-8 6z',repeat:'M17 3l4 4-4 4M3 12V7h18M7 21l-4-4 4-4M21 12v5H3',
-end:'M7 4v16M17 4v16',forever:'M7 8c7 0 3 8 10 8s3-8 0-8-3 8-10 8-7-8 0-8',page:'M6 3h9l4 4v14H6zM9 13h7M13 10l3 3-3 3',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',grid:'M4 4h16v16H4zM4 12h16M12 4v16',text:'M5 6V4h14v2M12 4v16',reset:'M4 12a8 8 0 103-6M7 2v5h5'};
+end:'M7 4v16M17 4v16',forever:'M7 8c7 0 3 8 10 8s3-8 0-8-3 8-10 8-7-8 0-8',page:'M6 3h9l4 4v14H6zM9 13h7M13 10l3 3-3 3',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',grid:'M4 4h16v16H4zM4 12h16M12 4v16',text:'M5 6V4h14v2M12 4v16',reset:'M4 12a8 8 0 103-6M7 2v5h5',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'};
 const CAT=[['#e8b400',['flag:Mulai','tap:Disentuh','bump:Tabrak','get:Terima','send:Kirim']],['#3b8fe8',['right:Kanan','left:Kiri','up:Naik','down:Turun','cw:Putar','ccw:Balik','hop:Lompat','home:Pulang']],['#9b5fd0',['say:Ucap','grow:Besar','shrink:Kecil','size:Normal','hide:Sembunyi','show:Muncul']],['#45b36b',['pop:Pop','rec:Rekaman']],['#f7931e',['wait:Tunggu','stop:Stop','speed:Laju','repeat:Ulang']],['#e5484d',['end:Selesai','forever:Selamanya','page:Halaman']],['#d9531e',['setv:Atur','addv:Tambah','sayv:Sebut']],['#1f9e90',['if:Jika','until:Sampai','touch:Kena','ask:Tanya']]];
 CAT[0][1].push('key:Tombol');CAT[1][1].push('random:Acak');
 Object.assign(I,{key:'M3 7h18v10H3zM7 14h10',random:'M4 7h4l8 10h4M4 17h4l8-10h4',setv:'M5 9h14M5 15h14',addv:'M7 12h10M12 7v10',sayv:I.say,if:'M12 3l9 9-9 9-9-9z',until:I.repeat,touch:I.bump,ask:'M9 9q0-4 3-4t3 3q0 2-3 4v2M12 18v1'});
@@ -50,7 +50,7 @@ function genLevelsgoal(){
   return out;
 }
 const EXAMPLES=genLevelsgoal(); /* 100 contoh game coding — TIDAK dimasukkan ke scene user */
-try{if(localStorage.cwLv100!=='2'){P=P.filter(p=>!p.goal);if(!P.length)P=[mkp()];localStorage.cwLv100='2';store()}}catch(e){}
+try{P=P.filter(p=>!p.goal);if(!P.length)P=[mkp()];localStorage.cwLv100='2'}catch(e){} /* halaman contoh tidak pernah terbawa sebagai scene user */
 let exMode=null;
 function loadExample(i){
   if(!exMode)exMode={backup:P[pg],idx:i};else exMode.idx=i;
@@ -166,6 +166,7 @@ function code(){const C=$('#code');C.innerHTML='';cur().s.forEach(s=>{s.x=Math.m
 function btn(to,d,label,fn,col){const b=document.createElement('button');b.className='r';b.title=b.ariaLabel=label;b.innerHTML=ic(d);if(col)b.style.cssText=`background:${col};color:#fff`;b.onclick=fn;$(to).append(b);return b}
 function thumb(to,html,on,pick,del){const d=document.createElement('div');d.className='th'+(on?' on':'');d.innerHTML=html;d.onclick=pick;if(del){const x=document.createElement('span');x.className='x';x.textContent='×';x.onclick=e=>{e.stopPropagation();halt();del();store();ui()};d.append(x)}$(to).append(d)}
 function choose(items,done){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000a;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;padding:20px;z-index:8';items.forEach((h,i)=>{const b=document.createElement('button');b.style.cssText='width:100px;height:80px;border-radius:14px;background:#fff;overflow:hidden';b.innerHTML=h;b.onclick=()=>{done(i);o.remove();store();ui()};o.append(b)});o.onclick=e=>e.target==o&&o.remove();document.body.append(o)}
+function pal(){$('#pal').innerHTML='';CAT[cat][1].forEach(s=>{const d=block({t:s.split(':')[0]},1);d.onpointerdown=e=>drag(e,d);$('#pal').append(d)});if(cat==6){const f=document.createElement('input'),n=document.createElement('button');f.placeholder='nama variabel';f.className='new';n.textContent='Buat';n.className='new';n.onclick=()=>{const k=f.value.trim().replace(/[<>"&]/g,'');if(k&&!Object.hasOwn(V,k)){V[k]=0;keepV();ui()}};$('#pal').prepend(f,n)}} /* palet saja: ganti kategori tidak membangun ulang panggung/workspace */
 function ui(){['#top','#chars','#pages','#cats','#pal'].forEach(s=>$(s).innerHTML='');const p=page();
 btn('#top',I.home,'Peta',()=>{halt();$('#ed').style.display='none';$('#mn').style.display='flex'});
 const mid=document.createElement('div');mid.className='row hide';mid.id='tools';$('#top').append(mid);
@@ -175,15 +176,14 @@ btn('#tools',I.text,'Judul adegan',()=>{const f=document.createElement('input');
 const mic=btn('#tools',I.rec,'Rekam suara',async()=>{if(rec)return rec.stop();try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),c=cur(),d=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>d.push(e.data);rec.onstop=()=>{const f=new FileReader();f.onload=()=>{c.a=f.result;store()};f.readAsDataURL(new Blob(d,{type:rec.mimeType}));st.getTracks().forEach(t=>t.stop());rec=null;mic.style.background=''};rec.start();mic.style.background='#f04452'}catch(e){mic.title='Mikrofon tidak bisa dipakai';mic.style.opacity=.4}});
 const go=document.createElement('div');go.className='row';go.id='go';$('#top').append(go);
 btn('#go',I.full,'Layar penuh',()=>{$('#ed').firstElementChild.parentNode.classList.toggle('big');document.body.id=document.body.id?'':'full'});
-btn('#go',I.reset,'Ulang posisi',reset);btn('#go',I.stop,'Berhenti',halt,'#e5484d');btn('#go',I.flag,'Jalankan',()=>{halt();fire('flag')},'#2fa45a');
+btn('#go',I.reset,'Ulang posisi',reset);btn('#go',I.stop,'Berhenti',halt,'#e5484d');btn('#go',I.trash,'Bersihkan',()=>{cur().s=[];halt();code();store()},'#f7931e');btn('#go',I.flag,'Jalankan',()=>{halt();fire('flag')},'#2fa45a');
 const exBtn=btn('#go',I.page,'Example',openExamples,'#ff5d8f');exBtn.style.width='auto';exBtn.style.padding='0 14px';exBtn.style.borderRadius='999px';exBtn.innerHTML=ic(I.page)+'<span style="font-size:12px;font-weight:700">Example</span>';
-p.c.forEach((c,i)=>thumb('#chars',`<img src="${ART[c.k]}" alt="${c.k}">`,i==ci,()=>{ci=i;ui()},p.c.length>1&&i==ci&&(()=>{p.c.splice(i,1);ci=0})));
+p.c.forEach((c,i)=>thumb('#chars',`<img src="${ART[c.k]}" alt="${c.k}">`,i==ci,()=>{ci=i;document.querySelectorAll('#chars .th').forEach((t,j)=>t.classList.toggle('on',j==ci));code()},p.c.length>1&&i==ci&&(()=>{p.c.splice(i,1);ci=0})));
 thumb('#chars',ic(I.grow),0,()=>choose(Object.values(ART).map(a=>`<img src="${a}" style="width:80px;height:70px;object-fit:contain">`),i=>{p.c.push(mkc(Object.keys(ART)[i],4+p.c.length*3%14));ci=p.c.length-1}));
 P.forEach((q,i)=>thumb('#pages',`<b>${i+1}</b>`,i==pg,()=>{halt();pg=i;ci=0;ui()},P.length>1&&i==pg&&(()=>{P.splice(i,1);pg=0;ci=0})));
 if(P.length<4)thumb('#pages',ic(I.grow),0,()=>{halt();P.push(mkp());pg=P.length-1;ci=0;store();ui()});
-CAT.forEach(([col],i)=>{const b=document.createElement('button');b.style.setProperty('--c',col);b.className=i==cat?'on':'';b.textContent=['Pemicu','Gerak','Tampilan','Suara','Kendali','Akhir','Variabel','Logika'][i];b.onclick=()=>{cat=i;ui()};$('#cats').append(b)});
-CAT[cat][1].forEach(s=>{const d=block({t:s.split(':')[0]},1);d.onpointerdown=e=>drag(e,d);$('#pal').append(d)});
-if(cat==6){const f=document.createElement('input'),n=document.createElement('button');f.placeholder='nama variabel';f.className='new';n.textContent='Buat';n.className='new';n.onclick=()=>{const k=f.value.trim().replace(/[<>"&]/g,'');if(k&&!Object.hasOwn(V,k)){V[k]=0;keepV();ui()}};$('#pal').prepend(f,n)}
+CAT.forEach(([col],i)=>{const b=document.createElement('button');b.style.setProperty('--c',col);b.className=i==cat?'on':'';b.textContent=['Pemicu','Gerak','Tampilan','Suara','Kendali','Akhir','Variabel','Logika'][i];b.onclick=()=>{cat=i;document.querySelectorAll('#cats button').forEach((x,j)=>x.classList.toggle('on',j==i));pal()};$('#cats').append(b)});
+pal();
 stage();code()
 const S=$('#edStage'),m=document.createElement('pre');m.id='mon';S.append(m);mon();
 if(page().c.some(c=>c.s.some(s=>s.b[0]?.t=='key'))){const k=document.createElement('div');k.className='keys';Object.keys(DIR).forEach(d=>{const x=document.createElement('button');x.innerHTML=ic(I[d]);x.ariaLabel=DIR[d];x.onclick=()=>fire('key',null,d);k.append(x)});S.append(k)}}
