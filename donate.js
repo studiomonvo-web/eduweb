@@ -134,11 +134,9 @@
     sendBtn.disabled = true;
     status('Mengirim kode...');
     try {
-      var r = await fetch('/.netlify/functions/send-reveal', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email })
-      });
+      var payload = JSON.stringify({ email: email });
+      var r = await fetch('/send-reveal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
+      if (r.status === 404) r = await fetch('/.netlify/functions/send-reveal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
       var j = {};
       try { j = await r.json(); } catch (e) {}
       if (!r.ok || !j.ok) throw new Error(j.error || 'gagal');
