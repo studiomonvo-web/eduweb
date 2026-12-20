@@ -406,16 +406,17 @@ const THROW={help:{aim:'TAP untuk melempar — atau tahan, tarik ke KIRI untuk a
 
 /* ---------- #8 balon ditiup: 3 ronde tahan-lepas, overblow = balon baru (bukan kalah) ---------- */
 const BAL={help:{blow:'TAHAN untuk tiup — lepas di zona hijau! 3 ronde',pop:'Balon meledak! Tiup pelan-pelan lagi ya'},
- init(){Object.assign(s,{p:'blow',base:.16,v:.16,r:.16,held:false,round:0,puff:0,warn:0,warnT:0})},
- press(){if(s.p=='blow')s.held=true},
+ init(){Object.assign(s,{p:'blow',base:.16,v:.16,r:.16,held:false,heldT:0,round:0,puff:0,warn:0,warnT:0})},
+ press(){if(s.p=='blow'){s.held=true;s.heldT=0}},
  release(){if(s.p!='blow'||!s.held)return;s.held=false;const z=[[.52,.82],[.58,.85],[.64,.87]][s.round]||[.64,.87];
+  if(s.heldT<.35){s.v+=(z[1]-z[0])+.10;s.puff=.25;play('blow')} /* tap singkat = satu tiupan utuh (anak-anak mengetuk, bukan menahan) */
   if(s.v>=z[0]&&s.v<=z[1]){s.round++;s.base=Math.min(.72,s.base+.19);s.v=s.base;play('yay');if(s.round>=3){win('Balon pas besar, stop tiup!');return}say('Bagus! Ronde '+(s.round+1)+' dari 3 — tiup lebih besar',5)}
   else{const kurang=s.v<z[0];s.v=Math.max(s.base,s.v-.2);s.hurtT=.4;play('creak');say(kurang?'Kurang besar! Tiup lagi':'Kebesaran! Balon mengempis sedikit',6)}s.puff=.25},
  tap(){},
  up(dt){s.puff-=dt;s.hurtT=Math.max(0,(s.hurtT||0)-dt);
   if(s.p=='pop'){if(s.t>2.2){s.round=0;s.base=.16;s.v=.16;s.r=.16;s.warn=0;s.warnT=0;s.held=false;go('blow');play('meow');say('Balon baru! Tiup pelan-pelan ya',5)}return}
   if(s.p!='blow')return;
-  if(s.held){s.v+=dt*.32;s.puff=.18;
+  if(s.held){s.heldT+=dt;s.v+=dt*.32;s.puff=.18;
    if(s.v>.93){s.warnT+=dt;if(s.warnT>.3){go('pop');s.held=false;play('bonk');play('yow');say('DOR!!',18);shards(W/2+70,G-170,16,['#ef476f','#ff8fa8','#d9345c','#ffc1d0']);burst(W/2+70,G-170,10,['#fff','#ffd23f'],160);return}}
    else s.warnT=0}
   else s.v=Math.max(s.base,s.v-dt*.05);

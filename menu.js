@@ -509,7 +509,7 @@ function lesson(){const d=item;mark(tab+(d[9]?'g500-'+d[9].id:d[0]));const i=DB[
  for(let k=0;k<n;k++)setTimeout(()=>ACT.play(k==2?'bell':'boing'),250+k*220);
  sheet.querySelector('.tanya').onclick=e=>{ACT.play('tap');sheet.querySelector('.lagi').hidden=false;e.target.style.visibility='hidden'};
  sheet.querySelector('.share-challenge').onclick=e=>{ACT.play('tap');shareChallenge(d,i,e.currentTarget)};
- sheet.querySelectorAll('.t').forEach(el=>el.onclick=()=>{ACT.play('tap');if(el.classList.contains('x'))menu();else if(el.textContent.includes('Ulang'))start(i);else if(el.textContent.includes('Lanjut'))start((i+1)%DB[tab].length);else menu()})}
+ sheet.querySelectorAll('.t').forEach(el=>el.onclick=()=>{ACT.play('tap');if(el.classList.contains('x'))menu();else if(el.classList.contains('biru'))start(i);else if(el.classList.contains('merah'))start((i+1)%DB[tab].length); /* kelas, bukan teks: aman di EN/ID */else menu()})}
 function coding(n){const[name,a,goal,rocks,max,idea]=CODE[n];let prog=[],busy=false,x=a[0],y=a[1];
  const D={kanan:['',1,0],atas:['',0,-1],bawah:['',0,1],kiri:['',-1,0]};
  open(`<h2>${n+1}. ${name} <small>maks ${max} blok</small></h2><div class="grid">${Array.from({length:20},(_,i)=>{const c=i%5,r=i/5|0;return`<i>${c==goal[0]&&r==goal[1]?'':rocks.some(q=>q[0]==c&&q[1]==r)?'':''}</i>`}).join('')}<img src="assets/Cat_09_Walk.png"></div><pre></pre>
@@ -537,7 +537,7 @@ menu();
 const challenge=new URLSearchParams(location.search).get('challenge');
 if(challenge){const[level,rawIndex]=challenge.split(':'),idx=Number(rawIndex);if(DB[level]&&Number.isInteger(idx)&&idx>=0&&idx<DB[level].length){tab=level;pg=Math.floor(idx/menuPageSize());menu();start(idx)}}
 })();
-const h=window.TAB||location.hash.slice(1);if(h){const b=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.textContent.includes(h)&&x.click())};addEventListener('load',b)}
+const h=window.TAB||location.hash.slice(1);if(h){const b=()=>{document.querySelectorAll('.tabs button').forEach(x=>(((x.dataset.tab||'').toUpperCase()===String(h).toUpperCase())||x.textContent.includes(h))&&x.click())};addEventListener('load',b)}
 
 /* Gaya teks in-game: tanpa kotak, hanya huruf bergaris tepi krem (seperti persen di game). */
 {const st=document.createElement('style'),S='html body #sheet#sheet',M='html body #mn#mn';
