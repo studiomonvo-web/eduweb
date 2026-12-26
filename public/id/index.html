@@ -401,7 +401,7 @@ nav{background:transparent;border:0;box-shadow:none}
 #msg .card{border-radius:26px;border:4px solid #4a3b36;background:#fffdf4;box-shadow:0 8px 0 rgba(0,0,0,.16);clip-path:none}
 #msg button{border-radius:999px;border:3px solid #4a3b36;box-shadow:0 4px 0 #4a3b36;background:#ffd23f;color:#3a2b35;font-weight:900;cursor:pointer}
 #quiz{background:#fffdf4;border:4px solid #4a3b36;border-radius:24px;box-shadow:0 8px 0 rgba(0,0,0,.16);padding:14px}
-#quiz button{border-radius:999px;border:3px solid #4a3b36;box-shadow:0 4px 0 #4a3b36;background:#ffd23f;color:#3a2b35;font-weight:900;cursor:pointer;padding:8px 16px}</style></head>
+#quiz button{cursor:pointer;margin:4px}</style></head>
 <body>
 <script>setTimeout(function(){document.body.classList.add('siap')},2500)</script>
 <main>
@@ -946,7 +946,7 @@ document.getElementById('quizBtn').onclick=()=>{
   if(box.style.display=='none')return;
   document.getElementById('qT').textContent='KUIS: '+qz.q; qDone=false;
   document.getElementById('qMsg').textContent='';
-  document.getElementById('qOpts').innerHTML=qz.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');
+  document.getElementById('qOpts').innerHTML=qz.o.map((o,i)=>`<button class="glossy-btn" data-theme="pink" data-i="${i}"><span>${o}</span></button>`).join('');
   document.querySelectorAll('#qOpts button').forEach(b=>b.onclick=()=>{
     if(qDone)return; qDone=true; const i=+b.dataset.i;
     if(i==qz.a){qScore++;document.getElementById('qMsg').textContent='Betul! Kucing bangga padamu.';}
