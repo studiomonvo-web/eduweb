@@ -1,0 +1,1114 @@
+/* ==========================================================================
+   EduCatch — responsive production layer (loaded last)
+   High specificity so it wins the older inline !important rules.
+   ========================================================================== */
+
+:root{
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --popup-max-w:680px;
+}
+
+/* Portrait is supported: remove the rotation lock. */
+#rotLock{display:none!important}
+
+/* Sheet: full dynamic viewport, safe areas, no internal page scroll. */
+html body #sheet#sheet{
+  position:fixed!important;
+  inset:0!important;
+  display:none!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100svh!important;
+  height:100dvh!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l))!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  overscroll-behavior:contain!important;
+  z-index:9990!important;
+}
+html body #sheet#sheet[style*="display: grid"],
+html body #sheet#sheet.on,
+html body #sheet#sheet.show{
+  display:grid!important;
+  place-items:center!important;
+}
+
+/* Result card container: fills the sheet, no fixed inset from old CSS. */
+html body #sheet#sheet#sheet .card{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+
+/* The result popup itself. */
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  translate:none!important;
+  rotate:none!important;
+  width:min(560px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)),calc((100dvh - 16px - var(--safe-t) - var(--safe-b)) * 1.2308))!important;
+  max-width:none!important;
+  max-height:calc(100dvh - 24px - var(--safe-t) - var(--safe-b))!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:799/649!important;
+  margin:0!important;
+  --pw:520px;
+  padding:calc(var(--pw) * .14) calc(var(--pw) * .095) calc(var(--pw) * .08) calc(var(--pw) * .095)!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  overflow:hidden!important;
+  background:url(assets/popup_kucing.png) center/100% 100% no-repeat!important;
+  background-color:#fff6e9!important;
+  border:0!important;
+  border-radius:24px!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.35)!important;
+  pointer-events:auto!important;
+  zoom:1!important;
+  text-size-adjust:100%!important;
+  -webkit-text-size-adjust:100%!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil::before,
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil::after{display:none!important}
+
+/* Stars */
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang{
+  flex:0 0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(4px,calc(var(--pw) * .016),12px)!important;
+  margin:2px 0 0!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{
+  width:clamp(20px,calc(var(--pw) * .062),40px)!important;
+  height:clamp(20px,calc(var(--pw) * .062),40px)!important;
+  flex:none!important;
+  background-position:center!important;
+  background-size:contain!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i:nth-child(2){
+  translate:0 -4px!important;
+  scale:1.12!important;
+}
+
+/* Answer line */
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{
+  flex:0 0 auto!important;
+  margin:0!important;
+  font-size:clamp(11px,calc(var(--pw) * .029),17px)!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* Scrollable explanation; actions remain outside this box. */
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#c9a37a #fff5d9!important;
+  padding:6px 10px!important;
+  border-radius:14px!important;
+  background:rgba(255,245,217,.92)!important;
+  box-shadow:inset 0 3px 0 #efce95!important;
+  font-size:clamp(11px,calc(var(--pw) * .028),16px)!important;
+  line-height:1.3!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar{width:8px!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar-track{background:#fff5d9!important;border-radius:99px}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks::-webkit-scrollbar-thumb{background:#c9a37a!important;border-radius:99px}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks p{
+  font-size:clamp(11px,calc(var(--pw) * .028),16px)!important;
+  line-height:1.3!important;
+  margin:3px 0!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .rumus{font-size:clamp(13px,calc(var(--pw) * .034),19px)!important;line-height:1.25!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .lagi{font-size:clamp(11px,calc(var(--pw) * .028),16px)!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks[hidden]{display:none!important}
+
+/* Bottom actions */
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:clamp(4px,calc(var(--pw) * .016),14px)!important;
+  margin:6px 0 0!important;
+  padding:0 2px 0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
+  flex:1 1 84px!important;
+  min-width:0!important;
+  min-height:40px!important;
+  max-width:100%!important;
+  padding:clamp(6px,calc(var(--pw) * .018),12px) clamp(8px,calc(var(--pw) * .026),20px)!important;
+  font-size:clamp(12px,calc(var(--pw) * .03),18px)!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
+  font-size:clamp(13px,calc(var(--pw) * .034),22px)!important;
+  padding-left:clamp(12px,calc(var(--pw) * .034),30px)!important;
+  padding-right:clamp(12px,calc(var(--pw) * .034),30px)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
+  position:absolute!important;
+  right:calc(var(--pw) * .09)!important;
+  top:calc(var(--pw) * .3)!important;
+  left:auto!important;
+  bottom:auto!important;
+  width:clamp(34px,calc(var(--pw) * .082),48px)!important;
+  min-width:0!important;
+  height:clamp(34px,calc(var(--pw) * .082),48px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  transform:none!important;
+  z-index:60!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  border-radius:50%!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .pita{
+  flex:0 0 auto!important;
+  width:min(250px,70%)!important;
+  font-size:clamp(14px,calc(var(--pw) * .036),25px)!important;
+  line-height:1.1!important;
+}
+
+/* Short landscape phones */
+@media (orientation:landscape) and (max-height:520px){
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{width:clamp(20px,calc(var(--pw) * .055),30px)!important;height:clamp(20px,calc(var(--pw) * .055),30px)!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{font-size:clamp(11px,calc(var(--pw) * .027),14px)!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{font-size:clamp(10px,calc(var(--pw) * .026),13px)!important;line-height:1.22!important;padding:4px 8px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks p{font-size:clamp(10px,calc(var(--pw) * .026),13px)!important;line-height:1.22!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .rumus{font-size:clamp(12px,calc(var(--pw) * .03),16px)!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{gap:4px!important;margin-top:4px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{min-height:38px!important;font-size:clamp(11px,calc(var(--pw) * .028),15px)!important;padding:5px 8px!important}
+}
+@media (max-height:420px){
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{width:20px!important;height:20px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{font-size:11px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{font-size:11px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{min-height:34px!important}
+}
+
+/* Very narrow portrait */
+@media (max-width:380px){
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{gap:4px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{flex:1 1 72px!important;padding:6px 4px!important;font-size:12px!important;min-height:38px!important}
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{font-size:13px!important}
+}
+
+@media (orientation:landscape){
+  html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil{border-radius:20px!important}
+}
+
+/* Map / menu safe areas */
+html body #mn#mn{height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important}
+html body #mn#mn .tabs{bottom:calc(24px + var(--safe-b,0px))!important}
+html body #mn#mn .pgbtn{min-width:44px!important;min-height:44px!important}
+html body #home{min-width:44px!important;min-height:44px!important}
+
+/* Game overlay */
+html body #game{height:100%!important;max-height:100%!important;overflow:hidden!important}
+html body #joy{min-width:44px!important;min-height:44px!important}
+html body #nav,#nav button{min-height:44px!important}
+
+button,.tabs button,.mobile-num,.pgbtn,#home{touch-action:manipulation!important}
+
+/* Integrasi glossy-btn.css: tombol Menu (#home) & pill bahasa (#langSw).
+   Spesifisitas ID berulang sengaja dipakai untuk mengalahkan rule lama
+   (!important di index.html & style runtime i18n.js). */
+html body #home#home#home.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  height:auto!important;
+  min-height:44px;
+  width:auto!important;
+  padding:.5em 1.4em!important;
+}
+html body #home#home#home .in{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body #langSw#langSw.glossy-btn{
+  --btn-base:#ff5d8f;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.22em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18)!important;
+  padding:.35em!important;
+  gap:.3em!important;
+  min-width:0;
+}
+html body #langSw#langSw button{
+  font-family:Fredoka,"Baloo 2",system-ui,sans-serif!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  border-radius:999px!important;
+}
+html body #langSw#langSw button.on{
+  background:#fff!important;
+  color:#d6336c!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 0 0 2px rgba(140,43,18,.5)!important;
+}
+
+/* Tombol demo "?" putih glossy di bawah Menu: klik = demo menjalankan misi */
+html body #demoBtn#demoBtn{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+}
+html body #demoBtn#demoBtn.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  box-shadow:0 2px 0 #b97e00,inset 0 2px 0 #fff!important;
+}
+body:has(#mn[style*="flex"]) #demoBtn,
+body:has(#ed[style*="flex"]) #demoBtn{display:none!important}
+
+/* Saat demo: semua menu HUD sembunyi, tombol "?" diganti Back putih glossy */
+html body #demoBack#demoBack{
+  --btn-base:#ffffff;
+  position:fixed;left:10px;top:calc(62px + env(safe-area-inset-top,0px));z-index:9997;
+  width:46px;height:46px;min-width:44px;padding:0!important;
+  border-radius:50%!important;
+  font-size:22px!important;color:#111!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;
+  border:3px solid #d6336c!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 #fff,inset 0 -3px 0 rgba(214,51,108,.18)!important;
+  display:none;
+}
+body.demo-on #demoBack{display:inline-flex!important}
+body.demo-on #demoBtn{display:none!important}
+body.demo-on #home,
+body.demo-on #langSw,
+body.demo-on #snd,
+body.demo-on #playBtn,
+body.demo-on #geoBtn,
+body.demo-on #fsBtn,
+body.demo-on #back,
+body.demo-on #game-instruction,
+body.demo-on .exp-count{display:none!important}
+
+/* Teks instruksi HTML dihapus (dobel dengan cloud canvas) */
+html body #game-instruction{display:none!important}
+
+/* Level terkunci (urutan beruntun): daftar mobile ikut digrey-out */
+html body #mn#mn .mobile-exp.locked{filter:grayscale(.95) brightness(.8);opacity:.75}
+
+/* Mobile fit: tab jenjang membungkus rapi di layar kecil, popup pas layar */
+@media (max-width:640px){
+  html body #mn#mn#mn .tabs{flex-wrap:wrap!important;justify-content:center;left:4px!important;right:4px!important}
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:13px!important;padding:6px 13px!important}
+  html body #demoBtn#demoBtn,html body #demoBack#demoBack{width:40px;height:40px;min-width:40px;font-size:19px!important}
+}
+@media (max-width:400px){
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:12px!important;padding:5px 10px!important}
+}
+
+/* Tab jenjang bawah: pill seperti referensi (aktif kuning, sisanya biru gelap) */
+html body #mn#mn#mn .tabs{gap:10px!important}
+html body #mn#mn#mn .tabs button:nth-child(n){
+  background:linear-gradient(180deg,#1a7a9c,#0d5a78)!important;
+  border:3px solid #083d54!important;
+  border-radius:999px!important;
+  box-shadow:0 4px 0 #083d54,inset 0 2px 0 rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  font:700 clamp(13px,1.8vw,17px)/1.1 Fredoka,"Baloo 2",system-ui!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 2px 0 rgba(0,40,60,.35)!important;
+  padding:7px 16px!important;
+  min-height:44px;
+}
+html body #mn#mn#mn .tabs button br{display:none!important}
+html body #mn#mn#mn .tabs button.on{
+  background:linear-gradient(180deg,#ffe066,#ffc21c)!important;
+  border-color:#b97e00!important;
+  color:#6b4a00!important;
+  box-shadow:0 4px 0 #b97e00,inset 0 2px 0 rgba(255,255,255,.6)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)!important;
+  text-decoration:none!important;
+}
+
+/* Pager peta: pink glossy sama seperti tombol Menu */
+html body #mn#mn#mn .pgbtn{
+  background:linear-gradient(180deg,#ff8fb3,#ff5d8f)!important;
+  border:3px solid #b03a5e!important;
+  color:#fff!important;
+  box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15)!important;
+  text-shadow:0 2px 0 rgba(140,30,70,.45)!important;
+}
+html body #mn#mn#mn .pgbtn::before{
+  content:"";position:absolute;top:8%;left:14%;right:14%;height:38%;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15));pointer-events:none;
+}
+html body #mn#mn#mn .pgbtn .in{position:relative;z-index:1}
+
+/* Mode geser kucing: bar alat + status slot bisa di-drag */
+html body #catEditBar#catEditBar .glossy-btn{
+  display:inline-flex!important;
+  flex:none;
+  width:auto!important;
+  max-width:none!important;
+  background:linear-gradient(180deg,var(--btn-light),var(--btn-base))!important;
+  border:.16em solid var(--btn-dark)!important;
+  border-radius:999px!important;
+  box-shadow:0 .3em .6em color-mix(in srgb,var(--btn-shadow) 42%,transparent),inset 0 -.2em .32em rgba(0,0,0,.18),inset 0 .09em .16em rgba(255,255,255,.35)!important;
+  color:#fff!important;
+  text-shadow:0 .07em .14em rgba(0,0,0,.35)!important;
+  -webkit-text-stroke:0!important;
+}
+html body #catEditBar#catEditBar .glossy-btn[hidden]{display:none!important}
+#catEditBar{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:14px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}
+#mn.cat-edit .cat-slot{outline:2px dashed #fff;outline-offset:2px;cursor:grab;touch-action:none}
+#mn.cat-edit .cat-slot:hover{transform:none}
+#mn.cat-edit .cat-slot.dragging{cursor:grabbing;z-index:60!important;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+
+/* Fullscreen cover peta: pager ikut digeser masuk sebesar crop cover */
+html body.cwfull #mn#mn .pgbtn.pgprev{left:calc(var(--cropX,0)*1px + 10px)!important}
+html body.cwfull #mn#mn .pgbtn.pgnext{right:calc(var(--cropX,0)*1px + 10px)!important}
+
+/* Tanpa kotak dalam di teks penjelasan popup hasil: teks langsung di art popup */
+html body #sheet#sheet#sheet#sheet#sheet .ehasil .isiteks{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+/* ===== Tidy-fit final layer: teks & tombol tidak aneh/overflow di web & HP ===== */
+/* HUD game: pill tidak wrap/overflow di layar sempit */
+html body #hud{flex-wrap:wrap;gap:4px 8px}
+html body #hud span{white-space:nowrap;max-width:32vw;overflow:hidden;text-overflow:ellipsis;padding:2px 8px}
+/* Pill adegan tidak ketutup tombol bahasa ID/EN kanan-atas */
+html body #meta{max-width:calc(100vw - 120px);flex-wrap:wrap;justify-content:flex-end}
+html body #meta .pill{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+/* Label joystick masuk area pad (tidak kepotong di bawah layar) */
+html body #joy small{bottom:6px;left:6px;right:6px;font-size:clamp(9px,2.4vw,11px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Kuis: kartu selalu muat vertikal, tombol boleh wrap teks panjang (EN) */
+html body #quiz{max-height:calc(100dvh - 150px);overflow:auto}
+html body #quiz button{white-space:normal;text-align:center;min-height:44px}
+@media (orientation:landscape) and (max-height:500px){
+ html body #quiz{width:min(72vw,460px)!important;left:calc(50% + 26px)!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 140px)}
+}
+/* Papan & pager peta: teks panjang (EN) dipotong rapi, tidak keluar kotak */
+html body #mn#mn .papan{max-width:100%;overflow:hidden}
+html body #mn#mn .papan .pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #mn#mn .pglabel .in{max-width:min(60vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Kartu eksperimen mobile: angka + kucing, pas layar semua perangkat (desktop/mobile/web), tidak ada awan */
+html body #mn#mn .mobile-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important;padding:10px calc(8px + var(--safe-l)) calc(8px + var(--safe-r))!important;overflow:visible!important}
+html body #mn#mn .mobile-num{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:8px 6px!important;border-radius:16px!important;background:#fff6dc!important;border:3px solid #3f7d3a!important;box-shadow:0 4px 0 #3f7d3a!important;width:min(42vw,150px)!important;cursor:pointer!important;position:relative!important;overflow:visible!important}
+html body #mn#mn .mobile-num.is-done{background:#e8f5e9!important;border-color:#45b36b!important;box-shadow:0 4px 0 #45b36b!important}
+html body #mn#mn .mobile-num.locked{filter:grayscale(.9) brightness(.8)!important;opacity:.85!important;cursor:not-allowed!important}
+html body #mn#mn .mobile-num-spr{width:52px!important;height:52px!important;object-fit:contain!important;filter:drop-shadow(0 3px 3px #0005)!important}
+html body #mn#mn .mobile-num-label{position:absolute!important;top:-10px!important;left:50%!important;transform:translateX(-50%)!important;font:800 14px Fredoka,"Baloo 2",system-ui!important;color:#111!important;background:linear-gradient(180deg,#ffffff,#ffe3ee)!important;border:2px solid #d6336c!important;border-radius:999px!important;padding:2px 8px!important;box-shadow:0 2px 0 #b03a5e!important;white-space:nowrap!important}
+html body #mn#mn .mobile-num-title{font:700 13px "Baloo 2",system-ui!important;color:#3a2b35!important;text-align:center!important;line-height:1.2!important;max-width:150px!important;overflow-wrap:anywhere!important;display:block!important;margin:0!important}
+html body #mn#mn .mobile-num-done{position:absolute!important;right:-8px!important;top:-8px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#45b36b!important;border:2px solid #fff!important;color:#fff!important;font:800 12px/1 system-ui!important;display:grid!important;place-items:center!important}
+/* Pager mobile tetap di bawah dan muat layar */
+html body #mn#mn .mobile-stagewrap .pgbtn{width:min(44px,10vw)!important;height:min(44px,10vw)!important;font-size:clamp(24px,5vw,34px)!important}
+
+/* ===== Dialog awan (.awan): bingkai kucing, rasio tetap, selalu muat ===== */
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(620px,calc(100vw - 16px - var(--safe-l) - var(--safe-r)),calc((100dvh - 16px - var(--safe-t) - var(--safe-b)) * 1.2308))!important;
+  max-height:calc(100dvh - 24px - var(--safe-t) - var(--safe-b))!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:799/649!important;
+  margin:0!important;
+  --pw:520px;
+  padding:calc(var(--pw) * .14) calc(var(--pw) * .095) calc(var(--pw) * .08) calc(var(--pw) * .095)!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:url(assets/popup_kucing.png) center/100% 100% no-repeat!important;
+  background-color:#fff6e9!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  pointer-events:auto!important;
+  animation:none!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  gap:calc(var(--pw) * .014)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#c9a37a transparent!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in::-webkit-scrollbar{width:7px!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in::-webkit-scrollbar-thumb{background:#c9a37a!important;border-radius:99px}
+/* Spacer auto: isi di tengah saat muat, tetap bisa di-scroll penuh saat panjang */
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in::before,
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in::after{content:""!important;flex:0 0 0!important;margin:auto!important;display:block!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan h2,
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan p,
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .f{
+  font-size:clamp(11px,calc(var(--pw) * .029),17px)!important;
+  line-height:1.22!important;
+  margin:2px 0!important;
+  min-height:0!important;
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .f{color:#b5480a!important;font-size:clamp(13px,calc(var(--pw) * .034),21px)!important;text-align:center!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan h2{font-size:clamp(13px,calc(var(--pw) * .034),21px)!important;text-align:center!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .row{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:clamp(4px,calc(var(--pw) * .014),10px)!important;
+  margin:calc(var(--pw) * .014) 0 0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .row .btn{
+  flex:0 1 auto!important;
+  min-height:38px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:6px 12px!important;
+  margin:0!important;
+  font-size:clamp(12px,calc(var(--pw) * .03),17px)!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .grid{
+  max-width:min(280px,calc(var(--pw) * .72))!important;
+  margin:calc(var(--pw) * .012) auto!important;
+  flex:0 0 auto!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .grid i{font-size:clamp(14px,calc(var(--pw) * .05),26px)!important}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan pre{
+  flex:0 0 auto!important;
+  margin:calc(var(--pw) * .01) 0!important;
+  padding:6px 8px!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  font-size:clamp(10px,calc(var(--pw) * .025),14px)!important;
+  line-height:1.25!important;
+  box-sizing:border-box!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .btn img,
+html body #sheet#sheet#sheet#sheet#sheet .card>.awan .awan-in img{max-width:100%!important;height:auto!important}
+
+/* Dialog kayu (#catInfoPop): papan + tombol selalu masuk layar HP & desktop */
+html body #catInfoPop#catInfoPop .wood{
+  width:min(340px,92vw,calc((100dvh - 150px) * 1.7778))!important;
+  margin-bottom:0!important;
+}
+html body #catInfoPop#catInfoPop .dlg-txt{max-height:46%!important;overflow:hidden!important}
+html body #catInfoPop#catInfoPop h3{font-size:clamp(12px,3.6vw,14px)!important}
+html body #catInfoPop#catInfoPop .dlg-btns{gap:8px!important}
+
+/* MINDFUL MOTION (global): pengguna yang meminta gerak minim mendapat semua menu yang diam —
+   animasi/transisi CSS dipendekkan ke nyaris nol di seluruh aplikasi (gameplay canvas tidak terpengaruh). */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ===== Peta portrait (HP tegak): peta yang sama seperti web, tapi kucing,
+   label angka & pager diperbesar (satuan stage) supaya tetap enak diketuk
+   saat stage 1366px di-skala ke lebar HP. Tanpa gaya kotak mobile lama. ===== */
+@media (orientation:portrait){
+  /* Dunia portrait asli 1080x1920 (bukan stage landscape yang dipotong) */
+  html body #mn#mn .stage{width:1080px!important;height:1920px!important}
+  html body #mn#mn .track{width:3240px!important;height:1920px!important;transform:translateX(-1080px)!important}
+  html body #mn#mn .track .page{width:1080px!important;height:1920px!important}
+  html body #mn#mn .cat-spr{width:140px!important;height:140px!important;clip-path:circle(43% at 50% 52%)!important}
+  html body #mn#mn .cat-slot{margin-left:-24px!important;margin-top:-24px!important}
+  html body #mn#mn .cat-label{font-size:34px!important;padding:0!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 rgba(27,80,140,.6),0 0 7px rgba(27,80,140,.35)!important}
+  html body #mn#mn .cat-label::before{display:none!important}
+  html body #mn#mn .cat-slot.locked .cat-label{background:none!important;border:0!important;box-shadow:none!important;color:#5f7285!important;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.65)!important}
+  html body #mn#mn .pgbtn{width:168px!important;height:168px!important;font-size:96px!important;top:auto!important;bottom:16px!important}
+  html body #mn#mn .pgprev{left:22px!important;right:auto!important}
+  html body #mn#mn .pgnext{right:22px!important;left:auto!important}
+  html body #mn#mn .pglabel .in{font-size:38px!important;padding:10px 30px!important}
+}
+
+/* ===== Popup BERHASIL gaya Unity (panel abu gelap, senada warna game) =====
+   Menggantikan art popup_kucing.png untuk kartu hasil (.ehasil).
+   Variasi per hasil: st3 (sempurna) aksen emas, st2 (jawaban benar dari tebakan)
+   aksen biru — warna aksen mengikuti class yang dipasang lesson() di menu.js. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet:has(.ehasil){
+  background:rgba(10,10,16,.66)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card:has(>.ehasil){
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:calc(8px + var(--safe-t)) calc(8px + var(--safe-r)) calc(8px + var(--safe-b)) calc(8px + var(--safe-l))!important;
+  box-sizing:border-box!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{
+  --uacc:#37b6ff;
+  position:relative!important;
+  left:auto!important;top:auto!important;transform:none!important;
+  width:min(520px,100%)!important;
+  max-width:520px!important;
+  height:auto!important;
+  max-height:100%!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:20px 20px 16px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  overflow:visible!important;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:5px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3)!important;
+  color:#173d5e!important;
+  text-align:center!important;
+  animation:unityPop .38s cubic-bezier(.34,1.56,.64,1) both!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3{--uacc:#ffc21c}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil,
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil *{
+  color:#173d5e!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:none!important;
+  font-family:"Nunito",system-ui,sans-serif!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::before{
+  content:none!important;display:none!important;
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;top:-20px!important;transform:translateX(-50%)!important;
+  width:auto!important;height:auto!important;
+  background:linear-gradient(180deg,#8a5a30,#6e4520)!important;
+  color:#ffffff!important;
+  font:900 20px/1 "Baloo 2",system-ui,sans-serif!important;
+  letter-spacing:.02em!important;
+  padding:9px 46px 11px!important;
+  clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)!important;
+  filter:drop-shadow(0 3px 0 rgba(80,52,20,.5))!important;
+  white-space:nowrap!important;
+  z-index:6!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil::after{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .win-cat{position:absolute!important;left:-20px!important;top:-34px!important;width:104px!important;height:auto!important;z-index:7!important;pointer-events:none!important;transform:rotate(-6deg)!important;filter:drop-shadow(0 3px 0 rgba(80,52,20,.35))!important}
+@keyframes unityPop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang{
+  flex:0 0 auto!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  min-height:0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{
+  width:clamp(30px,8vw,44px)!important;
+  height:clamp(30px,8vw,44px)!important;
+  flex:none!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 17 19 3-14 13 4 19-17-9-17 9 4-19L5 24l19-3z' fill='%23e8d5a8' stroke='%23b98a14' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  animation:none!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i.isi{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 17 19 3-14 13 4 19-17-9-17 9 4-19L5 24l19-3z' fill='%23ffc21c' stroke='%238a5a00' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  animation:unityStar .45s var(--d,0s) cubic-bezier(.3,1.6,.5,1) both!important;
+}
+@keyframes unityStar{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{
+  flex:0 0 auto!important;
+  margin:0!important;
+  font-size:clamp(16px,4.5vw,21px)!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  color:#ffffff!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.3)!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil.st3 .nilai{color:#ffffff!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  max-height:min(38dvh,320px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#a97c46 #f7ead0!important;
+  background:#f7ead0!important;
+  border:3px dashed #a97c46!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+  padding:12px 14px!important;
+  text-align:left!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks p{
+  font-size:clamp(13px,3.6vw,15px)!important;
+  line-height:1.45!important;
+  font-weight:600!important;
+  color:#4a3b36!important;
+  margin:3px 0!important;
+  overflow-wrap:anywhere!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks .rumus{
+  color:#1b6f9c!important;
+  font-weight:900!important;
+  font-size:clamp(14px,4vw,17px)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:2px 0 0!important;
+  padding:0!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{
+  flex:1 1 96px!important;
+  min-width:0!important;
+  min-height:44px!important;
+  max-width:100%!important;
+  padding:10px 14px!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  color:#6e4520!important;
+  background:#f7ead0!important;
+  border:3px solid #6e4520!important;
+  border-radius:999px!important;
+  box-shadow:0 4px 0 #6e4520,inset 0 2px 0 rgba(255,255,255,.9)!important;
+  position:relative!important;overflow:hidden!important;
+  text-shadow:none!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::after{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button::before{display:none!important}html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button>*{position:relative!important;z-index:1!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
+  flex:1 1 132px!important;
+  font-size:17px!important;
+  background:#52b52e!important;
+  border-color:#2e7d18!important;
+  box-shadow:0 5px 0 #2e7d18,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  color:#fff!important;
+  text-shadow:0 2px 0 rgba(32,94,14,.5)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:hover{filter:brightness(1.12)!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button:active{
+  transform:translateY(2px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 rgba(0,0,0,.3)!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x{
+  position:absolute!important;
+  left:auto!important;bottom:auto!important;
+  right:-14px!important;top:-14px!important;
+  width:42px!important;height:42px!important;
+  min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  transform:none!important;
+  translate:none!important;
+  background:#8a5a30!important;
+  border:3px solid #5d3a1a!important;
+  border-radius:50%!important;
+  box-shadow:0 3px 0 #5d3a1a!important;
+  color:#ffe9c4!important;
+  font-size:20px!important;font-weight:900!important;line-height:1!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+  z-index:6!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x::before{content:"×"!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .x:hover{background:linear-gradient(180deg,#e04848,#b32727)!important}
+@media (orientation:landscape) and (max-height:500px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil{padding:14px 16px 12px!important;gap:7px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .bintang i{width:28px!important;height:28px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{font-size:15px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .isiteks{max-height:34dvh!important;padding:8px 10px!important}
+  html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button{min-height:40px!important;font-size:13px!important;padding:8px 10px!important}
+}
+
+/* Tab jenjang di layar sangat kecil: rule shrink lama tertimpa gaya pill baru
+   (spesifisitas sama, yang belakangan menang) sehingga pill ke-4 terpotong.
+   Override final di sini agar kelima pill muat di 360px. */
+@media (max-width:480px){
+  html body #mn#mn#mn .tabs{gap:6px!important;left:4px!important;right:4px!important}
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:12px!important;padding:6px 10px!important;min-height:42px!important}
+}
+@media (max-width:380px){
+  html body #mn#mn#mn .tabs{gap:5px!important}
+  html body #mn#mn#mn .tabs button:nth-child(n){font-size:11px!important;padding:5px 8px!important}
+}
+
+/* ===== Kamera portrait: pager di luar stage (selalu terlihat & bisa diketuk
+   di tepi layar walau peta sedang digeser), tab jenjang bisa digeser halus
+   tanpa membuat halaman ikut scroll horizontal. ===== */
+@media (orientation:portrait){
+  html body #mn#mn .camwrap .pgbtn{top:50%!important;bottom:auto!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;font-size:32px!important;transform:translateY(-50%)!important;z-index:30!important}
+  html body #mn#mn .camwrap .pgprev{left:8px!important;right:auto!important}
+  html body #mn#mn .camwrap .pgnext{right:8px!important;left:auto!important}
+  html body #mn#mn .camwrap .pglabel{bottom:calc(88px + var(--safe-b,0px))!important;z-index:30!important}
+  html body #mn#mn .camwrap .pglabel .in{font-size:15px!important;padding:6px 18px!important}
+}
+html body #mn#mn .tabs{max-width:100vw;overflow-x:auto;justify-content:safe center;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 12px 12px!important}
+html body #mn#mn .tabs::-webkit-scrollbar{display:none}
+html body #mn#mn .tabs button{flex:0 0 auto}
+
+/* Halus/hemat: animasi kucing halaman peta di luar layar (sebelum/sesudah
+   halaman aktif) dimatikan — track selalu 3 halaman di DOM. */
+html body #mn#mn .track .page:not(:nth-child(2)) .cat-spr,
+html body #mn#mn .track .page:not(:nth-child(2)) .cat-slot::after{animation:none!important}
+
+/* Tombol Hapus Cache (menu, kanan atas di bawah pemilih bahasa) + popup kayu */
+html body #resetBtn{position:fixed;top:calc(52px + var(--safe-t,0px));right:10px;z-index:9994;display:none;min-height:40px;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#ff8fb3,#ff5d8f);border:3px solid #b03a5e;box-shadow:0 4px 0 #b03a5e,inset 0 2px 0 rgba(255,255,255,.5);color:#fff;font:900 13px "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+body:has(#mn[style*="flex"]) #resetBtn{display:grid!important;place-items:center!important;width:53px!important;height:53px!important;min-height:0!important;padding:0!important}
+html body #resetBtn svg{width:24px!important;height:24px!important;display:block}
+html body #resetBtn:hover{transform:translateY(-2px) scale(1.08)}
+html body #resetBtn:active{transform:translateY(2px) scale(.92)}
+#resetPop{position:fixed;inset:0;z-index:9998;display:none;place-items:center;background:rgba(20,12,4,.55);padding:16px}
+#resetPop.on{display:grid}
+#resetPop .reset-card{width:min(360px,92vw);background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f);border:5px solid #6e4520;border-radius:20px;box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3);padding:24px 22px 18px;text-align:center;color:#ffe9c4;font-family:"Baloo 2",system-ui,sans-serif}
+#resetPop h2{margin:0 0 8px;font-size:21px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+#resetPop p{font-weight:700;line-height:1.5;margin:0 0 16px}
+#resetPop .reset-btns{display:flex;gap:10px;justify-content:center}
+#resetPop .reset-btns button{min-height:46px;padding:10px 26px;border-radius:999px;font:900 15px "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#resetPop .rb-cancel{background:#f7ead0;border:3px solid #6e4520;color:#6e4520;box-shadow:0 4px 0 #6e4520}
+#resetPop .rb-ok{background:linear-gradient(180deg,#f43f52,#d81e36);border:3px solid #8f1020;color:#fff;box-shadow:0 4px 0 #8f1020;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#resetPop .reset-btns button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+
+/* ===== Editor Coding PORTRAIT: layout kolom (bar atas 2 baris utuh,
+   strip karakter/halaman horizontal, stage selebar layar, palet &
+   workspace di bawah). Spesifisitas #ed#ed#ed mengalahkan rule
+   mobile-coding-fit lama di index.html. ===== */
+@media (orientation:portrait) and (max-width:900px){
+  html body #ed#ed#ed #top{flex-wrap:wrap!important;max-height:none!important;overflow:visible!important;height:auto!important;row-gap:6px!important}
+  html body #ed#ed#ed #top .r{width:auto!important;min-width:34px!important;padding:0 9px!important}
+  html body #ed#ed#ed #top>*{flex:none!important}
+  html body #ed#ed#ed #mid{flex-direction:column!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;justify-content:flex-start!important}
+  html body #ed#ed#ed .side{flex-direction:row!important;width:auto!important;height:52px!important;min-height:52px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;padding:2px 4px!important;scrollbar-width:none}
+  html body #ed#ed#ed .side::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed #edWrap{width:100%!important;flex:1 1 auto!important;min-height:110px!important}
+  html body #ed#ed#ed #edStage{width:min(100cqw,133.3cqh)!important;max-width:100%!important;max-height:100%!important}
+  html body #ed#ed#ed #code{height:auto!important;flex:1 1 auto!important;min-height:110px!important}
+}
+@media (orientation:portrait) and (max-width:900px) and (max-height:700px){
+  html body #ed#ed#ed .side{height:44px!important;min-height:44px!important}
+  html body #ed#ed#ed #code{min-height:90px!important}
+  html body #ed#ed#ed #pal{height:72px!important;min-height:72px!important}
+}
+
+/* ===== Kartu game-over (#msg): gaya anak-anak juga — krem cerah, tombol pil glossy ===== */
+html body #msg#msg .card{
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:5px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 0 rgba(80,52,20,.45),0 18px 36px rgba(0,0,0,.3)!important;
+  clip-path:none!important;
+  position:relative!important;
+  overflow:visible!important;
+}
+html body #msg#msg .card .in{clip-path:none!important;background:transparent!important;padding-top:36px!important;overflow:visible!important}
+html body #msg#msg h2{
+  position:absolute!important;top:-20px!important;left:50%!important;transform:translateX(-50%)!important;
+  background:linear-gradient(180deg,#8a5a30,#6e4520)!important;
+  color:#ffffff!important;
+  font-size:min(20px,5.2vw)!important;
+  padding:9px clamp(22px,7vw,46px) 11px!important;margin:0!important;
+  clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)!important;
+  filter:drop-shadow(0 3px 0 rgba(80,52,20,.5))!important;
+  white-space:nowrap!important;
+}
+html body #msg#msg button{
+  background:#52b52e!important;
+  border:3px solid #2e7d18!important;
+  border-radius:999px!important;
+  box-shadow:0 5px 0 #2e7d18,inset 0 2px 0 rgba(255,255,255,.8)!important;
+  color:#fff!important;
+  text-shadow:0 2px 0 rgba(32,94,14,.5)!important;
+}
+html body #msg#msg #watchBtn{
+  background:#f7ead0!important;
+  border:3px solid #6e4520!important;
+  color:#6e4520!important;
+  box-shadow:0 4px 0 #6e4520!important;
+  text-shadow:none!important;
+}
+html body #msg#msg p{color:#3d2c18!important}
+/* Panel kuis: kartu krem border biru, pilihan pil krem border putus-putus */
+html body #quiz#quiz{
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 38px),linear-gradient(180deg,#bc8750,#99682f)!important;
+  border:4px solid #6e4a22!important;
+  border-radius:20px!important;
+  box-shadow:0 6px 0 rgba(80,52,20,.45)!important;
+  color:#ffe9c4!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.3)!important;
+}
+html body #quiz#quiz button{
+  background:#f7ead0!important;
+  border:3px dashed #a97c46!important;
+  border-radius:999px!important;
+  box-shadow:0 3px 0 #6e4520!important;
+  color:#6e4520!important;
+  text-shadow:none!important;
+}
+
+/* Tombol Trakteer lama (embed trbtn) sudah diganti popup donasi di dalam
+   web — lihat donate.js. Aturan #trbtn-container-0 sengaja dihapus. */
+
+/* Tombol kartu hasil memakai aset gambar (btn-*.png dari make_buttons_psd.py) */
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg::before{display:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg img{width:100%!important;height:auto!important;display:block!important;pointer-events:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg:active{transform:translateY(3px)!important}
+#sheet .btnimg .shlabel{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Aksi kartu hasil: tinggi semua tombol sama. Di HP 2x2 supaya
+   "Tantang teman" tidak sendiri di baris terakhir dan tidak menjunthi.
+   Pakai 7 ID agar menang dari aturan .btnimg (6 ID) di atas. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:clamp(4px,calc(var(--pw) * .014),10px)!important;
+  margin-top:6px!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:clamp(42px,calc(var(--pw) * .09),64px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:block!important;
+  flex:none!important;
+  overflow:visible!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  display:block!important;
+}
+@media (max-width:560px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button{
+    height:clamp(46px,calc(var(--pw) * .13),84px)!important;
+  }
+}
+
+/* ===== Editor Coding: drag di HP + landscape rapi ===== */
+html body #ed#ed#ed #code{touch-action:pan-x pan-y!important}
+html body #ed#ed#ed #code .b{touch-action:none!important}
+html body #ed#ed#ed #pal .b{touch-action:none!important}
+html body #ed#ed#ed .b{cursor:grab;user-select:none;-webkit-user-select:none}
+html body #ed#ed#ed .b:active{cursor:grabbing}
+@media (orientation:landscape) and (max-width:950px){
+  html body #ed#ed#ed #top{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+  html body #ed#ed#ed #top::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed #top .r{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important}
+  html body #ed#ed#ed #top .r[style*="width:auto"],html body #ed#ed#ed #go .r{width:auto!important;min-width:30px!important;padding:0 8px!important}
+  html body #ed#ed#ed #mid{flex-direction:row!important}
+  html body #ed#ed#ed .side{flex-direction:column!important;width:50px!important;height:auto!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important}
+  html body #ed#ed#ed #cats{align-content:flex-start!important}
+  html body #ed#ed#ed #pal{overflow-x:auto!important;overflow-y:hidden!important}
+}
+
+/* ===== Editor Coding PORTRAIT v2: bar atas 1 baris (bisa digeser),
+   stage dibatasi, strip adegan horizontal, workspace dapat sisa tinggi ===== */
+@media (orientation:portrait) and (max-width:900px){
+  html body #ed#ed#ed{gap:5px!important}
+  html body #ed#ed#ed #top{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;height:auto!important;gap:5px!important;scrollbar-width:none}
+  html body #ed#ed#ed #top::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed #top .row{flex-wrap:nowrap!important;gap:5px!important;min-width:0!important}
+  html body #ed#ed#ed #top .r{width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border-radius:11px!important;flex:none!important}
+  html body #ed#ed#ed #top .r[style*="width:auto"],html body #ed#ed#ed #go .r{width:auto!important;min-width:0!important;padding:0 9px!important}
+  html body #ed#ed#ed #top>*{flex:none!important}
+  html body #ed#ed#ed #mid{flex-direction:column!important;flex:0 1 auto!important;height:auto!important;min-height:0!important;justify-content:flex-start!important;gap:5px!important}
+  html body #ed#ed#ed .side{flex-direction:row!important;width:auto!important;height:52px!important;min-height:52px!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;padding:3px 4px!important;gap:6px!important;scrollbar-width:none}
+  html body #ed#ed#ed .side::-webkit-scrollbar{display:none}
+  html body #ed#ed#ed .side .th{width:46px!important;min-height:44px!important;height:44px!important;border-width:3px!important;border-radius:10px!important}
+  html body #ed#ed#ed .side .th img{width:34px!important;height:34px!important;object-fit:contain!important}
+  html body #ed#ed#ed #pages .th{width:62px!important;height:44px!important;min-height:0!important;padding:2px!important;gap:2px!important}
+  html body #ed#ed#ed #pages .th .pthumb{aspect-ratio:auto!important;height:26px!important}
+  html body #ed#ed#ed #pages .sideTitle{display:none!important}
+  html body #ed#ed#ed #edWrap{width:100%!important;flex:0 1 auto!important;height:min(31vh,270px)!important;min-height:0!important}
+  html body #ed#ed#ed #edStage{width:min(100cqw,133.3cqh)!important;max-width:100%!important;max-height:100%!important;box-shadow:0 0 0 3px #fff!important;border-radius:13px!important}
+  html body #ed#ed#ed #code{height:auto!important;flex:1 1 auto!important;min-height:132px!important;border:3px solid #4a3b36!important;border-radius:14px!important}
+}
+@media (orientation:portrait) and (max-width:900px) and (max-height:700px){
+  html body #ed#ed#ed .side{height:46px!important;min-height:46px!important}
+  html body #ed#ed#ed .side .th{height:38px!important;min-height:38px!important}
+  html body #ed#ed#ed #edWrap{height:min(27vh,220px)!important}
+  html body #ed#ed#ed #pal{height:64px!important;min-height:64px!important}
+  html body #ed#ed#ed #pal .b{min-height:32px!important;padding:4px 7px!important;font-size:9px!important}
+  html body #ed#ed#ed #code{min-height:110px!important}
+}
+/* Tab jenjang: pastikan tidak kepotong di bawah layar (override terakhir) */
+html body #mn#mn#mn#mn .tabs{bottom:calc(24px + var(--safe-b,0px))!important}
+
+/* Tombol aksi hasil: SEMUA ukuran sama persis di desktop & HP (potret/landskap).
+   Menimpa .merah yang lebih besar + rule landscape pendek di atas. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{display:flex!important;flex-wrap:nowrap!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button,
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{flex:1 1 0!important;width:auto!important;min-width:0!important;height:46px!important;min-height:46px!important;max-height:46px!important;padding:4px 6px!important;font-size:13px!important;line-height:1.15!important;box-sizing:border-box!important}
+@media (orientation:landscape) and (max-height:500px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button,
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{height:46px!important;min-height:46px!important;max-height:46px!important;font-size:13px!important;padding:4px 6px!important}
+}
+/* Judul hasil ("Kamu benar: ...") tidak ketutup kucing pojok (.win-cat ±104px di kiri atas):
+   beri ruang kiri selebar kucing & rata kiri. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .nilai{width:100%!important;box-sizing:border-box!important;padding-left:100px!important;padding-right:6px!important;text-align:left!important}
+
+/* Tombol aksi kartu hasil: 4 tombol gambar (Ulang/Lanjut/Contoh/Tantang) sama persis. */
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:start!important;
+  justify-items:stretch!important;
+  gap:clamp(5px,calc(var(--pw) * .016),10px)!important;
+  margin-top:6px!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button,
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi button.btnimg,
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi .merah{
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:3/1!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  font-size:0!important;
+  line-height:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  display:block!important;
+}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button::before,
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button::after{display:none!important;content:none!important}
+html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi>button img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:fill!important;
+  display:block!important;
+  pointer-events:none!important;
+}
+@media (max-width:560px){
+  html body #sheet#sheet#sheet#sheet#sheet#sheet#sheet .card>.ehasil .aksi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+}
+
+/* Juice tekan tombol HUD (nav): squash pegas, tampilan tombol tidak berubah */
+html body nav button{transition:transform .42s cubic-bezier(.34,1.56,.64,1),filter .2s ease-out}
+html body nav button:active{transform:scale(.88,.82);filter:brightness(1.12);transition-duration:.09s;transition-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){
+  html body nav button{transition:none}
+  html body nav button:active{transform:none}
+}

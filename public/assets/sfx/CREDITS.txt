@@ -1,0 +1,15 @@
+Sound effects downloaded from Freesound (https://freesound.org).
+License per sound: see the sound page (CC0 / CC BY). Attribution below.
+
+eat.mp3     - "Crunch" by qubodup - https://freesound.org/sounds/816237/
+splash.mp3  - "water splash 4.wav" by lwdickens - https://freesound.org/sounds/269009/
+burst.mp3   - "Balloon pop.wav" by Mart1001 - https://freesound.org/sounds/54012/
+win3.mp3    - "success.wav" by maxmakessounds - https://freesound.org/sounds/353546/
+jump.mp3    - "Public Domain Jump Sound" by qubodup - https://freesound.org/sounds/331381/
+alarm.mp3   - "Alarm Clock Bedside Clockwork.wav" by squeakyballoon (CC BY 4.0) - https://freesound.org/sounds/211408/
+pour.mp3    - "Water Pouring" by qubodup (CC0) - https://freesound.org/sounds/210429/
+plop.mp3    - "Water Drop" by Mafon2 (CC0) - https://freesound.org/sounds/371266/
+bubble.mp3  - "Bubble Pop" by YehawSnail (CC0) - https://freesound.org/sounds/683587/
+chirp.mp3   - "Bird_Chirp.wav" by ConnorM94 (CC BY 3.0) - https://freesound.org/sounds/386864/
+fizz.mp3    - "Sodacan fizz (RAW)" by Sadiquecat (CC0) - https://freesound.org/sounds/817048/
+sparkle.mp3 - "Shine Chime" by Qvantor (CC0) - https://freesound.org/sounds/879797/

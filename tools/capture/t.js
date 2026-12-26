@@ -1,0 +1,2 @@
+   const starCols=['#ffd23f','#ffffff','#ff8fb3','#ffd23f','#ffffff'];
+   const star=(side,t,i)=>`<span class="cw-star" style="${side<0?'left:-32px':'right:-28px'};top:${t}%;background:${starCols[i%5]};animation-delay:${(i*.13+(i%3)*.07).toFixed(2)}s;transform:scale(${.8+(i%3)*.22})"></span>`;

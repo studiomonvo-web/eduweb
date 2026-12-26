@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Glossy Candy Button</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glossy-btn.css">
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:24px 16px 48px;
+    font-family:Fredoka,system-ui,sans-serif;color:#7a3b57;
+    background:linear-gradient(180deg,#ffe6f3,#ffd3e8 55%,#ffc2dd);
+    min-height:100dvh;
+  }
+  .wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
+  h1{margin:4px 0 0;text-align:center;font-size:clamp(22px,5vw,34px);color:#d6336c;text-shadow:0 2px 0 #fff}
+  .sub{text-align:center;margin:0;font-weight:600;opacity:.85}
+  section{
+    background:rgba(255,255,255,.72);border:3px solid #fff;border-radius:22px;
+    box-shadow:0 10px 24px rgba(190,60,110,.18);padding:16px 18px 20px;
+  }
+  section h2{margin:0 0 12px;font-size:17px;color:#c2255c}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .col{display:grid;gap:10px;justify-items:start}
+  .narrow{width:230px;border:2px dashed #e598b8;border-radius:14px;padding:12px;background:rgba(255,255,255,.55)}
+  .narrow p{margin:0 0 10px;font-size:13px;font-weight:600}
+  code{background:#fff;border:2px solid #ffd3e8;border-radius:8px;padding:1px 6px;font-size:.86em}
+  pre{
+    margin:0;background:#5c2740;color:#ffe3f0;border-radius:14px;padding:14px 16px;
+    overflow:auto;font-size:13px;line-height:1.5;
+    font-family:ui-monospace,Consolas,monospace;
+  }
+  .note{font-size:13.5px;line-height:1.55;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Glossy Candy Button</h1>
+  <p class="sub">Satu komponen, banyak warna — ukuran selalu mengikuti teks, tidak ada width/height fixed.</p>
+
+  <section>
+    <h2>Warna (preset + custom)</h2>
+    <div class="row">
+      <button type="button" class="glossy-btn" data-theme="pink"><span>Pink</span></button>
+      <button type="button" class="glossy-btn" data-theme="blue"><span>Blue</span></button>
+      <button type="button" class="glossy-btn" data-theme="green"><span>Green</span></button>
+      <button type="button" class="glossy-btn" data-theme="orange"><span>Orange</span></button>
+      <button type="button" class="glossy-btn" data-theme="purple"><span>Purple</span></button>
+      <button type="button" class="glossy-btn" data-theme="red"><span>Red</span></button>
+      <button type="button" class="glossy-btn" data-theme="teal"><span>Teal</span></button>
+      <button type="button" class="glossy-btn" data-theme="yellow"><span>Yellow</span></button>
+      <button type="button" class="glossy-btn" data-theme="navy"><span>Navy</span></button>
+      <button type="button" class="glossy-btn" style="--btn-base:#8a5cf6"><span>Custom #8a5cf6</span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ukuran (sm / md / lg — murni lewat font-size)</h2>
+    <div class="row">
+      <button type="button" class="glossy-btn gb-sm" data-theme="blue"><span>Kecil</span></button>
+      <button type="button" class="glossy-btn gb-md" data-theme="blue"><span>Sedang</span></button>
+      <button type="button" class="glossy-btn gb-lg" data-theme="blue"><span>Besar</span></button>
+      <button type="button" class="glossy-btn" data-theme="pink" style="font-size:1.6rem"><span>font-size bebas 1.6rem</span></button>
+    </div>
+    <p class="note">Naikkan <code>font-size</code> di parent, seluruh tombol (padding, border, highlight, shadow)
+      ikut membesar proporsional karena semuanya pakai satuan <code>em</code>:</p>
+    <div class="row" id="scaleRow"><!-- diisi JS di bawah --></div>
+  </section>
+
+  <section>
+    <h2>Panjang teks: pendek, sedang, sangat panjang</h2>
+    <div class="row" style="align-items:flex-start">
+      <div class="col">
+        <button type="button" class="glossy-btn" data-theme="pink"><span>Menu</span></button>
+        <button type="button" class="glossy-btn gb-lg" data-theme="pink"><span>ROUND 1/3</span></button>
+        <button type="button" class="glossy-btn" data-theme="blue" disabled><span>Disabled</span></button>
+        <button type="button" class="glossy-btn" data-theme="green"><span class="gb-icon" aria-hidden="true">▶</span><span>Main Sekarang</span></button>
+      </div>
+      <div class="narrow">
+        <p>Teks panjang di wadah sempit 230px — pakai <code>.gb-wrap</code>:</p>
+        <button type="button" class="glossy-btn gb-wrap" data-theme="pink"><span>Kembali ke Menu Utama yang Sangat Panjang</span></button>
+      </div>
+      <div class="narrow">
+        <p>Teks panjang di wadah sempit <b>selalu</b> pakai <code>.gb-wrap</code> seperti di kiri.
+          Tanpa wrap di ruang sempit, teks akan terpotong.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="glossy-btn" data-theme="orange"><span>Kembali ke Menu Utama yang Sangat Panjang</span></button>
+    </div>
+    <p class="note">Di atas: tombol yang sama <b>tanpa</b> wrap di area lebar — melebar mengikuti teks, tidak terpotong.</p>
+  </section>
+
+  <section>
+    <h2>Cara pakai</h2>
+    <pre>&lt;link rel="stylesheet" href="glossy-btn.css"&gt;
+
+&lt;!-- statis: cukup class + data-theme --&gt;
+&lt;button class="glossy-btn" data-theme="pink"&gt;&lt;span&gt;Menu&lt;/span&gt;&lt;/button&gt;
+&lt;button class="glossy-btn gb-lg" data-theme="blue"&gt;&lt;span&gt;ROUND 1/3&lt;/span&gt;&lt;/button&gt;
+&lt;button class="glossy-btn gb-wrap" data-theme="green"&gt;&lt;span&gt;teks panjang…&lt;/span&gt;&lt;/button&gt;
+
+&lt;!-- satu warna bebas --&gt;
+&lt;button class="glossy-btn" style="--btn-base:#8a5cf6"&gt;&lt;span&gt;Custom&lt;/span&gt;&lt;/button&gt;
+
+&lt;!-- satu game satu tema: set di root CSS game --&gt;
+:root{ --btn-base:#ff5d8f; }  /* semua .glossy-btn tanpa data-theme ikut warna ini */</pre>
+    <p class="note"><b>Tambah warna baru:</b> cukup satu baris di <code>glossy-btn.css</code> —
+      <code>.glossy-btn[data-theme="baruku"]{--btn-base:#12b5a5}</code> — light/dark/shadow diturunkan
+      otomatis via <code>color-mix()</code>. Untuk warna terang seperti kuning, teks otomatis cokelat gelap
+      (lihat preset <code>yellow</code>).</p>
+    <p class="note"><b>Dari JavaScript</b> (helper di bawah sudah dipakai demo skala):</p>
+    <pre>glossyBtn({label:'Main', color:'blue', size:'lg', icon:'▶', onClick:()=&gt;{}})
+// opsi: color, size (sm|md|lg), wrap (bool), icon (teks/emoji), disabled (bool), fontSize ('1.4rem')</pre>
+  </section>
+</div>
+
+<script>
+/* Helper pembuat tombol — salin ke game bila perlu bikin tombol dari JS. */
+function glossyBtn({label = '', color = 'pink', size = 'md', wrap = false, icon = '', disabled = false, fontSize = '', onClick = null} = {}) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'glossy-btn gb-' + size;
+  b.dataset.theme = color;
+  if (wrap) b.dataset.wrap = 'true';
+  if (fontSize) b.style.fontSize = fontSize;
+  if (icon) {
+    const i = document.createElement('span');
+    i.className = 'gb-icon';
+    i.setAttribute('aria-hidden', 'true');
+    i.textContent = icon;
+    b.append(i);
+  }
+  const s = document.createElement('span');
+  s.textContent = label;
+  b.append(s);
+  if (disabled) b.disabled = true;
+  if (onClick) b.addEventListener('click', onClick);
+  return b;
+}
+
+/* Demo skala proporsional: font-size parent yang diubah, tombol ikut */
+const scaleRow = document.getElementById('scaleRow');
+for (const fs of ['13px', '18px', '26px']) {
+  const cell = document.createElement('div');
+  cell.style.fontSize = fs;
+  cell.append(glossyBtn({label: 'Skala ' + fs, color: 'purple', size: 'md'}));
+  scaleRow.append(cell);
+}
+</script>
+</body>
+</html>

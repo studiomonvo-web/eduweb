@@ -1,0 +1,10 @@
+# Sumber mentah pose A/B — yang dipakai game adalah salinannya di assets/Cat_*.png
+pose a/
+pose b/
+Cat_Action_Poses_A_11-48.zip
+Cat_Action_Poses_B_49-84.zip
+__pycache__/
+# Daftar kode pembeli & catatan IP: JANGAN masuk repo publik
+kode-pembeli.txt
+kode-ip.json
+kode-ip.json.tmp
