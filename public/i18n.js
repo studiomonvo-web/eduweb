@@ -453,7 +453,7 @@ function injectSwitcher(){
    +'#langSw button.on{background:#ffc933;color:#3a2b35;box-shadow:inset 0 0 0 2px #4a3b36}'
    +'#langSw button:active{transform:translateY(2px)}'
    +'@media(max-width:560px){#langSw{top:calc(4px + env(safe-area-inset-top));right:4px}#langSw button{padding:4px 7px;min-width:28px;font-size:11px}}'
-   +'body:has(#ed[style*="flex"]) #langSw{z-index:20}';
+   +'body:has(#ed[style*="flex"]) #langSw{display:none}';
   document.head.appendChild(st);
   const d=document.createElement('div');d.id='langSw';d.className='glossy-btn';d.dataset.theme='pink';d.setAttribute('role','group');d.setAttribute('aria-label','Bahasa / Language');
   d.innerHTML='<button data-l="id" class="'+(LOC==='id'?'on':'')+'" aria-label="Bahasa Indonesia">ID</button><button data-l="en" class="'+(LOC==='en'?'on':'')+'" aria-label="English">EN</button>';

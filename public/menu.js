@@ -398,7 +398,18 @@ function layoutPage(p){
   const store0=loadCatPos();
   let saved=store0.all;
   if(!saved){const anyTab=Object.values(store0).find(v=>v&&typeof v==='object');if(anyTab)saved=anyTab[Object.keys(anyTab)[0]]}
-  if(saved&&saved.length===16)return saved.map(([x,y],i)=>clampOnIsland(x,y,ISLANDS[i%4])); /* satu layout untuk semua tab & halaman, dipaksa di pulau */
+  if(saved&&saved.length===16){const out=saved.map(([x,y],i)=>clampOnIsland(x,y,ISLANDS[i%4]));
+    /* pastikan slot yang terjepit ke batas pulau tidak bertumpuk: beri jarak minimum */
+    for(let iter=0;iter<6;iter++){let moved=false;
+      for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){
+        if(ISLANDS[i%4]!==ISLANDS[j%4])continue;
+        const dx=out[i][0]-out[j][0],dy=out[i][1]-out[j][1],dist=Math.hypot(dx,dy);
+        if(dist<26){const nx=dist>0.1?dx/dist:(i%2?1:-1),ny=dist>0.1?dy/dist:(j%2?1:-1),push=(26-dist)/2+1;
+          out[i][0]+=nx*push;out[i][1]+=ny*push;out[j][0]-=nx*push;out[j][1]-=ny*push;
+          const ci=clampOnIsland(out[i][0],out[i][1],ISLANDS[i%4]);out[i][0]=ci[0];out[i][1]=ci[1];
+          const cj=clampOnIsland(out[j][0],out[j][1],ISLANDS[j%4]);out[j][0]=cj[0];out[j][1]=cj[1];moved=true}}
+      if(!moved)break}
+    return out} /* satu layout untuk semua tab & halaman, dipaksa di pulau */
   const full=innerWidth>innerHeight&&innerWidth>=560;
   const sc=full?Math.max(innerWidth/SW,innerHeight/SH):0;
   const cropX=full?Math.max(0,(SW*sc-innerWidth)/2/sc):0;
@@ -424,7 +435,7 @@ function clampOnIsland(x,y,isl){
   return [Math.min(Math.max(x,x0+46),x1-46),Math.min(Math.max(y,y0+46),y1-46)];
 }
 function catCard(d,gi,slot,center){
-  const [ccx,ccy]=innerHeight>innerWidth?center:clampOnIsland(center[0],center[1],ISLANDS[slot%4]); /* portrait: grid CAT_POS asli, jangan dijepit ke pulau landscape (menumpuk) */
+  const [ccx,ccy]=center; /* posisi dari layoutPage sudah dijaga; clamp di sini bisa menjepit 2 slot ke titik sama */
   const num=gi+1;
   const pose=CAT_POSES[(gi*29)%CAT_POSES.length];
   const fr=framesOf(pose),coatV=catCoatV(d[0]);

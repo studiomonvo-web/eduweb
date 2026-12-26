@@ -355,6 +355,8 @@ body.demo-on .exp-count{display:none!important}
 
 /* Teks instruksi HTML dihapus (dobel dengan cloud canvas) */
 html body #game-instruction{display:none!important}
+/* Mode Coding: sembunyikan pill status #langSw agar tidak menutupi toolbar Coding */
+body:has(#ed[style*="flex"]) #langSw{display:none!important}
 
 /* Level terkunci (urutan beruntun): daftar mobile ikut digrey-out */
 html body #mn#mn .mobile-exp.locked{filter:grayscale(.95) brightness(.8);opacity:.75}

@@ -1820,7 +1820,7 @@ function step(dt){clock+=dt;
    if(!h){const pl=s.m.help.play;h=Array.isArray(pl)?pl[s.mech]:pl}
    h=reminderText(h);
    if(false){ /* teks instruksi HTML dihapus; canvas cloud yang menampilkan */ }
-   if(h&&!s.fresh){cloud(h,W/2,Math.min(H-50,G+66),W*.86,csz,true)}
+   if(h&&!s.fresh&&s.p!=='breathe'){cloud(h,W/2,Math.min(H-50,G+66),W*.86,csz,true)}
    if(!portraitSmall)guide()}}
 let sy0=0,t0p=0,jumpT=0,activePid=null,activeSrc=null,padCursor=[.5,.5],padPrev={};
 const clamp01=v=>Math.max(0,Math.min(1,v));
