@@ -247,7 +247,7 @@ html body #sheet#sheet#sheet#sheet#sheet .card>.ehasil .pita{
 
 /* Map / menu safe areas */
 html body #mn#mn{height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important}
-html body #mn#mn .tabs{bottom:calc(24px + var(--safe-b,0px))!important}
+html body #mn#mn .tabs{bottom:calc(34px + var(--safe-b,0px))!important}
 html body #mn#mn .pgbtn{min-width:44px!important;min-height:44px!important}
 html body #home{min-width:44px!important;min-height:44px!important}
 
