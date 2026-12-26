@@ -398,13 +398,25 @@ function layoutPage(p){
   const store0=loadCatPos();
   let saved=store0.all;
   if(!saved){const anyTab=Object.values(store0).find(v=>v&&typeof v==='object');if(anyTab)saved=anyTab[Object.keys(anyTab)[0]]}
-  if(saved&&saved.length===16){const out=saved.map(([x,y],i)=>clampOnIsland(x,y,ISLANDS[i%4]));
-    /* pastikan slot yang terjepit ke batas pulau tidak bertumpuk: beri jarak minimum */
-    for(let iter=0;iter<6;iter++){let moved=false;
+  if(saved&&saved.length===16){
+    const off=[[-56,-42],[56,-42],[-56,42],[56,42]];
+    const gen16=Array.from({length:16},(_,slot)=>{const isl=ISLANDS[slot%4];const [x0,y0,x1,y1]=isl;const ccx=(x0+x1)/2,ccy=(y0+y1)/2-2;const o=off[Math.floor(slot/4)%4];return [Math.round(ccx+o[0]),Math.round(ccy+o[1])]});
+    const out=saved.map(([x,y],i)=>clampOnIsland(x,y,ISLANDS[i%4]));
+    /* Jika ada 2 slot pada pulau sama yang bertumpuk (<30px), pakai posisi bawaan pulau itu (jangan clamp runtuh). */
+    for(let isl=0;isl<4;isl++){
+      const idx=[0,1,2,3].map(k=>isl+k*4);
+      let overlap=false;
+      for(let a=0;a<idx.length&&!overlap;a++)for(let b=a+1;b<idx.length;b++){
+        if(Math.hypot(out[idx[a]][0]-out[idx[b]][0],out[idx[a]][1]-out[idx[b]][1])<30){overlap=true;break}
+      }
+      if(overlap) idx.forEach((i,k)=>{out[i][0]=gen16[i][0];out[i][1]=gen16[i][1]})
+    }
+    /* Push sisa tumpang tindih ringan */
+    for(let iter=0;iter<8;iter++){let moved=false;
       for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){
         if(ISLANDS[i%4]!==ISLANDS[j%4])continue;
         const dx=out[i][0]-out[j][0],dy=out[i][1]-out[j][1],dist=Math.hypot(dx,dy);
-        if(dist<26){const nx=dist>0.1?dx/dist:(i%2?1:-1),ny=dist>0.1?dy/dist:(j%2?1:-1),push=(26-dist)/2+1;
+        if(dist<40){const nx=dist>0.1?dx/dist:(i%2?1:-1),ny=dist>0.1?dy/dist:(j%2?1:-1),push=(40-dist)/2+2;
           out[i][0]+=nx*push;out[i][1]+=ny*push;out[j][0]-=nx*push;out[j][1]-=ny*push;
           const ci=clampOnIsland(out[i][0],out[i][1],ISLANDS[i%4]);out[i][0]=ci[0];out[i][1]=ci[1];
           const cj=clampOnIsland(out[j][0],out[j][1],ISLANDS[j%4]);out[j][0]=cj[0];out[j][1]=cj[1];moved=true}}
@@ -466,7 +478,7 @@ function codingMenu(){mn.style.display='none';hideGameLayer();if(window.CWOpenEd
 /* Kamera portrait: pusatkan peta pada kucing progres saat ini di halaman
    yang tampil (pertama belum selesai; semua selesai -> kucing terakhir). */
 function camCenter(){if(innerHeight<=innerWidth)return;const list0=DB[tab]||[];if(!list0.length)return;const start=pg*16;let li=list0.slice(start,start+16).findIndex(d=>!isDone(d));if(li<0)li=Math.max(0,Math.min(15,list0.length-1-start));const lay=layoutPage(pg);const cx=(lay[li]||[540,960])[0];const s=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1;const maxPan=Math.max(0,(1080*s-innerWidth)/2);camPan=Math.max(-maxPan,Math.min(maxPan,-(cx-540)*s));document.documentElement.style.setProperty('--panX',camPan+'px')}
-function menu(){close();hideGameLayer();ensureDB();window.CWGEO_ACTIVE=null;window.CW500_ACTIVE=null;paused=true;mn.style.display='flex';home.style.display='none';
+function menu(){close();hideGameLayer();ensureDB();window.CWGEO_ACTIVE=null;window.CW500_ACTIVE=null;paused=true;mn.style.display='flex';home.style.display='none';try{if(window.s){window.s.word='';window.s.wt=0;window.s.fresh=false}}catch(e){}
  const tr=window.CWT||((x)=>x), labels={SD:'SD',SMP:'SMP',SMA:'SMA',GEOMETRI:'Geometri',SPECIAL:'Spesial',CODING:'Coding'};
  mn.innerHTML=`<h1 style="margin:0 0 4px;text-align:center;background:transparent!important;box-shadow:none!important;padding:0!important"><img src="assets/educatch-logo.png" alt="EduCatch" style="display:block;margin:0 auto;height:clamp(40px,9dvh,64px);width:auto;max-width:66vw;object-fit:contain"></h1>${scene()}<div class="tabs">${[['SD',LV[0]],['SMP',LV[1]],['SMA',LV[2]],['GEOMETRI',''],['SPECIAL',''],['CODING','']].map(([t,src])=>`<button class="${t==tab?'on':''}${t==='SPECIAL'&&!isUnlocked()?' locked':''}" data-tab="${t}">${src?`<img src="${src}" alt="" width="32" height="32">`:`<span style="display:block;width:24px;height:24px;margin:auto">${window.CWSPRITES?CWSPRITES.svg(t=='SPECIAL'?'bintang':'segienam','#ffffff',false):''}</span>`}<br>${tr(labels[t])}</button>`).join('')}</div>`;
  if(tab==='SPECIAL'&&!isUnlocked()){

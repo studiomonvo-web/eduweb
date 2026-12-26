@@ -822,7 +822,7 @@ function reminderText(h){
 function updateInstruction(){
  if(!instructionEl)return;
  const edEl=EL('ed'),edOn=!!(edEl&&(edEl.getAttribute('style')||'').indexOf('flex')>=0);
- const visible=!!s&&!s.fresh&&!gameOn&&EL('mn')?.style.display!=='flex'&&!edOn;
+ const visible=!!s&&!s.fresh&&!gameOn&&s.p!=='breathe'&&EL('mn')?.style.display!=='flex'&&!edOn;
  const disp=visible?'flex':'none';
  if(disp!==_instDisp){_instDisp=disp;instructionEl.style.display=disp}
  if(!visible)return;
@@ -834,7 +834,7 @@ function updateInstruction(){
 }
 /* Setelah selesai: tombol lanjut gaya PAPAN KAYU — grain texture, inset shadow, bounce masuk.
    Posisi: horizontal tengah layar, vertikal di zona aman bawah kanvas (tidak keluar). */
-function guideDone(){if(demoOn||window.__cwDemoWon)return;if(!s||s.p!='done')return;const a=Math.min(1,(s.t-.12)/.38);if(a<=0)return;
+function guideDone(){if(demoOn||window.__cwDemoWon)return;if(!s||s.p!='done')return;if(EL('sheet')&&EL('sheet').style.display=='grid')return;const a=Math.min(1,(s.t-.12)/.38);if(a<=0)return;
  /* Lebar tombol proporsional dengan layar, tinggi cukup untuk touch */
  const bw=Math.min(240,W*.56),bh=Math.max(44,Math.min(52,H*.1));
  const cx=W/2;
